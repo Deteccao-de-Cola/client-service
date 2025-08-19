@@ -20,19 +20,6 @@ Antes de começar, certifique-se de que você tem os seguintes pré-requisitos i
 - MySQL ou outro banco de dados compatível
 - node js
 
-## ⚙️ Instalação Backend
-Clone o repositório:
-```bash
-git init
-git remote add origin git@github.com:guipeeix7/deteccao-cola-tcc.com.br.git
-git pull origin main
-cd ./backend
-composer install --no-plugins --no-scripts
-php artisan key:generate
-php artisan serve
-```
-
-
 ## ⚙️ Instalação Frontend
 ```bash
 cd ./front
