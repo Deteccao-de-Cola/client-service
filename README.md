@@ -1,3 +1,9 @@
+# PRAZOS:
+- Término do projeto para 15/10/2025, 2 meses antes da finalização das aulas na UnB. (Para dar tempoo de apresentar)
+- Semanas com 3 tasks: 01–07/09, 08–14/09, 15–21/09, 22–28/09, 29/09–05/10 (5 semanas × 3 = 15)
+- Semanas com 2 tasks: 25–31/08, 06–12/10, 13–15/10 (3 semanas × 2 = 6) Total = 21 tasks
+
+
 Bem-vindo(a) ao repositório do **deteccao-cola-tcc**! Este projeto foi iniciado com [Laravel](https://laravel.com), um framework PHP elegante e poderoso para construção de aplicações web modernas.
 
 
