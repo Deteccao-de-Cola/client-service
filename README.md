@@ -9,13 +9,11 @@ Bem-vindo(a) ao repositório do **deteccao-cola-tcc**! Este projeto foi iniciado
 
 # Rodar pelo docker 
 ```bash
-  docker-compose up --build
+docker network create tcc-cola-network
 ```
-após a rodagem entre na pasta do frontend e rode:
 
 ```bash
-  npm install --legacy-peer-deps
-  ng s --configuration=development
+  docker-compose up --build
 ```
 
 # Rodar manualmente
