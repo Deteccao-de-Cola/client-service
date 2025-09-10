@@ -29,6 +29,21 @@ export const ROUTES: RouteInfo[] = [
     permission: ''
   },
 
+  {
+    path: '/role',
+    title: 'Papéis',
+    icon: 'fas fa-user-cog text-grey',
+    class: '',
+    permission: ''
+  },
+  {
+    path: '/permission',
+    title: 'Permissões de usuários',
+    icon: 'fas fa-lock text-grey',
+    class: '',
+    permission: ''
+  },
+
 
 ];
 
