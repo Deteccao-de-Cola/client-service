@@ -17,7 +17,6 @@ import { NgSelectModule } from '@ng-select/ng-select';
 import { GuardPipeModule } from 'src/app/shared/guard-pipe/guard-pipe.module';
 import { ApiUrlPipeModule } from './shared/api-url/api-url.module';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
-import { TreeviewModule } from 'ngx-treeview';
 registerLocaleData(localeBr, 'pt')
 
 @NgModule({
@@ -41,7 +40,6 @@ registerLocaleData(localeBr, 'pt')
         NgbModule,
         RouterModule,
         AppRoutingModule,
-        TreeviewModule.forRoot(),
         // TreeviewModule.forRoot(),
 
         // PasswordStrengthMeterModule.forRoot(),
