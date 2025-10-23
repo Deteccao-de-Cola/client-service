@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ExternalPdfInputComponent } from './external-pdf-input.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('ExternalPdfInputComponent', () => {
   let component: ExternalPdfInputComponent;
@@ -8,6 +9,7 @@ describe('ExternalPdfInputComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ ExternalPdfInputComponent ]
     })
     .compileComponents();

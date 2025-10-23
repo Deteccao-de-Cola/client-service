@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UserProfileFormsComponent } from './user-profile-forms.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('UserProfileFormsComponent', () => {
   let component: UserProfileFormsComponent;
@@ -8,6 +9,7 @@ describe('UserProfileFormsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ UserProfileFormsComponent ]
     })
     .compileComponents();

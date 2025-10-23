@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PaginatorComponent } from './paginator.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('PaginatorComponent', () => {
   let component: PaginatorComponent;
@@ -8,6 +9,7 @@ describe('PaginatorComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ PaginatorComponent ]
     })
     .compileComponents();

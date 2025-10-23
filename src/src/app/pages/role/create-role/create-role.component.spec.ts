@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CreateRoleComponent } from './create-role.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('CreateRoleComponent', () => {
   let component: CreateRoleComponent;
@@ -8,6 +9,7 @@ describe('CreateRoleComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ CreateRoleComponent ]
     })
     .compileComponents();

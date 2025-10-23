@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicTableComponent } from './dynamic-table.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('DynamicTableComponent', () => {
   let component: DynamicTableComponent;
@@ -8,6 +9,7 @@ describe('DynamicTableComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ DynamicTableComponent ]
     })
     .compileComponents();

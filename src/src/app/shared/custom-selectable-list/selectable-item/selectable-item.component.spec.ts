@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SelectableItemComponent } from './selectable-item.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('SelectableItemComponent', () => {
   let component: SelectableItemComponent;
@@ -8,6 +9,7 @@ describe('SelectableItemComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],      
       declarations: [ SelectableItemComponent ]
     })
     .compileComponents();

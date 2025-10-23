@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BaseListComponent } from './base-selectable-list.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('BaseListComponent', () => {
   let component: BaseListComponent;
@@ -8,6 +9,8 @@ describe('BaseListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+
+      imports: [HttpClientTestingModule],
       declarations: [ BaseListComponent ]
     })
     .compileComponents();

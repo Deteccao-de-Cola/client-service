@@ -10,7 +10,6 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DynamicTableModule } from 'src/app/shared/dynamic-table/dynamic-table.module';
 import { DyamicSelectModule } from 'src/app/shared/dyamic-select/dyamic-select.module';
 
-import { NgSelectModule } from '@ng-select/ng-select';
 
 @NgModule({
   declarations: [

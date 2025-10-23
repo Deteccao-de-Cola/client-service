@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TreeviewSelectableComponent } from './treeview-selectable.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('TreeviewSelectableComponent', () => {
   let component: TreeviewSelectableComponent;
@@ -8,6 +9,7 @@ describe('TreeviewSelectableComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ TreeviewSelectableComponent ]
     })
     .compileComponents();

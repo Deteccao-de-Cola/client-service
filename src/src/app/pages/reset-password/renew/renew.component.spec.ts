@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { RenewComponent } from './renew.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('RenewComponent', () => {
   let component: RenewComponent;
@@ -8,6 +9,7 @@ describe('RenewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ RenewComponent ]
     })
     .compileComponents();

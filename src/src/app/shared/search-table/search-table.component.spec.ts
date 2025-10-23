@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SearchTableComponent } from './search-table.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('SearchTableComponent', () => {
   let component: SearchTableComponent;
@@ -8,6 +9,7 @@ describe('SearchTableComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ SearchTableComponent ]
     })
     .compileComponents();

@@ -1,0 +1,27 @@
+
+Initial chunk files                                              | Names                                              |  Raw size
+vendor.js                                                        | vendor                                             |   4.72 MB | 
+styles.css, styles.js                                            | styles                                             | 737.88 kB | 
+polyfills.js                                                     | polyfills                                          | 275.42 kB | 
+main.js                                                          | main                                               |  64.91 kB | 
+runtime.js                                                       | runtime                                            |  12.97 kB | 
+scripts.js                                                       | scripts                                            |   9.20 kB | 
+
+                                                                 | Initial total                                      |   5.82 MB
+
+Lazy chunk files                                                 | Names                                              |  Raw size
+src_app_layouts_admin-layout_admin-layout_module_ts.js           | src-app-layouts-admin-layout-admin-layout-module   |   1.10 MB | 
+src_app_pages_user_user_module_ts.js                             | pages-user-user-module                             | 271.71 kB | 
+src_app_layouts_auth-layout_auth-layout_module_ts.js             | src-app-layouts-auth-layout-auth-layout-module     |  56.92 kB | 
+src_app_pages_permission_permission-routing_module_ts.js         | pages-permission-permission-routing-module         |  22.03 kB | 
+src_app_pages_reset-password_reset-password-routing_module_ts.js | pages-reset-password-reset-password-routing-module |  21.46 kB | 
+src_app_pages_role_role-routing_module_ts.js                     | pages-role-role-routing-module                     |  13.04 kB | 
+common.js                                                        | common                                             |  10.56 kB | 
+
+Build at: 2025-09-30T04:16:27.482Z - Hash: 1fba37eeabdad5ee - Time: 4467ms
+
+** Angular Live Development Server is listening on localhost:4200, open your browser on http://localhost:4200/ **
+
+
+✖ Failed to compile.
+ 

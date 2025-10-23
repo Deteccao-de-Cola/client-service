@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ResendAccountConfirmEmailComponent } from './resend-account-confirm-email.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('ResendAccountConfirmEmailComponent', () => {
   let component: ResendAccountConfirmEmailComponent;
@@ -8,6 +9,7 @@ describe('ResendAccountConfirmEmailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ ResendAccountConfirmEmailComponent ]
     })
     .compileComponents();

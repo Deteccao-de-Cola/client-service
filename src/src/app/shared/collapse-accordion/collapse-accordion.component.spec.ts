@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CollapseAccordionComponent } from './collapse-accordion.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('CollapseAccordionComponent', () => {
   let component: CollapseAccordionComponent;
@@ -8,6 +9,7 @@ describe('CollapseAccordionComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ CollapseAccordionComponent ]
     })
     .compileComponents();

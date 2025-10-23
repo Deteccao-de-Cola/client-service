@@ -1,13 +1,16 @@
 import { TestBed } from '@angular/core/testing';
-
-import { RoleService } from './role.service';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RoleService } from './role.service'; // <- Sem 's'
 
 describe('RoleService', () => {
-  let service: RoleService;
+  let service: RoleService; // <- Sem 's'
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(RoleService);
+    TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
+      providers: [RoleService] // <- Sem 's'
+    });
+    service = TestBed.inject(RoleService); // <- Sem 's'
   });
 
   it('should be created', () => {

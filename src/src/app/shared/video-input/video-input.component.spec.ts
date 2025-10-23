@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { VideoInputComponent } from './video-input.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('VideoInputComponent', () => {
   let component: VideoInputComponent;
@@ -8,6 +9,7 @@ describe('VideoInputComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ VideoInputComponent ]
     })
     .compileComponents();

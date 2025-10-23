@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ListUserComponent } from './list-user.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('ListUserComponent', () => {
   let component: ListUserComponent;
@@ -8,6 +9,7 @@ describe('ListUserComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ ListUserComponent ]
     })
     .compileComponents();

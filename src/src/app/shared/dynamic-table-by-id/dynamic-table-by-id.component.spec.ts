@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { DynamicTableByIdComponent } from './dynamic-table-by-id.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('DynamicTableByIdComponent', () => {
   let component: DynamicTableByIdComponent;
@@ -8,6 +9,7 @@ describe('DynamicTableByIdComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ DynamicTableByIdComponent ]
     })
     .compileComponents();

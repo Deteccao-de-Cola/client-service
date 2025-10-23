@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ImageInputComponent } from './image-input.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('ImageInputComponent', () => {
   let component: ImageInputComponent;
@@ -8,6 +9,7 @@ describe('ImageInputComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ ImageInputComponent ]
     })
     .compileComponents();
