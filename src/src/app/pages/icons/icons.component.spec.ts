@@ -1,7 +1,8 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { IconsComponent } from './icons.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { ClipboardModule } from 'ngx-clipboard';
 
 describe('IconsComponent', () => {
   let component: IconsComponent;
@@ -9,7 +10,11 @@ describe('IconsComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
+      imports: [
+        HttpClientTestingModule,
+        NgbTooltipModule,
+        ClipboardModule
+      ],
       declarations: [ IconsComponent ]
     })
     .compileComponents();

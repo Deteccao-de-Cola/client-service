@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
 import { ListTableService } from './list-table.service';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 describe('ListTableService', () => {
   let service: ListTableService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({imports: [HttpClientTestingModule],});
     service = TestBed.inject(ListTableService);
   });
 

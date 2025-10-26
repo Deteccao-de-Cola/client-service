@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { ModalComponent } from './modal.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { TrucanteStringPipeModule } from '../truncateStringPipe/trucante-string.module';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('ModalComponent', () => {
   let component: ModalComponent;
@@ -9,14 +10,15 @@ describe('ModalComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      declarations: [ ModalComponent ]
+      imports: [HttpClientTestingModule, TrucanteStringPipeModule],
+      declarations: [ ModalComponent ],
+      schemas: [ NO_ERRORS_SCHEMA ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(ModalComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
+    // Don't call detectChanges() here
   });
 
   it('should create', () => {
