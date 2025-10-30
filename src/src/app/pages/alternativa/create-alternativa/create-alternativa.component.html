@@ -1,0 +1,35 @@
+<form
+  (ngSubmit)="onSubmit()"
+  [formGroup]="alternativaForm"
+  id="alternativaForms"
+>
+  <div class="form-group">
+    <label for="descricao">Alternativa</label>
+    <ckeditor 
+      id="editor" 
+      [editor]="Editor" 
+      formControlName="descricao" 
+      required>
+    </ckeditor>
+
+    <div
+      *ngIf="descricao.invalid && (descricao.dirty || descricao.touched)"
+      class="text-danger"
+    >
+      Descrição da alternativa é obrigatória.
+    </div>
+  </div>
+</form>
+
+<br>
+<div class="text-center">
+  <button 
+    (click)="onSubmit()" 
+    [disabled]="!alternativaForm.valid || disabled"  
+    class="btn btn-outline-success" 
+    type="submit" 
+    form="alternativaForms"
+  >
+    Salvar <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
+  </button>
+</div>

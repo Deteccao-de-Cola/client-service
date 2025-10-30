@@ -1,0 +1,49 @@
+<div class="row mt--7 mb-3" *ngIf="alternativaItem">
+  <div class="col-12 order-xl-1">
+    <div class="card bg-secondary shadow">
+      <div class="card-header bg-white border-0">
+        <div class="row justify-content-between align-items-center">
+          <div class="col-auto">
+            <!-- Updated to use 'descricao' -->
+            <h3 class="mb-0 text-capitalize" [innerHTML]="alternativaItem.descricao">
+            </h3>
+          </div>
+          <div class="col-auto ml-auto">
+            <button
+              (click)="onSubmit()"
+              [disabled]="!alternativaForm.valid || disabled"
+              class="btn btn-outline-success"
+              type="submit"
+            >
+              Salvar <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form
+          (ngSubmit)="onSubmit()"
+          [formGroup]="alternativaForm"
+          id="alternativaForms"
+        >
+          <div class="form-group">
+            <label for="descricao">Descrição da Alternativa</label>
+            <ckeditor 
+              id="editor" 
+              [editor]="Editor" 
+              formControlName="descricao" 
+              required>
+            </ckeditor>
+
+            <div
+              *ngIf="descricao.invalid && (descricao.dirty || descricao.touched)"
+              class="text-danger"
+            >
+              Descrição da alternativa é obrigatória.
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
