@@ -1,0 +1,19 @@
+:host{
+  display: table-row;
+  vertical-align: inherit;
+  border-color: inherit;
+}
+// .itemSelected {
+//   border-bottom: 6px solid;
+//   border-color: #13e8e9;
+//   border-radius: 12px;
+//   margin-bottom: 0px;
+// }
+.mobile {
+  border: 2px solid rgba(144, 144, 144, 0.374);
+  outline: #77777751 solid 1px;
+  margin: auto;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}

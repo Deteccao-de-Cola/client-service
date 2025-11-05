@@ -1,0 +1,232 @@
+<div class="mt--9">
+  <div class="container mt--9 mb-3">
+    
+    <div>
+      <div class="text-right">
+        <button
+          type="button"
+          class="btn btn-primary ms-2 mt-4 mb-2 mr-2"
+          (click)="isCollapsed = !isCollapsed"
+          [attr.aria-expanded]="!isCollapsed"
+          aria-controls="collapseExample"
+        >
+          Filtros <i class="fa fa-filter" aria-hidden="true"></i>
+        </button>
+      </div>
+      
+      <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+        <div class="card mb-3">
+          <div class="card-body">
+            <form [formGroup]="questaoForm">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="nome">Nome da Questão</label>
+                    <input 
+                      type="text" 
+                      class="form-control" 
+                      id="nome" 
+                      formControlName="nome"
+                      placeholder="Buscar por nome..."
+                    >
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="idProva">Filtrar por Prova</label>
+                    <app-dyamic-select
+                      [closeOnSelect]="true"
+                      [multiple]="false"
+                      [bindLabel]="'titulo'"
+                      bindValue="id"
+                      [urlFragment]="'provas'"
+                      [urlGetDataById]="'provas'"
+                      [fieldName]="'titulo'"
+                      ngDefaultControl
+                      formControlName="idProva"
+                      placeholder="Selecione uma prova"
+                    ></app-dyamic-select>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-12 text-right">
+                  <button 
+                    type="button" 
+                    class="btn btn-primary"
+                    (click)="getData(1, nome.value)"
+                  >
+                    <i class="fa fa-search"></i> Buscar
+                  </button>
+                  <button 
+                    type="button" 
+                    class="btn btn-secondary ml-2"
+                    (click)="questaoForm.reset(); getData(1, '')"
+                  >
+                    <i class="fa fa-times"></i> Limpar
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-2">
+      <div class="card-body">
+        <section class="table-custom-header">
+          <div class="row justify-content-between align-items-center mb-4">
+            <div class="col-auto">
+              <h2 class="text-muted my-auto">
+                {{ tableName }}
+              </h2>
+            </div>
+            <div class="col-auto ml-auto" *ngIf="'create ' + roleName | guard">
+              <div *ngIf="createOption != false">
+                <a class="btn btn-success btn-round btn-small" [routerLink]="['create']">
+                  <i class="fa fa-solid fa-plus"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <app-dynamic-paginator 
+          (searchEmitter)="searchDatabase($event)" 
+          (paginatorEmitter)="changePage($event)" 
+          [data]="items"
+        ></app-dynamic-paginator>
+
+        <section class="app-table-content">
+          <ng-container *ngIf="'read ' + roleName | guard">
+            
+            <div class="table-responsive custom" *ngIf="dataLoaded | async">
+              <table class="table align-items-center table-flush">
+                <thead class="thead-light">
+                  <tr>
+                    <th class="text-left" *ngIf="('update ' + roleName | guard) || ('delete ' + roleName | guard)">
+                      Ações
+                    </th>
+                    <th scope="col" class="text-center" *ngFor="let label of labels">
+                      {{ label }}
+                    </th>
+                  </tr>
+                </thead>
+
+                <tbody *ngIf="noDataFound == false; else elseBlock">
+                  <tr *ngFor="let itemValue of itemValues">
+                    <td 
+                      class="text-left" 
+                      [ngClass]="showLoad ? 'loading' : 'ready'" 
+                      *ngIf="('update ' + roleName | guard) || ('delete ' + roleName | guard)"
+                    >
+                      <span>
+                        <button 
+                          class="btn btn-sm btn-outline-primary" 
+                          *ngIf="'update ' + roleName | guard" 
+                          routerLink="update/{{ itemValue.id }}"
+                        >
+                          <i class="fa fa-pencil-alt fa-fw" aria-hidden="true"></i>
+                        </button>
+                        <button 
+                          class="btn btn-outline-danger btn-sm" 
+                          *ngIf="('delete ' + roleName | guard) && (deleteOption == true)" 
+                          (click)="destroyRow(itemValue.id)"
+                        >
+                          <i class="fa fa-trash fa-fw"></i>
+                        </button>
+                      </span>
+                    </td>
+                    <td 
+                      [ngClass]="showLoad ? 'loading' : 'ready'" 
+                      class="text-center" 
+                      *ngFor="let value of objectValues(itemValue)"
+                    >
+                      <p *ngIf="!isHtml">{{ value | TrucanteString:[30, '...'] }}</p>
+                      <p *ngIf="isHtml" [innerHTML]="value | TrucanteString:[90, '...']"></p>
+                    </td>
+                  </tr>
+                </tbody>
+
+                <ng-template #elseBlock>
+                  <tbody></tbody>
+                </ng-template>
+              </table>
+
+              <div *ngIf="noDataFound == true" class="row justify-content-center align-items-center pt-4">
+                <div class="col-12 text-center align-self-center">
+                  <h1 class="text-muted">Sem dados</h1>
+                  <p class="text-muted">Nenhuma questão encontrada com os filtros selecionados</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="d-xl-none d-lg-none d-md-none d-sm-block mobile" *ngIf="dataLoaded | async">
+              <ng-container *ngIf="noDataFound == false">
+                <div 
+                  *ngFor="let itemValue of itemValues" 
+                  style="border: 1px solid #ccc!important; border-radius: 25px;" 
+                  class="mb-2 py-2 px-3"
+                >
+                  <div 
+                    [ngClass]="showLoad ? 'loading' : 'ready'" 
+                    class="text-left" 
+                    *ngFor="let value of objectValues(itemValue); let i = index"
+                  >
+                    <strong>{{ labels[i] | TrucanteString:[10, '.'] }}:</strong>
+                    <span class="mobile-value" [ngClass]="showLoad ? 'loading' : 'ready'">
+                      <span class="span-value">{{ value | TrucanteString:[30, '...'] }}</span>
+                    </span>
+                  </div>
+                  <div class="text-right">
+                    <hr class="my-1">
+                    <div 
+                      class="text-right mt-2" 
+                      [ngClass]="showLoad ? 'loading' : 'ready'" 
+                      *ngIf="('update ' + roleName | guard) || ('delete ' + roleName | guard)"
+                    >
+                      <button 
+                        class="btn btn-sm btn-outline-primary" 
+                        *ngIf="'update ' + roleName | guard" 
+                        routerLink="update/{{ itemValue.id }}"
+                      >
+                        <i class="fa fa-pencil-alt fa-fw" aria-hidden="true"></i>
+                      </button>
+                      <button 
+                        class="btn btn-outline-danger btn-sm" 
+                        *ngIf="('delete ' + roleName | guard) && (deleteOption == true)" 
+                        (click)="destroyRow(itemValue.id)"
+                      >
+                        <i class="fa fa-trash fa-fw"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+
+              <div *ngIf="noDataFound == true" class="row justify-content-center align-items-center pt-4">
+                <div class="col-12 text-center align-self-center">
+                  <h1 class="text-muted">Sem dados</h1>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="!(dataLoaded | async)">
+              <div class="text-center">
+                <app-loader></app-loader>
+              </div>
+            </div>
+
+            <br>
+            <app-dynamic-paginator 
+              (searchEmitter)="searchDatabase($event)" 
+              (paginatorEmitter)="changePage($event)" 
+              [data]="items"
+            ></app-dynamic-paginator>
+          </ng-container>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

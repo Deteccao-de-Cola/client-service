@@ -1,0 +1,28 @@
+<ng-container class="text-success">
+  <th scope="row">
+    <button
+      (click)="selectItem(ItemData)"
+      [class.itemSelected]="clicked == true"
+      [class]="clicked ? 'btn-outline-warning' : 'btn-outline-success'"
+      class="btn btn-sm btn-outline-success"
+    >
+      <span class="fas" [class]="clicked ? 'fa-minus' : 'fa-plus'"></span>
+    </button>
+
+    <button CustomModalButton   (click)="showPreviewFunction()" class="btn btn-sm btn-outline-info">
+      <span class="fas fa-eye" >
+      </span>
+    </button>
+
+    <ng-container >
+      <app-modal [title]="ItemData.nome" style="word-break: break-word;">
+        <button id="buttonOpenModal{{ ItemData.id }}" style="display:none;" CustomModalButton ></button>
+        <ng-container *ngIf="showPreview">
+          <app-view-questao [dataId]="ItemData.id"></app-view-questao>
+        </ng-container>
+      </app-modal>
+    </ng-container>
+
+  </th>
+  <td>{{ ItemData.nome }}</td>
+</ng-container>

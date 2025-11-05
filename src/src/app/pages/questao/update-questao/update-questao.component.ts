@@ -1,0 +1,142 @@
+import { Component, ViewChild } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { BaseService } from 'src/app/shared/base.service';
+import Swal from 'sweetalert2';
+import { convertInitData } from 'src/app/shared/utils';
+import { Questao } from '../shared/questao';
+import { QuestaoService } from '../shared/questao.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import * as Editor from 'ckeditor/build/ckeditor';
+
+@Component({
+  selector: 'app-update-questao',
+  templateUrl: './update-questao.component.html',
+  styleUrls: ['./update-questao.component.scss']
+})
+export class UpdateQuestaoComponent {
+  constructor(
+    private fb: FormBuilder,
+    private baseService: BaseService,
+    private questaoService: QuestaoService,
+    private route: ActivatedRoute,
+    private router: Router
+  ) { }
+
+  active: number;
+  isCollapsed = true;
+  loading = false;
+  disabled = false;
+  defaultItens: Array<any> | null;
+  selectedItems = [];
+  public Editor = Editor;
+  public Editor2 = Editor;
+  dataId: number;
+  questao: Questao | null;
+  tCorrection: string | undefined;
+  loadingCorrectionSelection: boolean = false;
+
+  questaoForm = this.fb.group({
+    nome: ['', Validators.required],
+    descricao: [''],
+    opcaoCorreta: [0, Validators.required],
+    idProva: [null, Validators.required], 
+  });
+
+  get nome() { return this.questaoForm.get('nome'); }
+  get descricao() { return this.questaoForm.get('descricao'); }
+  get opcaoCorreta() { return this.questaoForm.get('opcaoCorreta'); }
+  get idProva() { return this.questaoForm.get('idProva'); }
+
+  selectedAlternativa(idAlternativa: number) {
+    this.opcaoCorreta.setValue(idAlternativa);
+  }
+
+  getData(resp) {
+    this.questao = resp;
+    
+    convertInitData(resp, this.questaoForm);
+    
+    if (resp.idProva) {
+      this.idProva.setValue(resp.idProva);
+    }
+  }
+
+  chooseCorrection(correctionId: number, internalIndexCorrection: number) {
+    this.loadingCorrectionSelection = true;
+    this.questaoService.pickCorrection(this.dataId, correctionId).subscribe((resp) => {
+      this.loadingCorrectionSelection = false;
+      if (resp == 1) {
+        this.clearCorrections();
+        this.questao['explicada'][internalIndexCorrection]['correcaoSelecionada'] = 1;
+      }
+      if (resp == -2) {
+        this.questao['explicada'][internalIndexCorrection]['correcaoSelecionada'] = 0;
+      }
+    });
+  }
+
+  clearCorrections() {
+    for (let correction in this.questao['explicada']) {
+      this.questao['explicada'][correction]['correcaoSelecionada'] = 0;
+    }
+  }
+
+  ngOnInit() {
+    this.dataId = Number(this.route.snapshot.paramMap.get('id'));
+    this.questaoService.getDataById(this.dataId).subscribe((resp) => {
+      this.getData(resp['data']);
+    });
+    /*
+    this.questaoService.getCorrection(this.dataId).subscribe(
+      (resp) => {
+        this.tCorrection = resp['comentario'];
+      },
+      error => {
+        console.log('No correction available');
+      }
+    );*/
+  }
+
+  toggleSubmit() {
+    if (this.loading == true) {
+      this.loading = false;
+      this.disabled = false;
+    } else {
+      this.loading = true;
+      this.disabled = true;
+    }
+  }
+
+  get isValid() {
+    return this.questaoForm.controls['nome'].valid;
+  }
+
+  onSubmit() {
+    console.log(this.questaoForm.value, 'form values');
+
+    this.toggleSubmit();
+    this.questaoService.updateDataInputs(this.dataId, this.questaoForm.value).subscribe(
+      resp => {
+        console.log(resp);
+        Swal.fire({
+          position: 'top-end',
+          icon: 'success',
+          title: 'Registro atualizado com sucesso',
+          showConfirmButton: false,
+          timer: 2000
+        });
+        this.toggleSubmit();
+      },
+      error => {
+        this.toggleSubmit();
+        Swal.fire({
+          position: 'top-end',
+          icon: 'error',
+          title: 'Erro ao atualizar',
+          text: error.error?.message || 'Erro desconhecido',
+          showConfirmButton: true
+        });
+      }
+    );
+  }
+}

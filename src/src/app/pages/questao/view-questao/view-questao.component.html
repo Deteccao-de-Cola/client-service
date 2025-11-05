@@ -1,0 +1,34 @@
+<div class="container">
+
+  <ng-container *ngIf="QuestaoData">
+
+    <strong>Questao:</strong> <br>
+
+      {{ QuestaoData.nome  }}
+  <br>
+  <strong>Descricao:</strong> <br>
+  {{ QuestaoData.descricao }}
+  <br>
+  <strong> Resposta: </strong> <br>
+  <strong>
+    {{ QuestaoData.opcaoCorreta }}
+  </strong>
+  <br>
+  <strong> Alternativas: </strong> <br>
+
+  <small scope="col" class="text-center" *ngFor="let alternativa of QuestaoData.alternativas">
+    
+      <span >
+        {{ alternativa.descricao}}
+      
+      </span>
+        <br>
+  </small>
+
+</ng-container>
+
+<hr>
+<h4>Filtros</h4>
+
+</div>
+
