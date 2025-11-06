@@ -44,6 +44,22 @@ export const ROUTES: RouteInfo[] = [
     permission: ''
   },
 
+  
+  {
+    path: '/questao',
+    title: 'Lista de Questoes',
+    icon: 'fas fa-clipboard-list',
+    class: '',
+    permission: '',
+  },
+  {
+    path: '/prova',
+    title: 'Lista de Provas',
+    icon: 'fas fa-stream',
+    class: '',
+    permission: 'read prova'
+  },
+
 
 ];
 

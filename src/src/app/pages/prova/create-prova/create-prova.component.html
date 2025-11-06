@@ -1,0 +1,75 @@
+<div class="row mt--7 mb-3">
+  <div class="col-12 order-xl-1">
+    <div class="card bg-secondary shadow">
+      <div class="card-header bg-white border-0">
+        <div class="row justify-content-between align-items-center">
+          <div class="col-auto">
+            <h3 class="mb-0 text-capitalize d-inline">Nova Prova</h3>
+          </div>
+          <div class="ml-auto">
+            <button 
+              (click)="onSubmit()" 
+              [disabled]="!provaForms.valid || disabled" 
+              class="btn btn-outline-success" 
+              type="submit">
+              Salvar 
+              <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form (ngSubmit)="onSubmit()" [formGroup]="provaForms" id="provaForms">
+          <div class="pl-lg-4">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="titulo">Título da Prova</label>
+                <input 
+                  type="text" 
+                  id="titulo" 
+                  class="form-control" 
+                  formControlName="titulo"
+                  placeholder="Digite o título da prova">
+                <div *ngIf="titulo.invalid && (titulo.dirty || titulo.touched)" class="text-danger">
+                  <div *ngIf="titulo.hasError('required')">Título da prova é obrigatório.</div>
+                  <div *ngIf="titulo.hasError('unique')">Título da prova já está em uso.</div>
+                </div>
+              </div>
+
+              <div class="form-group col-md-6">
+                <label for="tempoMaximo">Tempo Máximo (minutos)</label>
+                <input 
+                  type="number" 
+                  id="tempoMaximo" 
+                  class="form-control" 
+                  formControlName="tempoMaximo"
+                  placeholder="Ex: 120"
+                  min="0">
+                <small class="form-text text-muted">Deixe em branco para tempo ilimitado</small>
+              </div>
+
+              <div class="form-group col-md-12">
+                <label for="dataHoraAplicacao">Data e Hora de Aplicação</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  mwlFlatpickr
+                  formControlName="dataHoraAplicacao"
+                  altFormat="d/m/Y H:i"
+                  [altInput]="true"
+                  dateFormat="Y-m-d H:i:s"
+                  enableTime="true"
+                  mode="single"
+                  placeholder="Selecione a data e hora"
+                />
+                <div *ngIf="dataHoraAplicacao.invalid && (dataHoraAplicacao.dirty || dataHoraAplicacao.touched)" class="text-danger">
+                  <div *ngIf="dataHoraAplicacao.hasError('required')">Data de aplicação é obrigatória.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

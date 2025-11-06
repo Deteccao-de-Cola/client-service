@@ -1,0 +1,49 @@
+<div class="container">
+  <ng-container *ngIf="ProvaData">
+    <div class="mb-3">
+      <strong>Prova:</strong> <br>
+      <h5>{{ ProvaData.titulo }}</h5>
+    </div>
+
+    <div class="mb-3" *ngIf="ProvaData.tempoMaximo">
+      <strong>Tempo Máximo:</strong> <br>
+      <span class="badge badge-info">{{ ProvaData.tempoMaximo }} minutos</span>
+    </div>
+
+    <div class="mb-3" *ngIf="ProvaData.dataHoraAplicacao">
+      <strong>Data de Aplicação:</strong> <br>
+      <span class="badge badge-primary">{{ ProvaData.dataHoraAplicacao | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+
+    <div class="mb-3" *ngIf="ProvaData.dataHoraInicio">
+      <strong>Início:</strong> <br>
+      <span class="badge badge-success">{{ ProvaData.dataHoraInicio | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+    </div>
+
+    <div class="mb-3" *ngIf="ProvaData.dataHoraFim">
+      <strong>Fim:</strong> <br>
+      <span class="badge badge-danger">{{ ProvaData.dataHoraFim | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+    </div>
+  </ng-container>
+
+  <hr>
+  
+  <h4>Questões</h4>
+  <div *ngIf="ProvaData" class="row">
+    <div class="col-12">
+      <div *ngIf="ProvaData.questoes && ProvaData.questoes.length > 0">
+        <span
+          *ngFor="let questao of ProvaData.questoes"
+          class="badge badge-pill badge-primary ml-2 mb-2"
+          style="cursor: pointer;">
+          <a (click)="viewQuestao(questao.idQuestao)" class="text-white">
+            {{ questao.idQuestao }} - {{ questao.nome | TrucanteString:[30, '...'] }}
+          </a>
+        </span>
+      </div>
+      <div *ngIf="!ProvaData.questoes || ProvaData.questoes.length === 0">
+        <h4 class="text-muted">Prova sem questões cadastradas</h4>
+      </div>
+    </div>
+  </div>
+</div>

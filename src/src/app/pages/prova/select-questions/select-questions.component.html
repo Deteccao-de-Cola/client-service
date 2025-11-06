@@ -1,0 +1,31 @@
+<div class="row mt--7 mb-3">
+  <div class="col-12 order-xl-1">
+    <div class="card bg-secondary shadow">
+      <div class="card-header bg-white border-0 p-4">
+        <div *ngIf="prova" class="d-flex justify-content-between">
+          <div>
+            <h3 class="mb-0 text-capitalize">
+              #{{ prova.idProva }} / {{ prova.titulo }}
+            </h3>
+          </div>
+          <div class="">
+            <button 
+              (click)="onSubmit()" 
+              [disabled]="!provaForm.valid || disabled" 
+              class="btn btn-outline-success" 
+              type="submit">
+              Salvar 
+              <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body">
+        <app-selectable-questao-list 
+          [itemSelectedList]="itemSelectedList" 
+          (selectedListEmitter)="updateSelectedQuestions($event)">
+        </app-selectable-questao-list>
+      </div>
+    </div>
+  </div>
+</div>
