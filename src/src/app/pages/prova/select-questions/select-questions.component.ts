@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { BaseService } from 'src/app/shared/base.service';
 import { ProvaService } from '../shared/prova.service';
 import { Prova } from '../shared/prova';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-select-questions',
@@ -37,6 +38,7 @@ export class SelectQuestionsComponent {
   getData(resp) {
     this.prova = resp;
     this.itemSelectedList = this.prova['questoes'] || [];
+    this.updateSelectedQuestions(this.itemSelectedList.map((x) => {return x.id}))
   }
 
   ngOnInit() {
@@ -62,9 +64,51 @@ export class SelectQuestionsComponent {
     }
   }
 
-  onSubmit() {
-    this.toggleSubmit();
-    
-    
+
+  onSubmit(){
+    this.toggleSubmit()
+    this.provaService.updateQuestionsInputs(this.dataId, this.provaForm.value).subscribe({
+        next: (resp) => { 
+          this.provaService.getDataById(this.dataId ).subscribe((resp) => {this.getData(resp['data'])})
+          this.toggleSubmit()
+          Swal.fire({
+            position: 'top-end',
+            icon: 'success',
+            title: 'Registro atualizado com sucesso',
+            showConfirmButton: false,
+            timer: 2000
+          })
+        },
+        error: (err) =>  { 
+          this.toggleSubmit()
+          console.log("Bla", err)
+          Swal.fire({
+              position: 'center',
+              icon: 'error',
+              title: 'Conflito. A requisição não finalizou com sucesso',
+              text: JSON.stringify(err.error.errors),
+              showConfirmButton: true,
+            })
+
+        },
+        complete()  { 
+          console.log('Observable emitted the complete notification'); 
+        }
+      });
+      /*
+      () => {
+      this.provaService.getDataById(this.dataId ).subscribe((resp) => {this.getData(resp['data'])})
+
+      this.toggleSubmit()
+
+      Swal.fire({
+        position: 'top-end',
+        icon: 'success',
+        title: 'Registro atualizado com sucesso',
+        showConfirmButton: false,
+        timer: 2000
+      })
+    })
+  }*/
   }
 }

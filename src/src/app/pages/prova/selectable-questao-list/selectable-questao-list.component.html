@@ -15,22 +15,22 @@
     </span>
   </div>
 
-  <div>
-    <div class="text-center">
-      <button
-        type="button"
-        class="btn btn-primary ms-2 mt-4 mb-2 mr-2"
-        (click)="isCollapsed = ! isCollapsed"
-        [attr.aria-expanded]="!isCollapsed"
-        aria-controls="collapseExample"
-        >
-          Filtros avançados <i class="fa fa-filter" aria-hidden="true"></i>
-      </button>
+  <!--   
+    <div>
+      <div class="text-center">
+        <button
+          type="button"
+          class="btn btn-primary ms-2 mt-4 mb-2 mr-2"
+          (click)="isCollapsed = ! isCollapsed"
+          [attr.aria-expanded]="!isCollapsed"
+          aria-controls="collapseExample"
+          >
+            Filtros avançados <i class="fa fa-filter" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
-
-  </div>
-
-
+  -->
+  
   <app-dynamic-video-list
     (searchEmitter)="filterQuery($event)"
     (deleteEmitter)="deletedItem($event)"

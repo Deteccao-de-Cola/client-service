@@ -1,0 +1,105 @@
+<div class="assign-multiple-roles-container">
+  <h2>Atribuir Múltiplos Papéis</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="assignForm" (ngSubmit)="onSubmit()">
+    <!-- 
+    
+    <div class="form-group">
+      <label for="userId">Selecione o Usuário:</label>
+      <select 
+        id="userId" 
+        class="form-control" 
+        formControlName="userId"
+        (change)="onUserChange()"
+        [class.is-invalid]="assignForm.get('userId')?.invalid && assignForm.get('userId')?.touched">
+        <option value="">Escolha um usuário</option>
+        <option *ngFor="let user of users" [value]="user.id">
+          {{ user.name }} ({{ user.email }})
+        </option>
+      </select>
+      <div class="invalid-feedback" *ngIf="assignForm.get('userId')?.invalid && assignForm.get('userId')?.touched">
+        Selecione um usuário
+      </div>
+    </div>    
+    -->
+    <!--
+    
+    
+    <div class="col-12">
+        <label class="" for="">Roles:</label>
+        <app-dyamic-select
+            *ngIf="permissionsList"
+            [defaultItens]="permissionsList"
+            [closeOnSelect]="false"
+            [multiple]="true"
+            [bindLabel]="'name'"
+            bindValue="id"
+            [loading]="loading"
+            [urlFragment]="'permission'"
+            [urlGetDataById]="'permission'"
+            [fieldName]="'name'"
+            ngDefaultControl
+            formControlName="permissions"
+            placeholder="Selecionar Role"
+        ></app-dyamic-select>
+      </div>
+    </div>
+    -->
+
+    <div class="col-12">
+      <label class="" for="">Usuários:</label>
+      <app-dyamic-select
+          *ngIf="usersList"
+          [defaultItens]="usersList"
+          [closeOnSelect]="false"
+          [multiple]="true"
+          [bindLabel]="'name'"
+          bindValue="id"
+          [loading]="loading"
+          [urlFragment]="'users'"
+          [urlGetDataById]="'id'"
+          [fieldName]="'name'"
+          ngDefaultControl
+          formControlName="roleId"
+          placeholder="Selecionar Usuário"
+      ></app-dyamic-select>
+    </div>
+    
+    
+    <div class="col-12">
+      <label class="" for="">Permissions:</label>
+      <app-dyamic-select
+          *ngIf="rolesList"
+          [defaultItens]="rolesList"
+          [closeOnSelect]="false"
+          [multiple]="true"
+          [bindLabel]="'name'"
+          bindValue="id"
+          [loading]="loading"
+          [urlFragment]="'roles'"
+          [urlGetDataById]="'id'"
+          [fieldName]="'name'"
+          ngDefaultControl
+          formControlName="permissions"
+          placeholder="Selecionar Role"
+      ></app-dyamic-select>
+    </div>
+
+    
+    <button 
+      type="submit" 
+      class="btn btn-primary custom" 
+      [disabled]="loading">
+      <span *ngIf="loading" class="spinner-border spinner-border-sm mr-2"></span>
+      {{ loading ? 'Sincronizando...' : 'Sincronizar Papéis' }}
+    </button>
+  </form>
+</div>

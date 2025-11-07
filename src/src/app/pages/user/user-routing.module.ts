@@ -5,6 +5,7 @@ import { UpdateUserComponent } from './update-user/update-user.component';
 import { UserStatusComponent } from './user-status/user-status.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
+import { AssignMultipleRolesComponent } from './role-assignment/assign-role.component';
 
 const routes: Routes = [
   {
@@ -26,7 +27,13 @@ const routes: Routes = [
   { path: 'status',
     component: UserStatusComponent,
     data: { animation: 'openClosePage' }
+  },
+  { path: 'assign',
+    component:AssignMultipleRolesComponent,
+    data: { animation: 'openClosePage' }
   }
+  
+  
   // { path: 'payments/:id',
   //   component: PaymentDetailsComponent,
   //   data: { animation: 'openClosePage' }

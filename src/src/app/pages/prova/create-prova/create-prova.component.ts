@@ -70,7 +70,7 @@ export class CreateProvaComponent {
         showConfirmButton: false,
         timer: 2000
       }).then(() => {
-        this.router.navigate(['prova/update/' + resp['data']['idProva']]);
+        this.router.navigate(['prova/update/' + resp['data']['id']]);
       });
       this.toggleSubmit();
     }, error => {

@@ -78,7 +78,7 @@ export class ProvaService {
   }
   
   updateQuestionsInputs(id:number, formData:any): Observable<any> {
-    return this.http.put<Prova>(this.API_URL+'prova/update-questions/'+id, formData);
+    return this.http.post<Prova>(this.API_URL+'provas/'+id+'/questions',formData ,{ headers: { 'X-Skip-Interceptor': 'true' } });
   }
 
   getAll(): Observable<Prova[]> {

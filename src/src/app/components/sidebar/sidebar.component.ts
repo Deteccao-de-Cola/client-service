@@ -43,7 +43,13 @@ export const ROUTES: RouteInfo[] = [
     class: '',
     permission: ''
   },
-
+  {
+    path: '/user/assign',
+    title: 'Atribuir Papeis',
+    icon: 'fas fa-lock text-grey',
+    class: '',
+    permission: ''
+  },
   
   {
     path: '/questao',
@@ -60,6 +66,8 @@ export const ROUTES: RouteInfo[] = [
     permission: 'read prova'
   },
 
+
+  
 
 ];
 
