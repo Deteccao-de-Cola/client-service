@@ -1,0 +1,9 @@
+.selectedQuestions{
+  overflow-wrap: break-word!important;
+  white-space: normal !important;
+}
+:host ::ng-deep {
+  .desktopView.card, .questionFilterMobile.card, .desktopView .card-header{
+    background-color: rgba(47, 0, 255, 0);
+  }
+}

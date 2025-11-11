@@ -1,10 +1,9 @@
 
-import { Component, EventEmitter, Inject, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, ContentChild, EventEmitter, Inject, Input, Output, SimpleChanges, TemplateRef } from '@angular/core';
 import { LOCALE_ID } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { List } from '../../services/list/list'
 import { ListTableService } from '../../services/list-table/list-table.service'
-import { animate, style, transition, trigger } from '@angular/animations';
 import Swal from 'sweetalert2';
 import { BaseService } from '../base.service';
 import { ActivatedRoute } from '@angular/router';
@@ -37,6 +36,9 @@ export class DynamicTableComponent {
     @Output() searchEmitter = new EventEmitter<string>();
     @Output() deleteEmitter = new EventEmitter<number>();
     @Input() isHtml:boolean = false;
+    
+    @Input() additionalActionTemplate: TemplateRef<any> | null = null;
+
     protected currentPage:number = 1;
     protected first_page_url:string;
     protected last_page :number;

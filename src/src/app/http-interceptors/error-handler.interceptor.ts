@@ -18,6 +18,8 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
   constructor(private location:Location, private router:Router) {}
 
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+    const skipInterceptor = request.headers.has('X-Skip-Interceptor');
+
     var errorMessages = {
       // "200": "OK. A requisição foi bem sucedida.",
       "201": "Criado. A requisição foi bem sucedida.",
@@ -30,13 +32,18 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
       "403": "Proibido. <br> O servidor entende a requisição, mas se recusa a processá-la.",
       "404": "Não Encontrado. O recurso solicitado não foi encontrado no servidor.",
       "409": "Conflito. A requisição não pode ser completada devido a um conflito com o estado atual do recurso.",
-      "422": "Conflito. A requisição não pode ser completada.",
+      "422": "Conflito. A requisição finalizou com sucesso.",
       "500": "Erro Interno do Servidor. O servidor encontrou um erro ao processar a requisição.",
       "503": "Serviço Indisponível. O servidor está indisponível no momento e não pode processar a requisição.",
       "419": "Cookie expirado, por favor faça o login novamente."
     };
     return next.handle(request).pipe(
       catchError((error: HttpErrorResponse) => {
+
+        if (skipInterceptor) {
+          return throwError(() => error);
+        }
+
         let errorMsg = '';
         console.log("ERROR OCURRED",error.status)
 

@@ -1,0 +1,87 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
+import { Prova } from './prova';
+import { List } from 'src/app/services/list/list';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ProvaService {
+  constructor(private http: HttpClient) { }
+  private API_URL = environment.API_URL;
+
+  listAll(urlFragment: string, page: number, query: string, searchable: string, forms?: any): Observable<List> {
+    let queryParams = new HttpParams();
+    queryParams = queryParams.append("titulo", query);
+    queryParams = queryParams.append("page", page);
+    queryParams = queryParams.append("per_page", 15);
+    
+    if (forms && forms.idAssunto) {
+      queryParams = queryParams.append("idAssunto[]", forms.idAssunto == null ? '' : forms.idAssunto);
+    }
+
+    return this.http.get<List>(this.API_URL + 'provas', { params: queryParams });
+  }
+
+  verifyUnique(titulo: string): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/verify-unique', { titulo });
+  }
+
+  create(provaData: any): Observable<any> {
+    return this.http.post<Prova>(this.API_URL + 'provas', provaData);
+  }
+
+  getDataById(id: number): Observable<any> {
+    return this.http.get<Prova>(this.API_URL + 'provas/' + id);
+  }
+
+  updateDataInputs(id: number, formData: any): Observable<any> {
+    return this.http.put<Prova>(this.API_URL + 'provas/' + id, formData);
+  }
+
+  delete(id: number): Observable<any> {
+    return this.http.delete<any>(this.API_URL + 'provas/' + id);
+  }
+
+  getQuestionIdsFromContest(idProva: number): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'provas/' + idProva + '/questions');
+  }
+
+  getContestByUserId(): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'provas/user/solved');
+  }
+
+  getUserContest(idProva: number): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'provas/' + idProva + '/user-contest');
+  }
+
+  initProva(idProva: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/init', { idProva });
+  }
+
+  redoContest(idProva: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/redo', { idProva });
+  }
+
+  saveProvaEndTime(idProva: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/finalize', { idProva });
+  }
+
+  getResults(idProva: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/results', { idProva });
+  }
+
+  listAllProvas(): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'provas');
+  }
+  
+  updateQuestionsInputs(id:number, formData:any): Observable<any> {
+    return this.http.post<Prova>(this.API_URL+'provas/'+id+'/questions',formData ,{ headers: { 'X-Skip-Interceptor': 'true' } });
+  }
+
+  getAll(): Observable<Prova[]> {
+    return this.http.get<Prova[]>(this.API_URL + 'provas');
+  }
+}

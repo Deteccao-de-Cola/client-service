@@ -19,4 +19,5 @@ export interface User {
   aluno?:Aluno;
   professor?:Professor;
   schoolSufix?:string;
+  selected?: boolean;
 }

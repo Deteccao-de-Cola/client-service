@@ -1,0 +1,67 @@
+
+  <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+    <!-- 
+    <app-question-filter  (selectedListEmitter)="remapFilterParams($event)" ></app-question-filter>
+    
+    -->
+  </div>
+<div *ngIf="ListData">
+  <div class="mb-3 selectedQuestions">
+    Selecionados:
+    <span *ngFor="let item of itemSelectedList">
+      <span class="badge badge-primary p-1 m-1">{{
+        item.nome | TrucanteString : [40, "..."]
+      }}</span>
+    </span>
+  </div>
+
+  <!--   
+    <div>
+      <div class="text-center">
+        <button
+          type="button"
+          class="btn btn-primary ms-2 mt-4 mb-2 mr-2"
+          (click)="isCollapsed = ! isCollapsed"
+          [attr.aria-expanded]="!isCollapsed"
+          aria-controls="collapseExample"
+          >
+            Filtros avançados <i class="fa fa-filter" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  -->
+  
+  <app-dynamic-video-list
+    (searchEmitter)="filterQuery($event)"
+    (deleteEmitter)="deletedItem($event)"
+    (paginatorEmitter)="changePage($event)"
+    [items]="ListData"
+    customId="id"
+    searchable="nome"
+    tableName="Questao"
+    [filter]="['created_at']"
+    createUrl="create-questao"
+    urlFragment="questao"
+  >
+
+    <div class="table-responsive custom ">
+      <table class="table align-items-center table-flush">
+        <thead class="thead-light">
+          <tr>
+            <th scope="col">#Actions</th>
+            <th scope="col">Nome Questao</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let itemValue of ListData['data']">
+            <app-questao-item
+              (emmitItemSelect)="toggleSelection($event)"
+              [selectedItems]="itemSelectedList"
+              [ItemData]="itemValue"
+            ></app-questao-item> 
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </app-dynamic-video-list>
+</div>

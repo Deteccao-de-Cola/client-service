@@ -19,6 +19,8 @@ import { ProgressButtonModule } from 'src/app/shared/progress-button/progress-bu
 import { LoaderModule } from 'src/app/shared/loader/loader.module';
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { ImageInputModule } from 'src/app/shared/image-input/image-input.module';
+import { AssignMultipleRolesComponent } from './role-assignment/assign-role.component';
+import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynamic-video-list.module';
 
 
 @NgModule({
@@ -30,6 +32,7 @@ import { ImageInputModule } from 'src/app/shared/image-input/image-input.module'
     UserProfileComponent,
     UserProfileFormsComponent,
     RegisterUserComponent,
+    AssignMultipleRolesComponent
   ],
   imports: [
     CommonModule,
@@ -45,7 +48,8 @@ import { ImageInputModule } from 'src/app/shared/image-input/image-input.module'
     NgxMaskPipe,
     ImageInputModule,
     ProgressButtonModule,
-    LoaderModule
+    LoaderModule,
+    DynamicVideoListModule
   ],
   exports:[
     UpdateUserComponent,
