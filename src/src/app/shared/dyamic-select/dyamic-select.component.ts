@@ -20,7 +20,7 @@ export class DyamicSelectComponent implements ControlValueAccessor  {
   constructor(private baseService: BaseService){}
   @Input() urlFragment: string;
   @Input() fieldName: string;
-  @Input() defaultItens:[];
+  @Input() defaultItens:any[];
   @Input() multiple:boolean;
   @Input() bindLabel:string;
   @Input() closeOnSelect:boolean;
@@ -66,7 +66,7 @@ export class DyamicSelectComponent implements ControlValueAccessor  {
   getDefaultItemsData(){
     console.log("defaults", this.defaultItens );
     if(this.multiple == false){
-      if( this.defaultItens){
+      if(this.defaultItens){
         this.baseService.getById(this.urlGetDataById, this.defaultItens).subscribe((resp) => {
           this.dynamicDataList= [resp['data']] //Adiciona selecionados na lista
           this.selectedItems.push({id:resp['data']['id'] , name:resp['data'][this.fieldName]})//Adiciona na lista de selecionados com detalhes

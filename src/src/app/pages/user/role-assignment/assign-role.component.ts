@@ -1,8 +1,11 @@
 // src/app/components/assign-multiple-roles/assign-multiple-roles.component.ts
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Role, RoleAssignmentService } from '../shared/role-assignment.service';
 import { User } from '../shared/user';
+import { DyamicSelectComponent } from 'src/app/shared/dyamic-select/dyamic-select.component';
+import { RoleService } from '../../role/shared/role.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-assign-role',
@@ -10,91 +13,135 @@ import { User } from '../shared/user';
   styleUrls: ['./assign-role.component.scss']
 })
 export class AssignMultipleRolesComponent implements OnInit {
-  assignForm: FormGroup;
-  users: User[] = [];
+  roleForm: FormGroup;
   roles: Role[] = [];
-  selectedRoles: string[] = [];
+  allUsers: User[] = [];
+  usersInRole: User[] = [];
+  selectedRole: Role | null = null;
   loading = false;
-  successMessage = '';
-  errorMessage = '';
-  usersList = []; 
-  rolesList = []; 
+  saving = false;
+
+  selectedUserIds: Set<number> = new Set();
 
   constructor(
     private fb: FormBuilder,
-    private roleService: RoleAssignmentService
+    private userService: RoleAssignmentService 
   ) {
-    this.assignForm = this.fb.group({
-      userId: ['', [Validators.required]],
-      roleId: ['', [Validators.required]],
+    this.roleForm = this.fb.group({
+      roleId: [null, Validators.required]
     });
   }
 
   ngOnInit(): void {
-    this.loadUsers();
     this.loadRoles();
-  }
-
-  loadUsers(): void {
-    this.roleService.getUsers().subscribe({
-      next: (users) => {
-        console.log("users", users)  
-        this.users = users
-        
-      },
-      error: (err) => console.error('Erro ao carregar usuários', err)
-    });
+    this.loadAllUsers();
   }
 
   loadRoles(): void {
-    this.roleService.getRoles().subscribe({
-      next: (roles) => this.roles = roles,
-      error: (err) => console.error('Erro ao carregar papéis', err)
+    this.userService.getRoles().subscribe((roles) => {
+      this.roles = roles['data'];
     });
   }
 
-  onUserChange(): void {
-    const userId = this.assignForm.get('userId')?.value;
-    if (userId) {
-      this.roleService.getUserRoles(userId).subscribe({
-        next: (userRoles) => {
-          this.selectedRoles = userRoles.map(role => role.name);
-        },
-        error: (err) => console.error('Erro ao carregar papéis do usuário', err)
-      });
-    }
+  loadAllUsers(): void {
+    this.userService.getUsers().subscribe((users) => {
+        let allusers = users['data']
+        this.allUsers = allusers.map(user => ({ ...user, selected: false }));
+    });
   }
 
-  toggleRole(roleName: string): void {
-    const index = this.selectedRoles.indexOf(roleName);
-    if (index > -1) {
-      this.selectedRoles.splice(index, 1);
+  onRoleChange(event: any): void {
+    const roleId = event.target.value;
+    if (roleId) {
+      this.loadUsersFromRole(Number(roleId));
     } else {
-      this.selectedRoles.push(roleName);
+      this.usersInRole = [];
+      this.selectedUserIds.clear();
+      this.updateUserSelections();
     }
   }
 
-  isRoleSelected(roleName: string): boolean {
-    return this.selectedRoles.includes(roleName);
+  loadUsersFromRole(roleId: number): void {
+    this.loading = true;
+    this.selectedRole = this.roles.find(r => r.id === roleId) || null;
+
+    this.userService.geUsersFromRole(roleId).subscribe((users) => {
+      this.usersInRole = users;
+      this.selectedUserIds = new Set(users.map((u: User) => u.id));
+    
+      this.updateUserSelections();
+      
+      this.loading = false;
+      
+    });
   }
 
-  onSubmit(): void {
-      this.loading = true;
-      this.successMessage = '';
-      this.errorMessage = '';
-      console.log("Xa", this.rolesList)
-      console.log("Blau", this.usersList)
-      const userId = this.assignForm.get('userId')?.value;
+  updateUserSelections(): void {
+    this.allUsers = this.allUsers.map(user => ({
+      ...user,
+      selected: this.selectedUserIds.has(user.id)
+    }));
+  }
 
-      this.roleService.assignMultipleRoles(userId, this.selectedRoles).subscribe({
-        next: (response) => {
-          this.loading = false;
-          this.successMessage = 'Papéis sincronizados com sucesso!';
-        },
-        error: (err) => {
-          this.loading = false;
-          this.errorMessage = err.error?.message || 'Erro ao sincronizar papéis';
-        }
+  toggleUserSelection(user: User): void {
+    if (this.selectedUserIds.has(user.id)) {
+      this.selectedUserIds.delete(user.id);
+    } else {
+      this.selectedUserIds.add(user.id);
+    }
+    user.selected = !user.selected;
+  }
+
+  get allUsersSelected(): boolean {
+    return this.allUsers.length > 0 && 
+           this.allUsers.every(user => this.selectedUserIds.has(user.id));
+  }
+
+  get someUsersSelected(): boolean {
+    const selectedCount = this.allUsers.filter(user => this.selectedUserIds.has(user.id)).length;
+    return selectedCount > 0 && selectedCount < this.allUsers.length;
+  }
+
+  saveRoleAssignments(): void {
+    const roleId = this.roleForm.get('roleId')?.value;
+    
+    if (!roleId) {
+      Swal.fire({
+        icon: 'warning',
+        title: 'Aviso',
+        text: 'Por favor, selecione um papel',
+        confirmButtonColor: '#cb0c9f'
       });
+      return;
+    }
+
+    this.saving = true;
+    const userIdsArray = Array.from(this.selectedUserIds);
+
+    this.userService.assignMultipleRoles(roleId, userIdsArray).subscribe((response) => {
+        this.saving = false;
+        this.loadUsersFromRole(Number(roleId));
+
+        Swal.fire({
+          icon: 'success',
+          title: 'Sucesso',
+          text: `Papeis atribuidos com sucesso`,
+          timer: 4000,
+          showConfirmButton: false,
+          position: 'top-end'
+        });
+    });
+  }
+
+  resetSelections(): void {
+    this.roleForm.reset();
+    this.selectedRole = null;
+    this.usersInRole = [];
+    this.selectedUserIds.clear();
+    this.updateUserSelections();
+  }
+
+  getSelectedCount(): number {
+    return this.selectedUserIds.size;
   }
 }

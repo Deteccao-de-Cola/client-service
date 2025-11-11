@@ -20,6 +20,7 @@ import { LoaderModule } from 'src/app/shared/loader/loader.module';
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { ImageInputModule } from 'src/app/shared/image-input/image-input.module';
 import { AssignMultipleRolesComponent } from './role-assignment/assign-role.component';
+import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynamic-video-list.module';
 
 
 @NgModule({
@@ -47,7 +48,8 @@ import { AssignMultipleRolesComponent } from './role-assignment/assign-role.comp
     NgxMaskPipe,
     ImageInputModule,
     ProgressButtonModule,
-    LoaderModule
+    LoaderModule,
+    DynamicVideoListModule
   ],
   exports:[
     UpdateUserComponent,

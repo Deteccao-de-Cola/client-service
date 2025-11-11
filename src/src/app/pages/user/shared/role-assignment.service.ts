@@ -31,10 +31,10 @@ export class RoleAssignmentService {
     });
   }
 
-  assignMultipleRoles(userId: number, roleNames: string[]): Observable<any> {
+  assignMultipleRoles(roleId: number, userIds: number[]): Observable<any> {
     return this.http.post(`${this.API_URL}assign-roles`, {
-      userId,
-      roleNames
+      userId: userIds,  // Array of user IDs
+      roleId: roleId    // Single role ID as integer
     });
   }
 
@@ -48,5 +48,9 @@ export class RoleAssignmentService {
 
   getUserRoles(userId: number): Observable<Role[]> {
     return this.http.get<Role[]>(`${this.API_URL}users/${userId}/roles`);
+  }
+
+  geUsersFromRole(roleId: number): any {
+    return this.http.get<Role[]>(`${this.API_URL}role/assign-role`, {params: {'roleId' : roleId}});
   }
 }
