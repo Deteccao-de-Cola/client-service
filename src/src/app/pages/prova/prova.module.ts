@@ -24,6 +24,7 @@ import { NgbCollapse, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
 import { DynamicPaginatorModule } from 'src/app/shared/dynamic-paginator/dynamic-paginator.module';
 import { GuardPipeModule } from 'src/app/shared/guard-pipe/guard-pipe.module';
 import { SelectableQuestaoListComponent } from './selectable-questao-list/selectable-questao-list.component';
+import { ContestListComponent } from './list-student-contest/contest-list.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { SelectableQuestaoListComponent } from './selectable-questao-list/select
     PreviewModalComponent,
     ProvaItemComponent,
     ViewProvaComponent,
-    SelectableQuestaoListComponent
+    SelectableQuestaoListComponent,
+    ContestListComponent
   ],
   imports: [
     ProvaRoutingModule,

@@ -5,6 +5,7 @@ import { CreateProvaComponent } from './create-prova/create-prova.component';
 import { CommonModule } from '@angular/common';
 import { SelectQuestionsComponent } from './select-questions/select-questions.component';
 import { UpdateProvaComponent } from './update-prova/update-prova.component';
+import { ContestListComponent } from './list-student-contest/contest-list.component';
 
 const routes: Routes = [
   {
@@ -24,6 +25,11 @@ const routes: Routes = [
   {
     path : 'create',
     component: CreateProvaComponent,
+    data: {animtion: 'openClosePage'}
+  },
+  {
+    path : 'list-contests',
+    component: ContestListComponent,
     data: {animtion: 'openClosePage'}
   },
 ];
