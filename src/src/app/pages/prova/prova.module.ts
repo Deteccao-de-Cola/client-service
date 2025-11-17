@@ -25,6 +25,10 @@ import { DynamicPaginatorModule } from 'src/app/shared/dynamic-paginator/dynamic
 import { GuardPipeModule } from 'src/app/shared/guard-pipe/guard-pipe.module';
 import { SelectableQuestaoListComponent } from './selectable-questao-list/selectable-questao-list.component';
 import { ContestListComponent } from './list-student-contest/contest-list.component';
+import { SolveContestComponent } from './solve-contest/solve-contest.component';
+import { SolvedContestsComponent } from './solved-contests/solved-contests.component';
+import { GetSolvedByTrainComponent } from './contest-user-status/get-solved-by-train.component';
+import { ContestUserStatusComponent } from './user-status/contest-user-status.component';
 
 @NgModule({
   declarations: [
@@ -37,7 +41,11 @@ import { ContestListComponent } from './list-student-contest/contest-list.compon
     ProvaItemComponent,
     ViewProvaComponent,
     SelectableQuestaoListComponent,
-    ContestListComponent
+    ContestListComponent,
+    SolveContestComponent,
+    SolvedContestsComponent,
+    GetSolvedByTrainComponent,
+    ContestUserStatusComponent
   ],
   imports: [
     ProvaRoutingModule,

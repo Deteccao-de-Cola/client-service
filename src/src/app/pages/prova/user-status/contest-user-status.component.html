@@ -1,0 +1,114 @@
+<ng-template #itemTemplate let-item="item" let-onCollapseExpand="onCollapseExpand"
+  let-onCheckedChange="onCheckedChange">
+  <div class="row align-items-center">
+    <div [ngClass]="item.value?.root == true ? 'col-12' : 'col-6'">
+      <i *ngIf="(item.children?.length > 0 || item.value?.root == true) && withChild == 1" 
+         class="mr-1" 
+         (click)="onCollapseExpand()" 
+         aria-hidden="true">
+        <i *ngIf="item.collapsed == true" class="text-primary fas fa-folder"></i>
+        <i *ngIf="item.collapsed == false" class="text-primary fas fa-folder-open"></i>
+      </i>
+      <i *ngIf="(item.children === undefined && !item.value?.root) || withChild==0" 
+         class="mr-1" 
+         aria-hidden="true">
+        <i class="far fa-file-alt"></i>
+      </i>
+      <span>
+        {{ item.text }}
+      </span>
+    </div>
+    
+    <ng-container *ngIf="item.value?.root; else showNodeTree">
+      <div class="col-6">
+        <!-- Root item shows overall statistics -->
+        <div class="row justify-content-end align-items-center" *ngIf="item.value?.total > 0">
+          <span class="results-total-questions col-2 text-right px-1">
+            <small>
+              ({{ item.value?.total }})
+            </small>
+          </span>
+          <div class="bar-performance col-xl-4 col-lg-4 col-md-12 col-sm-12 px-0 text-center">
+            <div class="bar-hits" 
+                 [ngStyle]="{'width': (item.value?.hits * 100 / item.value?.total).toFixed(1) + '%'}">
+            </div>
+            <div class="bar-mistakes" 
+                 [ngStyle]="{'width': (100 - (item.value?.hits * 100 / item.value?.total)).toFixed(1) + '%'}">
+            </div>
+          </div>
+          <div class="results col-xl-6 col-lg-6 col-md-12 col-sm-12 text-right">
+            <strong class="text-success">
+              {{ ((item.value?.hits * 100) / item.value?.total).toFixed(1) }}%
+            </strong>
+            <span class="results-total-correct-questions px-1">
+              <small>
+                ({{ item.value?.hits }})
+              </small>
+            </span>
+            <strong class="text-danger">
+              {{ (100 - ((item.value?.hits * 100) / item.value?.total)).toFixed(1) }}%
+            </strong>
+            <span class="results-total-wrong-questions px-1">
+              <small>
+                ({{ item.value?.mistakes }})
+              </small>
+            </span>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+    
+    <ng-template #showNodeTree>
+      <div class="col-5 text-right" *ngIf="item.value?.total > 0; else noDataBlock">
+        <div class="row justify-content-end align-items-center">
+          <span class="results-total-questions col-2 text-right px-1">
+            <small>
+              ({{ item.value?.total }})
+            </small>
+          </span>
+          <div class="bar-performance col-xl-4 col-lg-4 col-md-12 col-sm-12 px-0 text-center">
+            <div class="bar-hits" 
+                 [ngStyle]="{'width': (item.value?.hits * 100 / item.value?.total).toFixed(1) + '%'}">
+            </div>
+            <div class="bar-mistakes" 
+                 [ngStyle]="{'width': (100 - (item.value?.hits * 100 / item.value?.total)).toFixed(1) + '%'}">
+            </div>
+          </div>
+          <div class="results col-xl-6 col-lg-6 col-md-12 col-sm-12 text-right">
+            <strong class="text-success">
+              {{ ((item.value?.hits * 100) / item.value?.total).toFixed(1) }}%
+            </strong>
+            <span class="results-total-correct-questions px-1">
+              <small>
+                ({{ item.value?.hits }})
+              </small>
+            </span>
+            <strong class="text-danger">
+              {{ (100 - ((item.value?.hits * 100) / item.value?.total)).toFixed(1) }}%
+            </strong>
+            <span class="results-total-wrong-questions px-1">
+              <small>
+                ({{ item.value?.mistakes }})
+              </small>
+            </span>
+          </div>
+        </div>
+      </div>
+      
+      <ng-template #noDataBlock>
+        <div class="text-center col-5">
+          <small class="text-muted">
+            Sem questões cadastradas
+          </small>
+        </div>
+      </ng-template>
+    </ng-template>
+  </div>
+</ng-template>
+
+<ngx-treeview
+  [itemTemplate]="itemTemplate"
+  [config]="configTreeView"
+  [items]="itemTreeView"
+  (selectedChange)="onSelectedChange($event)">
+</ngx-treeview>

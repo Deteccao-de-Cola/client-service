@@ -11,17 +11,15 @@
         </div>
       </section>
 
-
       <section class="app-table-content">
         <ng-container *ngIf="'read ' + roleName | guard">
-          <!-- Desktop/Tablet - Cards Grid -->
           <div class="container-fluid" *ngIf="dataLoaded | async">
             <div class="row g-3" *ngIf="noDataFound == false; else elseBlock">
-              <div class="col-12 col-md-6 col-lg-4 col-xl-3" *ngFor="let itemValue of itemValues">
+              <div class="col-12 col-md-6 col-lg-4 col-xl-3 mb-3" *ngFor="let item of items.data; let i = index">
                 <div class="card h-100 shadow-sm" [ngClass]="showLoad ? 'loading' : 'ready'">
-                  <div class="card-body">
+                  <div class="card-body"  >
                     <!-- Card Data -->
-                    <div class="mb-2" *ngFor="let item of items.data; let i = index">
+                    <div class="mb-2">
                       <strong>
                         # {{ i }} {{item.titulo}}
                       </strong>
@@ -35,17 +33,15 @@
                       </p>
                     </div>
                   </div>
-                  
-                  <!-- Card Actions -->
                   <div class="card-footer bg-transparent" 
                       >
-                    <div class="d-flex gap-2">
-                      <button 
+                      
+                    <div class="d-flex gap-2 mt-2">
+                      <a 
                         class="btn btn-sm btn-outline-primary" 
-                        *ngIf="'update ' + roleName | guard" 
-                        routerLink="./update/{{ itemValue.id }}">
+                        routerLink="/prova/solve/{{ item.id }}">
                         <i class="fa fa-eye fa-fw" aria-hidden="true"></i>
-                      </button>
+                      </a>                      
                     </div>
                   </div>
                 </div>

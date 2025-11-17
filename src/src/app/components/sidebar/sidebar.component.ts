@@ -65,10 +65,21 @@ export const ROUTES: RouteInfo[] = [
     class: '',
     permission: 'read prova'
   },
-
-
+  {
+    path: '/prova/list-contests',
+    title: 'Provas disponíveis',
+    icon: 'fas fa-book-reader',
+    class: '',
+    permission: 'read prova'
+  },
+  {
+    path: '/prova/my-contests',
+    title: 'Minhas Provas',
+    icon: 'fas fa-bookmark',
+    class: '',
+    permission: 'read prova'
+  },
   
-
 ];
 
 @Component({

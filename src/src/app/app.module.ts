@@ -42,9 +42,6 @@ registerLocaleData(localeBr, 'pt')
         RouterModule,
         AppRoutingModule,
         TreeviewModule.forRoot(),
-        // TreeviewModule.forRoot(),
-
-        // PasswordStrengthMeterModule.forRoot(),
         NgSelectModule,
         GuardPipeModule,
         ApiUrlPipeModule,

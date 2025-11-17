@@ -1,0 +1,240 @@
+<div class="header pb-6 mt--9 pt-5 pt-md-7">
+  <div class="container-fluid">
+    <div class="header-body">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1 class="text-dark mb-0">{{ provaInfo?.titulo || 'Resolvendo Prova' }}</h1>
+        </div>
+        <div class="col-lg-6 text-right" *ngIf="provaInfo?.tempoMaximo">
+          <div class="timer-container">
+            <div class="timer-box" [ngClass]="{
+              'timer-warning': getTimePercentage() <= 50 && getTimePercentage() > 20,
+              'timer-danger': getTimePercentage() <= 20
+            }">
+              <i class="fas fa-clock"></i>
+              <span class="timer-text">{{ formatTime(timeRemaining) }}</span>
+            </div>
+            <small class="text-white d-block mt-1">Tempo restante</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt--6" *ngIf="currentQuestion">
+  <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12">
+    <div class="card bg-secondary shadow">
+      <div class="card-header bg-white border-0">
+        <div class="d-flex justify-content-between align-items-center">
+          <h3 class="mb-0 text-capitalize">
+            Questão {{ currentQuestionCounter }} de {{ totalQuestions }}
+          </h3>
+
+          <nav aria-label="..." class="ml-2">
+            <ul class="pagination justify-content-center mb-0">
+              <li class="page-item" [class.disabled]="currentQuestionCounter === 1">
+                <a
+                  class="page-link"
+                  (click)="prevInQueue()"
+                  [class.disabled]="currentQuestionCounter === 1"
+                  href="javascript:void(0)"
+                  tabindex="-1"
+                >
+                  <i class="fas fa-angle-left"></i>
+                  <span class="sr-only">Anterior</span>
+                </a>
+              </li>
+              <li class="page-item" [class.disabled]="currentQuestionCounter >= totalQuestions">
+                <a
+                  class="page-link"
+                  (click)="nextInQueue()"
+                  [class.disabled]="currentQuestionCounter >= totalQuestions"
+                  href="javascript:void(0)"
+                >
+                  <i class="fas fa-angle-right"></i>
+                  <span class="sr-only">Próxima</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <!-- ID da Questão -->
+        <div class="mb-3">
+          <span class="badge badge-primary badge-lg">
+            <i class="fas fa-hashtag"></i> Questão {{ currentQuestion.id || currentQuestion.idQuestao }}
+          </span>
+        </div>
+
+        <!-- Enunciado da Questão -->
+        <div class="question-content mb-4" [innerHTML]="currentQuestion.nome"></div>
+
+        <!-- Alternativas -->
+        <div class="mt-4 mb-3">
+          <h4 class="text-uppercase text-muted mb-3" style="font-size: 0.875rem; letter-spacing: 0.5px;">
+            <i class="fas fa-list-ul"></i> Alternativas:
+          </h4>
+        </div>
+
+        <form [formGroup]="questionForm">
+          <div class="alternatives-container">
+            <ng-container *ngFor="let opcao of currentQuestion.alternativas; let i = index">
+              <div class="form-check mb-3 alternative-item" [class.selected]="opcao.id == idQuestao.value">
+                <input
+                  class="form-check-input"
+                  [attr.checked]="opcao.id == idQuestao.value ? true : null"
+                  formControlName="idQuestao"
+                  type="radio"
+                  id="alternativa{{ opcao.id }}"
+                  value="{{ opcao.id }}"
+                />
+                <label class="form-check-label w-100" for="alternativa{{ opcao.id }}">
+                  <div class="alternative-content">
+                    <span class="alternative-letter">{{ getAlternativeLetter(i) }})</span>
+                    <span class="alternative-text" [innerHtml]="opcao.alternativa"></span>
+                  </div>
+                </label>
+              </div>
+            </ng-container>
+          </div>
+        </form>
+
+        <!-- Botão de Remover Resposta -->
+        <div class="text-left mt-4" *ngIf="idQuestao.value">
+          <button
+            type="button"
+            (click)="removeAnswer()"
+            class="btn btn-sm btn-outline-warning"
+          >
+            <i class="fas fa-eraser"></i> Remover resposta
+          </button>
+        </div>
+
+        <!-- Seção de Qualificação (Colapsável) -->
+        <div #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed" class="mt-4">
+          <hr />
+          <app-qualifier [QuestaoData]="currentQuestion"></app-qualifier>
+        </div>
+      </div>
+
+      <div class="card-footer bg-white">
+        <div class="d-flex justify-content-between align-items-center">
+          <button 
+            class="btn btn-outline-secondary"
+            (click)="isCollapsed = !isCollapsed"
+          >
+            <i class="fas" [ngClass]="isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
+            {{ isCollapsed ? 'Mostrar' : 'Ocultar' }} detalhes
+          </button>
+
+          <div>
+            <button 
+              class="btn btn-success"
+              (click)="nextInQueue()"
+              *ngIf="currentQuestionCounter < totalQuestions"
+            >
+              Próxima <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel Lateral -->
+  <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12" *ngIf="questionList">
+    <div class="card bg-secondary shadow sticky-sidebar">
+      <div class="card-header bg-white border-0">
+        <h4 class="mb-0">
+          <i class="fas fa-list"></i> Navegação
+        </h4>
+      </div>
+
+      <div class="card-body">
+        <!-- Estatísticas -->
+        <div class="stats-container mb-4">
+          <div class="stat-item">
+            <div class="stat-value text-success">{{ getAnsweredCount() }}</div>
+            <div class="stat-label">Respondidas</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value text-warning">{{ getUnansweredCount() }}</div>
+            <div class="stat-label">Não Respondidas</div>
+          </div>
+        </div>
+
+        <!-- Lista de Questões -->
+        <div class="card-question-list">
+          <span *ngFor="let item of questionList">
+            <a
+              href="javascript:void(0)"
+              (click)="callActualQuestion(item['idQuestao'] || item['id'])"
+              [title]="'Questão ' + (item['idQuestao'] || item['id']) + (item['resposta'] ? ' (Respondida)' : ' (Não respondida)')"
+            >
+              <span
+                class="badge badge-question p-2 m-1"
+                [ngClass]="{
+                  'badge-success': item['resposta'] != null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao']),
+                  'badge-light': item['resposta'] == null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao']),
+                  'badge-info': (item['idQuestao'] || item['id']) == (currentQuestion['id'] || currentQuestion['idQuestao'])
+                }"
+              >
+                {{ item["idQuestao"] || item["id"] }}
+                <i 
+                  class="fas fa-check-circle ml-1" 
+                  *ngIf="item['resposta'] != null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao'])"
+                ></i>
+              </span>
+            </a>
+          </span>
+        </div>
+
+        <!-- Botões de Ação -->
+        <div class="mt-4">
+          <button 
+            (click)="confirmEndAttempt()" 
+            class="btn btn-success btn-block"
+            [disabled]="submittingProva"
+          >
+            <i class="fas" [ngClass]="submittingProva ? 'fa-spinner fa-spin' : 'fa-check'"></i>
+            {{ submittingProva ? 'Finalizando...' : 'Finalizar Prova' }}
+          </button>
+          
+          <button 
+            (click)="confirmExitProva()" 
+            class="btn btn-outline-secondary btn-block mt-2"
+          >
+            <i class="fas fa-sign-out-alt"></i> Sair sem finalizar
+          </button>
+        </div>
+
+        <!-- Legenda -->
+        <div class="legend mt-4">
+          <small class="text-muted d-block mb-2"><strong>Legenda:</strong></small>
+          <div class="d-flex align-items-center mb-1">
+            <span class="badge badge-info mr-2">N</span>
+            <small class="text-muted">Questão atual</small>
+          </div>
+          <div class="d-flex align-items-center mb-1">
+            <span class="badge badge-success mr-2">N</span>
+            <small class="text-muted">Respondida</small>
+          </div>
+          <div class="d-flex align-items-center">
+            <span class="badge badge-light mr-2">N</span>
+            <small class="text-muted">Não respondida</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" *ngIf="loading">
+  <div class="spinner-border text-light" role="status">
+    <span class="sr-only">Carregando...</span>
+  </div>
+</div>

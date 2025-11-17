@@ -1,5 +1,6 @@
 export interface Prova {
   idProva: number;
+  id: number;
   titulo: string;
   tempoMaximo: number | null;
   dataHoraAplicacao: string | null;
