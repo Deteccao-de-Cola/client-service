@@ -1,4 +1,4 @@
-<div class="header pb-6 mt--9 pt-5 pt-md-7">
+<div class="header pb-6 mt--9 ">
   <div class="container-fluid">
     <div class="header-body">
       <div class="row align-items-center">
@@ -28,7 +28,8 @@
       <div class="card-header bg-white border-0">
         <div class="d-flex justify-content-between align-items-center">
           <h3 class="mb-0 text-capitalize">
-            Questão {{ currentQuestionCounter }} de {{ totalQuestions }}
+            Questão {{ currentQuestion.id || currentQuestion.idQuestao }}
+            <!-- Questão {{ currentQuestionCounter }} de {{ totalQuestions }} -->
           </h3>
 
           <nav aria-label="..." class="ml-2">
@@ -62,12 +63,7 @@
       </div>
 
       <div class="card-body">
-        <!-- ID da Questão -->
-        <div class="mb-3">
-          <span class="badge badge-primary badge-lg">
-            <i class="fas fa-hashtag"></i> Questão {{ currentQuestion.id || currentQuestion.idQuestao }}
-          </span>
-        </div>
+        
 
         <!-- Enunciado da Questão -->
         <div class="question-content mb-4" [innerHTML]="currentQuestion.nome"></div>
@@ -95,9 +91,7 @@
                   <div class="alternative-content">
                     
                     <span class="alternative-text ml-4 mt-1" [innerHtml]="opcao.alternativa"></span>
-                  <span>
-                      {{ opcao.id == idQuestao.value | json }}
-                    </span>
+                  
                   </div>
                 </label>
               </div>

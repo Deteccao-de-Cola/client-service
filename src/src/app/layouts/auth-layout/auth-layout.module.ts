@@ -9,19 +9,25 @@ import { LoginComponent } from '../../pages/login/login.component';
 import { RegisterComponent } from '../../pages/register/register.component';
 import { ProgressButtonModule } from 'src/app/shared/progress-button/progress-button.module';
 import { ResendAccountConfirmEmailComponent } from 'src/app/pages/resend-account-confirm-email/resend-account-confirm-email.component';
+import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 @NgModule({
   imports: [
     CommonModule,
     RouterModule.forChild(AuthLayoutRoutes),
     FormsModule,
     ReactiveFormsModule,
-    ProgressButtonModule
+    ProgressButtonModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
     // NgbModule
   ],
   declarations: [
     LoginComponent,
     RegisterComponent,
     ResendAccountConfirmEmailComponent,
-  ]
+  ],
+  providers: [
+    provideNgxMask()
+  ],
 })
 export class AuthLayoutModule { }

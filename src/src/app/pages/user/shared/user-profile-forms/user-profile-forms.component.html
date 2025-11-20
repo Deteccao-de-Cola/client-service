@@ -26,6 +26,8 @@
         placeholder="Nome"
       />
     </div>
+
+    
     <div class="form-group">
       <label for="identificationNumber"> CPF </label>
       <input
@@ -34,6 +36,7 @@
         required
         id="input-first-name"
         [formControl]="CPF"
+        mask="000.000.000-00" 
         class="form-control form-control-alternative"
         placeholder="Ex: 00000000008, deve ser sem pontuacao"
       />

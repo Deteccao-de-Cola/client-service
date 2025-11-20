@@ -181,13 +181,9 @@
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s ease;
     min-width: 45px;
     text-align: center;
 
-    &:hover {
-      transform: scale(1.1);
-    }
 
     &.badge-light {
       background-color: #fff;
@@ -203,7 +199,6 @@
     &.badge-info {
       background-color: #11cdef;
       border: 2px solid #11cdef;
-      animation: pulse-current 2s infinite;
     }
   }
 }

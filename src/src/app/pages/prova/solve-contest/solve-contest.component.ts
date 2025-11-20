@@ -144,8 +144,9 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         }
         
         const index = this.questionList.findIndex(x => 
-          (x.id === this.currentQuestion.idQuestao) || (x.idQuestao === this.currentQuestion.idQuestao)
+          (x.id == this.currentQuestion.idQuestao)
         );
+        console.log("INDEXXX", index ,this.questionList)
         this.currentQuestionCounter = index + 1;
         this.idQuestao.setValue(data?.resposta || null);
         this.loading = false;
@@ -270,13 +271,13 @@ export class SolveContestComponent implements OnInit, OnDestroy {
    * Navega para a questão anterior
    */
   prevInQueue(): void {
-    const currentId = this.currentQuestion.idQuestao || this.currentQuestion.idQuestao;
+    const currentId = this.currentQuestion.idQuestao;
     const index = this.questionList.findIndex(x => 
-      (x.id === currentId) || (x.idQuestao === currentId)
+      (x.idQuestao === currentId)
     );
     if (index > 0) {
       const nextQuestion = this.questionList[index - 1];
-      this.callActualQuestion(nextQuestion.idQuestao || nextQuestion.id);
+      this.callActualQuestion(nextQuestion.idQuestao);
     }
   }
 
@@ -284,10 +285,11 @@ export class SolveContestComponent implements OnInit, OnDestroy {
    * Navega para a próxima questão
    */
   nextInQueue(): void {
-    const currentId = this.currentQuestion.idQuestao || this.currentQuestion.idQuestao;
+    const currentId = this.currentQuestion.id;
     const index = this.questionList.findIndex(x => 
-      (x.id === currentId) || (x.idQuestao === currentId)
+      (x.idQuestao === currentId)
     );
+    console.log(index , this.totalQuestions, this.currentQuestion, 'questionList', this.questionList)
     if (index < this.totalQuestions - 1) {
       const nextQuestion = this.questionList[index + 1];
       this.callActualQuestion(nextQuestion.idQuestao || nextQuestion.id);
@@ -393,7 +395,7 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         text: 'Sua prova foi finalizada com sucesso.',
         confirmButtonText: 'Ver Resultado'
       }).then(() => {
-        this.router.navigate(['/questao/get-solved-by-train/', this.dataId]);
+        this.router.navigate(['/prova/solved/', this.dataId]);
       });
     } catch (error) {
       console.error('Erro ao finalizar prova:', error);

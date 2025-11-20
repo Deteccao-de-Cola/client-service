@@ -10,6 +10,7 @@ export interface Prova {
 }
 
 export interface Questao {
+  id?: number;
   idQuestao: number;
   nome: string;
   descricao: string;
