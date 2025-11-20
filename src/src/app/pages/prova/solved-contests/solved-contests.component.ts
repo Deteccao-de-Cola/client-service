@@ -58,14 +58,11 @@ export class SolvedContestsComponent extends DynamicTableComponent {
     this.getData(this.page, this.query);
   }
 
-  getData(page: number, query: string = '') {
-    console.log('get data params', query);
-    
+  getData(page: number, query: string = '') {  
     this.provaService.listUserContests().subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;
-        console.log("TESTE", this.items)
         this.convertData(this.page, this.query);
         this.dataLoaded = Promise.resolve(true);
       }

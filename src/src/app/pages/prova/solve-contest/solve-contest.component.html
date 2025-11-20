@@ -93,8 +93,11 @@
                 />
                 <label class="form-check-label w-100" for="alternativa{{ opcao.id }}">
                   <div class="alternative-content">
-                    <span class="alternative-letter">{{ getAlternativeLetter(i) }})</span>
-                    <span class="alternative-text" [innerHtml]="opcao.alternativa"></span>
+                    
+                    <span class="alternative-text ml-4 mt-1" [innerHtml]="opcao.alternativa"></span>
+                  <span>
+                      {{ opcao.id == idQuestao.value | json }}
+                    </span>
                   </div>
                 </label>
               </div>
@@ -122,14 +125,7 @@
 
       <div class="card-footer bg-white">
         <div class="d-flex justify-content-between align-items-center">
-          <button 
-            class="btn btn-outline-secondary"
-            (click)="isCollapsed = !isCollapsed"
-          >
-            <i class="fas" [ngClass]="isCollapsed ? 'fa-chevron-down' : 'fa-chevron-up'"></i>
-            {{ isCollapsed ? 'Mostrar' : 'Ocultar' }} detalhes
-          </button>
-
+          
           <div>
             <button 
               class="btn btn-success"

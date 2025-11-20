@@ -5,7 +5,7 @@ import { UserRoutingModule } from './user-routing.module';
 import { UpdateUserComponent } from './update-user/update-user.component';
 import { ListUserComponent } from './list-user/list-user.component';
 import { UserComponent } from './user.component';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DynamicTableModule } from 'src/app/shared/dynamic-table/dynamic-table.module';
 import { FlatpickrModule } from 'angularx-flatpickr';
 import { ModalModule } from 'src/app/shared/modal/modal.module';
@@ -21,6 +21,7 @@ import { RegisterUserComponent } from './register-user/register-user.component';
 import { ImageInputModule } from 'src/app/shared/image-input/image-input.module';
 import { AssignMultipleRolesComponent } from './role-assignment/assign-role.component';
 import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynamic-video-list.module';
+import { JaccardChartComponent } from './result-view/jaccard-chart.component';
 
 
 @NgModule({
@@ -32,7 +33,8 @@ import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynami
     UserProfileComponent,
     UserProfileFormsComponent,
     RegisterUserComponent,
-    AssignMultipleRolesComponent
+    AssignMultipleRolesComponent,
+    JaccardChartComponent,
   ],
   imports: [
     CommonModule,
@@ -49,7 +51,8 @@ import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynami
     ImageInputModule,
     ProgressButtonModule,
     LoaderModule,
-    DynamicVideoListModule
+    DynamicVideoListModule,
+    FormsModule
   ],
   exports:[
     UpdateUserComponent,

@@ -88,4 +88,9 @@ export class ProvaService {
   listUserContests(): Observable<any> {
     return this.http.get<any>(this.API_URL + 'provas/user/solved');
   }
+
+  generateReport(examId, jaccardIndex): Observable<any> {
+    
+    return this.http.get<any>(this.API_URL + 'api/detection',{params: {examId: examId, jaccardIndex: jaccardIndex}});
+  }
 }
