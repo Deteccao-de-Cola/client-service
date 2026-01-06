@@ -19,6 +19,7 @@ export class RegisterComponent implements OnInit {
   registerForm = this.fb.group({
     name: ['', Validators.compose([Validators.required, Validators.minLength(4)])],
     email: ['', { validators: Validators.compose([Validators.required, Validators.email]), updateOn: 'blur' }],
+    cpf: ['', { validators: Validators.compose([Validators.required, Validators.minLength(11)]), updateOn: 'blur' }],
     password: ['', Validators.compose([Validators.required, Validators.minLength(6)])],
     password_confirmation: ['', { validators: [Validators.compose([Validators.required, Validators.minLength(6)])] }]
   }, { validators: RegisterDirective.validatePassword }
@@ -27,6 +28,7 @@ export class RegisterComponent implements OnInit {
 
   get name() { return this.registerForm.get('name'); }
   get email() { return this.registerForm.get('email'); }
+  get cpf() { return this.registerForm.get('cpf'); }
   get password() { return this.registerForm.get('password'); }
   get password_confirmation() { return this.registerForm.get('password_confirmation'); }
 
@@ -65,24 +67,6 @@ export class RegisterComponent implements OnInit {
             this.router.navigate(['resend-account-confirm']);
           }
         })
-        // this.authService.getUserPermission().subscribe(
-        //   (resp) => {
-        //     Swal.fire({
-        //       position: 'top-end',
-        //       icon: 'success',
-        //       title: 'Login feito com sucesso',
-        //       showConfirmButton: false,
-        //       timer: 1500
-        //     }).then(()=>{
-        //       console.log(resp)
-        //       localStorage.setItem('permissions', JSON.stringify(resp['data'].map((x) => {return x.name})));
-        //       this.router.navigate(['curso/list-all']);
-        //     })
-        //   },
-        // )
-        //   this.loading = false;
-        //   this.disabled = false;
-
       },
       (error) => {
         console.log(error.message)

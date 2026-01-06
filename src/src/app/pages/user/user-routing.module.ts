@@ -6,6 +6,7 @@ import { UserStatusComponent } from './user-status/user-status.component';
 import { UserProfileComponent } from './user-profile/user-profile.component';
 import { RegisterUserComponent } from './register-user/register-user.component';
 import { AssignMultipleRolesComponent } from './role-assignment/assign-role.component';
+import { JaccardChartComponent } from './result-view/jaccard-chart.component';
 
 const routes: Routes = [
   {
@@ -28,8 +29,14 @@ const routes: Routes = [
     component: UserStatusComponent,
     data: { animation: 'openClosePage' }
   },
-  { path: 'assign',
+  { 
+    path: 'assign',
     component:AssignMultipleRolesComponent,
+    data: { animation: 'openClosePage' }
+  },
+  {
+    path: 'dashboard/:id',
+    component:JaccardChartComponent,
     data: { animation: 'openClosePage' }
   }
   

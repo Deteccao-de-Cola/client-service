@@ -32,7 +32,6 @@ export class UpdateUserComponent {
     name: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
     password: [''],
-    apelido: ['', Validators.maxLength(60)],
     CPF: ['', Validators.pattern(/^\d{11}$/)],
     dataNascimento: [''],
     status: ['', Validators.required],
@@ -45,7 +44,6 @@ export class UpdateUserComponent {
   get name() {return this.userForm.get('name');}
   get email() {return this.userForm.get('email');}
   get password() {return this.userForm.get('password');}
-  get apelido() {return this.userForm.get('apelido');}
   get CPF() {return this.userForm.get('CPF');}
   get dataNascimento() {return this.userForm.get('dataNascimento');}
   get status() {return this.userForm.get('status');}
@@ -64,13 +62,11 @@ export class UpdateUserComponent {
   getData(resp){
     this.user = resp
     this.name.setValue(this.user.name);
-    this.apelido.setValue(this.user.apelido);
     this.email.setValue(this.user.email);
     this.CPF.setValue(this.user.CPF);
     this.dataNascimento.setValue(this.user.dataNascimento);
     this.status.setValue(this.user.status.toString());
     this.fotoPerfil.setValue(this.user.fotoPerfil);
-    this.schoolSufix.setValue(this.user.schoolSufix);
     this.roles.setValue( this.user['roles'].map((x) => {return x['id']}));
     this.rolesList = this.user['roles']
 

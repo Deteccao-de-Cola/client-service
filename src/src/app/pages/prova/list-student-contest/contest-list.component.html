@@ -1,0 +1,128 @@
+<div class="container mt--9 mb-3">
+
+  <div class=" mt-4">
+    <div class="">
+
+      <section class="table-custom-header">
+        <div class="row justify-content-between align-items-center mb-4">
+          <div class="col-auto">
+            <h2 class="text-muted my-auto">{{ tableName }}</h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-table-content">
+        <ng-container *ngIf="'read ' + roleName | guard">
+          <div class="container-fluid" *ngIf="dataLoaded | async">
+            <div class="row g-3" *ngIf="noDataFound == false; else elseBlock">
+              <div class="col-12 col-md-6 col-lg-4 col-xl-3 mb-3" *ngFor="let item of items.data; let i = index">
+                <div class="card h-100 shadow-sm" [ngClass]="showLoad ? 'loading' : 'ready'">
+                  <div class="card-body"  >
+                    <!-- Card Data -->
+                    <div class="mb-2">
+                      <strong>
+                        # {{ i }} {{item.titulo}}
+                      </strong>
+                      
+                      <p>
+                        Tempo Máximo: {{ item.tempoMaximo }} min
+                      </p>
+
+                      <p>
+                        Aplicação: {{ item.dataHoraAplicacao }}
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card-footer bg-transparent" 
+                      >
+                      
+                    <div class="d-flex gap-2 mt-2">
+                      <a 
+                        class="btn btn-sm btn-outline-primary" 
+                        routerLink="/prova/solve/{{ item.id }}">
+                        <i class="fa fa-eye fa-fw" aria-hidden="true"></i>
+                      </a>                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- No Data Found -->
+            <ng-template #elseBlock>
+              <div class="row justify-content-center align-items-center pt-4">
+                <div class="col-12 text-center align-self-center">
+                  <h1 class="text-muted">Sem dados</h1>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+
+          <!-- Mobile View -->
+          <div class="d-md-none" *ngIf="dataLoaded | async">
+            <ng-container *ngIf="noDataFound == false; else mobileElseBlock">
+              <div 
+                *ngFor="let itemValue of itemValues" 
+                class="card mb-3 shadow-sm">
+                <div class="card-body">
+                  <div 
+                    [ngClass]="showLoad ? 'loading' : 'ready'" 
+                    class="mb-2" 
+                    *ngFor="let value of objectValues(itemValue); let i = index">
+                    <strong class="d-block">
+                      {{ labels[i] | TrucanteString:[10, '.'] }}:
+                    </strong>
+                    <span [ngClass]="showLoad ? 'loading' : 'ready'">
+                      {{ value | TrucanteString:[30, '...'] }}
+                    </span>
+                  </div>
+                </div>
+                
+                <!-- Mobile Actions -->
+                <div class="card-footer bg-transparent" 
+                    *ngIf="('update ' + roleName | guard) || ('delete ' + roleName | guard)">
+                  <div class="d-flex gap-2">
+                    <button 
+                      class="btn btn-sm btn-outline-primary" 
+                      *ngIf="'update ' + roleName | guard" 
+                      routerLink="./update/{{ itemValue.id }}">
+                      <i class="fa fa-pencil-alt fa-fw" aria-hidden="true"></i>
+                    </button>
+                    <button 
+                      class="btn btn-outline-danger btn-sm" 
+                      *ngIf="('delete ' + roleName | guard) && (deleteOption == true)" 
+                      (click)="destroyRow(itemValue.id)">
+                      <i class="fa fa-trash fa-fw"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            
+            <ng-template #mobileElseBlock>
+              <div class="row justify-content-center align-items-center pt-4">
+                <div class="col-12 text-center align-self-center">
+                  <h1 class="text-muted">Sem dados</h1>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+
+          <div *ngIf="!dataLoaded">
+            <div class="text-center">
+              <app-loader></app-loader>
+            </div>
+          </div>
+          <br>
+
+          <app-dynamic-paginator 
+            (searchEmitter)="searchDatabase($event)" 
+            (paginatorEmitter)="changePage($event)" 
+            [data]="items">
+          </app-dynamic-paginator>
+
+        </ng-container>
+      </section>
+    </div>
+  </div>
+</div>

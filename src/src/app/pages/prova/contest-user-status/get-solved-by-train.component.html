@@ -1,0 +1,124 @@
+<div class="row mt--9 mb-3">
+  <div class="col-10">
+    <div class="card mb-4">
+      <div class="card-heder">
+        <div class="d-flex justify-content-between align-items-center">
+          <h1 class="m-4 text-muted">Resultado</h1>
+          <h3 class="mx-4 text-muted mb-0">
+            {{ totalQuestions }} Questões
+          </h3>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-12">
+      <app-collapse-accordion [name]="'Correções'" *ngIf="questionList">
+        <ng-container *ngFor="let item of questionList; let i = index;">
+          <app-collapse-item [item]="item" [name]="'Questão #' + (i+1) + ' > ' + (item.nome || 'Sem título') | TrucanteString:[70, '...']">
+            <strong><h4>Questão:</h4></strong>
+            <div [innerHTML]="item.nome || item.descricao"></div>
+            <div class="mt-4">
+              <strong class="mt-4">Alternativas:</strong>
+              <ng-container *ngFor="let itemAlternativa of item.alternativas">
+                <div class="form-check">
+                  <input
+                    disabled
+                    class="form-check-input"
+                    [attr.checked]="((item.responde && item.responde[0] !== undefined) && item.responde?.[0]?.resposta == itemAlternativa.id) ? true : null"   type="radio"
+                  />
+                  <label 
+                    [class.correctAnswer]="item.opcaoCorreta == itemAlternativa.id" 
+                    [class.wrongAnswer]="item.responde && item.responde?.[0]?.resposta == itemAlternativa.id && item.opcaoCorreta != itemAlternativa.id" 
+                    class="form-check-label">
+                    <span [innerHtml]="itemAlternativa.descricao"></span>
+                  </label>
+
+                  <label *ngIf="(!item.responde || item.responde[0]===undefined)"  class="form-check-label">
+                    <span [innerHtml]="itemAlternativa.descricao"></span>
+                  </label>
+                </div>
+              </ng-container>
+              <br>
+              Respondido em:
+              
+              <span *ngIf="item.responde && item.responde[0]" class="badge badge-light">
+                {{ item.responde[0].dataHoraResposta | date:'dd/MM/yyyy H:mm:ss' }}
+              </span>
+              <span *ngIf="!item.responde || !item.responde[0]" class="badge badge-light">Sem resposta</span>
+              <div class="correction" *ngIf="correctAnswer[item.idQuestao]">
+                <hr>
+                <strong>Alternativa correta:</strong>
+                <div class="mt-2">
+                  <span class="badge badge-success">
+                    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaa
+                    {{ item | json }}
+                    <span [innerHTML]="correctAnswer[item.opcaoCorreta]"></span>
+                  </span>
+                </div>
+              </div>
+              
+              <div class="correction" *ngIf="userChoices[item.idQuestao]">
+                <hr>
+                <strong>Sua resposta:</strong>
+                <div class="mt-2">
+                  <span 
+                    class="badge" 
+                    [class.badge-success]="item.responde && item.responde[0]?.resposta == item.opcaoCorreta"
+                    [class.badge-danger]="item.responde && item.responde[0]?.resposta != item.opcaoCorreta">
+                    <span [innerHTML]="userChoices[item.idQuestao]"></span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </app-collapse-item>
+        </ng-container>
+      </app-collapse-accordion>
+    </div>
+  </div>
+  
+  <div class="col-2">
+    <h1 class="m-4">Resultado Final</h1>
+    <div class="card">
+      <div class="card-body">
+        <div class="row justify-content-center">
+          <div class="col-12">
+            <div class="text-center">
+              <h4 class="text-muted">Resultado Final:</h4>
+            </div>
+            <div style="height: 100%; width: 100%">
+              <app-loader *ngIf="!questionList"></app-loader>
+              <canvas id="resultChart" [hidden]="!questionList"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 
+    <div class="card mt-4">
+      <div class="card-header">
+        <h2 class="text-muted">
+          Estatísticas Detalhadas
+        </h2>
+      </div>
+      <div class="card-body">
+        <contest-user-status [contestId]="dataId"></contest-user-status>
+      </div>
+    </div>
+    
+    -->
+    
+  </div>
+
+  <div class="col-12" *ngIf="!questionList">
+    <div class="card">
+      <div class="card-body">
+        <div class="text-center">
+          <app-loader></app-loader>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  
+</div>

@@ -18,57 +18,63 @@ export const ROUTES: RouteInfo[] = [
     title: 'Login',
     icon: 'ni-key-25 text-info',
     class: '',
-    // permission: ''
   },
-
   {
     path: '/user/my-account',
     title: 'Atualizar dados',
     icon: 'fas fa-user text-grey',
     class: '',
-    permission: ''
+    permission: '' 
   },
-
   {
     path: '/role',
     title: 'Papéis',
     icon: 'fas fa-user-cog text-grey',
     class: '',
-    permission: ''
+    permission: 'read role'
   },
   {
     path: '/permission',
     title: 'Permissões de usuários',
     icon: 'fas fa-lock text-grey',
     class: '',
-    permission: ''
+    permission: 'read permission'
   },
   {
     path: '/user/assign',
     title: 'Atribuir Papeis',
     icon: 'fas fa-lock text-grey',
     class: '',
-    permission: ''
+    permission: 'read role' 
   },
-  
   {
     path: '/questao',
     title: 'Lista de Questoes',
     icon: 'fas fa-clipboard-list',
     class: '',
-    permission: '',
+    permission: 'read questao',
   },
   {
     path: '/prova',
     title: 'Lista de Provas',
     icon: 'fas fa-stream',
     class: '',
-    permission: 'read prova'
+    permission: 'read prova' 
   },
-
-
-  
-
+  {
+    path: '/prova/list-contests',
+    title: 'Provas disponíveis',
+    icon: 'fas fa-book-reader',
+    class: '',
+    permission: 'participate prova' 
+  },
+  {
+    path: '/prova/my-contests',
+    title: 'Minhas Provas',
+    icon: 'fas fa-bookmark',
+    class: '',
+    permission: 'participate prova'
+  },
 ];
 
 @Component({

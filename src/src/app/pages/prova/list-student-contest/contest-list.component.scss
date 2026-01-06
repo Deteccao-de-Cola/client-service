@@ -1,0 +1,64 @@
+.card-question-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.progress {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.table {
+  td, th {
+    vertical-align: middle;
+  }
+}
+
+.btn-group {
+  .btn {
+    margin-left: 5px;
+    
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+// Loading spinner
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+
+// Badges personalizados
+.badge-dot {
+  i {
+    display: inline-block;
+    vertical-align: middle;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    
+    .btn {
+      margin-left: 0;
+      margin-bottom: 5px;
+      
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

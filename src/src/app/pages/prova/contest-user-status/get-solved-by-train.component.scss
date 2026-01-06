@@ -1,0 +1,33 @@
+.btn:focus{
+  outline: 0;
+  box-shadow: none;
+}
+.correctAnswer{
+  border-radius: 8px;
+  border-style: dashed;
+  border-color: rgb(39, 242, 39);
+  border-width: 2px;
+}
+.wrongAnswer{
+  border-bottom: 1px solid red;
+}
+.btn:not(:disabled):not(.disabled):active:focus, .btn:not(:disabled):not(.disabled).active:focus {
+  box-shadow: none;
+}
+#accordion{
+  .card{
+    margin-bottom: 8px;
+    border-width: 0.350rem 0rem 0rem 0rem;
+    border-color: #70ba00;
+    // border-color: red;
+    border-radius: 8px;
+  }
+
+
+  .card-header{
+    border-width: 0rem 0rem 0.080rem 0rem;
+    border-color: grey;
+
+    border-radius: 0px!important;
+  }
+}

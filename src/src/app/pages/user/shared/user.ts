@@ -10,7 +10,6 @@ export interface User {
   remember_token: string | null;
   created_at: string | null;
   updated_at: string | null;
-  apelido?: string | null;
   CPF?: string | null;
   dataNascimento?: string | null;
   status: number;
@@ -18,6 +17,5 @@ export interface User {
   fotoPerfil?: string | null;
   aluno?:Aluno;
   professor?:Professor;
-  schoolSufix?:string;
   selected?: boolean;
 }

@@ -1,0 +1,57 @@
+<div class="container mt--9">
+  <h2>Similaridade de Jaccard</h2>
+  
+  <div class="chart-image-box mb-4" *ngIf="comparisons?.chart_file">
+    <img [src]="storage_url+comparisons?.chart_file" 
+        alt="Gráfico de Distribuição Jaccard" 
+        class="img-fluid rounded shadow">
+  </div>
+
+  <div class="info mb-3">
+    <div class="row">
+      <div class="col-md-6">
+        <p><strong>Comparações totais:</strong> {{ comparisons?.total_collected || 0 }}</p>
+      </div>
+      <div class="col-md-6">
+        <p><strong>Top 15 similaridades:</strong> {{ comparisons?.comparison_matrix?.length || 0 }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table">
+      <thead class="">
+        <tr>
+          <th>Usuário</th>
+          <th>Comparado com</th>
+          <th>Índice Jaccard</th>
+          <th>Respostas Usuário</th>
+          <th>Respostas Comparado</th>
+          <th>Similaridade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngFor="let comp of comparisons?.comparison_matrix">
+          <tr >
+            <td>{{ comp.user }}</td>
+            <td>{{ comp.compared_with }}</td>
+            <td>{{ comp.jaccard_index.toFixed(4) }}</td>
+            <td>{{ comp.totalUser }}</td>
+            <td>{{ comp.totalComparedUser }}</td>
+            <td>
+              <div class="progress">
+                <div class="progress-bar" 
+                     [style.width.%]="comp.jaccard_index * 100"
+                     [class.bg-warning]="comp.jaccard_index > 0.5"
+                     [class.bg-danger]="comp.jaccard_index > 0.7">
+                  {{ (comp.jaccard_index * 100).toFixed(1) }}%
+                </div>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+</div>

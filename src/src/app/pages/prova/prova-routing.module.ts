@@ -5,6 +5,10 @@ import { CreateProvaComponent } from './create-prova/create-prova.component';
 import { CommonModule } from '@angular/common';
 import { SelectQuestionsComponent } from './select-questions/select-questions.component';
 import { UpdateProvaComponent } from './update-prova/update-prova.component';
+import { ContestListComponent } from './list-student-contest/contest-list.component';
+import { SolveContestComponent } from './solve-contest/solve-contest.component';
+import { SolvedContestsComponent } from './solved-contests/solved-contests.component';
+import { GetSolvedByTrainComponent } from './contest-user-status/get-solved-by-train.component';
 
 const routes: Routes = [
   {
@@ -26,6 +30,28 @@ const routes: Routes = [
     component: CreateProvaComponent,
     data: {animtion: 'openClosePage'}
   },
+  {
+    path : 'list-contests',
+    component: ContestListComponent,
+    data: {animtion: 'openClosePage'}
+  },
+  {
+    path : 'solve/:id',
+    component: SolveContestComponent,
+    data: {animtion: 'openClosePage'}
+  },
+  {
+    path : 'my-contests',
+    component: SolvedContestsComponent,
+    data: {animtion: 'openClosePage'}
+  },
+  {
+    path : 'solved/:idProva',
+    component: GetSolvedByTrainComponent,
+    data: {animtion: 'openClosePage'}
+  },
+  
+  
 ];
 
 @NgModule({

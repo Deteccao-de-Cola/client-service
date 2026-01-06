@@ -25,7 +25,6 @@ export class ResendAccountConfirmEmailComponent {
     this.loading = true;
     this.resendAccountConfirmEmailService.sendEmailAttempt().subscribe((res)=>{
       Swal.fire({
-        // position: 'top-end',
         icon: 'info',
         title: 'Informação',
         html: res['status'],

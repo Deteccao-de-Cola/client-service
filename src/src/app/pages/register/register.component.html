@@ -60,6 +60,27 @@
               </div>
             </div>
             <div class="form-group">
+              <label for="emailInput"> Cpf: </label><br>
+              <div class="input-group input-group-alternative mb-3">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="ni ni-hat-3"></i></span>
+                </div>
+                <input class="form-control" mask="000.000.000-00" formControlName="cpf" type="text">
+              </div>
+              <div *ngIf="cpf.invalid && (cpf.dirty || cpf.touched)"
+                  class="alert alert-danger">
+                <div *ngIf="cpf.errors?.['required']">
+                  Cpf é um campo obrigatório.
+                </div>
+                <div *ngIf="cpf.errors?.['minlength']">
+                  O Cpf deve possuir pelo menos 14 caracteres.
+                </div>
+                <div *ngIf="cpf.errors?.['email']">
+                  O email inserido é inválido
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
               <label for="emailInput"> Senha: </label><br>
               <div class="input-group input-group-alternative">
                 <div class="input-group-prepend">
@@ -114,7 +135,7 @@
               </div>
             </div>
             <div class="text-center">
-              <app-progress-button class="mt-4" [disabled]="!registerForm.valid || disabled" [loading]="loading" (click)="onSubmit()" [message]="'Criar conta '"> </app-progress-button>
+              <app-progress-button class="mt-4" [disabled]="!registerForm.valid || disabled" [loading]="loading"  (click)="onSubmit()" type="buttom" [message]="'Criar conta '"> </app-progress-button>
             </div>
           </form>
         </div>

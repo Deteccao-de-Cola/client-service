@@ -1,0 +1,161 @@
+<div class="container mt--9 mb-3">
+
+  <div class=" mt-4">
+    <div class="">
+
+      <section class="table-custom-header">
+        <div class="row justify-content-between align-items-center mb-4">
+          <div class="col-auto">
+            <h2 class="text-muted my-auto">{{ tableName }}</h2>
+          </div>
+        </div>
+      </section>
+
+      <section class="app-table-content">
+        <ng-container *ngIf="'read ' + roleName | guard">
+          <div class="container-fluid" *ngIf="dataLoaded | async">
+            <div class="row g-3" *ngIf="noDataFound == false; else elseBlock">
+              <div class="col-12 col-md-6 col-lg-4 col-xl-3 mb-3" *ngFor="let item of items.data; let i = index">
+                <div class="card h-100 shadow-sm" [ngClass]="showLoad ? 'loading' : 'ready'">
+                  <div class="card-body">
+                    <!-- Card Data -->
+                    <div class="mb-2">
+                      <strong>
+                        # {{ item.idProva }} - {{item.titulo}}
+                      </strong>
+                      
+                      <p class="mb-1">
+                        <small class="text-muted">Tempo Máximo:</small><br>
+                        <strong>{{ item.tempoMaximo }} min</strong>
+                      </p>
+
+                      <p class="mb-1">
+                        <small class="text-muted">Aplicação:</small><br>
+                        <small>
+                          {{ item.dataHoraAplicacao | date:'dd/MM/yyyy':'':'pt-BR' }}
+                        </small>
+                      </p>
+
+                      <p class="mb-1" *ngIf="item.dataHoraInicio">
+                        <small class="text-muted">Início:</small><br>
+                        <small>
+                          {{ item.dataHoraInicio | date:'dd/MM/yyyy HH:mm':'':'pt-BR' }}
+                        </small>
+                      </p>
+
+                      <p class="mb-1" *ngIf="item.dataHoraFim">
+                        <small class="text-muted">Fim:</small><br>
+                        <small>
+                          {{ item.dataHoraFim | date:'dd/MM/yyyy HH:mm':'':'pt-BR' }}
+                        </small>
+                      </p>
+
+                      <p class="mb-0" *ngIf="item.answered_count !== undefined">
+                        <small class="text-muted">Questões Respondidas:</small><br>
+                        <span class="badge bg-info">{{ item.corrects_count }}/{{ item.answered_count }}</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="card-footer bg-transparent">
+                      
+                    <div class="d-flex gap-2 mt-2">
+                      <a 
+                        class="btn btn-sm btn-outline-primary" 
+                        routerLink="/prova/solved/{{ item.idProva }}">
+                        <i class="fa fa-eye fa-fw" aria-hidden="true"></i>
+                        Resultado
+                      </a>                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- No Data Found -->
+            <ng-template #elseBlock>
+              <div class="row justify-content-center align-items-center pt-4">
+                <div class="col-12 text-center align-self-center">
+                  <h1 class="text-muted">Sem dados</h1>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+
+          <!-- Mobile View -->
+          <div class="d-md-none" *ngIf="dataLoaded | async">
+            <ng-container *ngIf="noDataFound == false; else mobileElseBlock">
+              <div 
+                *ngFor="let item of items.data" 
+                class="card mb-3 shadow-sm">
+                <div class="card-body">
+                  <div class="mb-2">
+                    <strong class="d-block">ID:</strong>
+                    <span>{{ item.idProva }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <strong class="d-block">Título:</strong>
+                    <span>{{ item.titulo | TrucanteString:[30, '...'] }}</span>
+                  </div>
+                  <div class="mb-2">
+                    <strong class="d-block">Tempo Máximo:</strong>
+                    <span>{{ item.tempoMaximo }} min</span>
+                  </div>
+                  <div class="mb-2">
+                    <strong class="d-block">Aplicação:</strong>
+                    <small>{{ item.dataHoraAplicacao | date:'dd/MM/yyyy':'':'pt-BR' }}</small>
+                  </div>
+                  <div class="mb-2" *ngIf="item.dataHoraInicio">
+                    <strong class="d-block">Início:</strong>
+                    <small>{{ item.dataHoraInicio | date:'dd/MM/yyyy HH:mm':'':'pt-BR' }}</small>
+                  </div>
+                  <div class="mb-2" *ngIf="item.dataHoraFim">
+                    <strong class="d-block">Fim:</strong>
+                    <small>{{ item.dataHoraFim | date:'dd/MM/yyyy HH:mm':'':'pt-BR' }}</small>
+                  </div>
+                  <div class="mb-2" *ngIf="item.answered_count !== undefined">
+                    <strong class="d-block">Questões Respondidas:</strong>
+                    <span class="badge bg-info">{{ item.answered_count }}</span>
+                  </div>
+                </div>
+                
+                <!-- Mobile Actions -->
+                <div class="card-footer bg-transparent">
+                  <div class="d-flex gap-2">
+                    <a 
+                      class="btn btn-sm btn-outline-primary" 
+                      routerLink="/prova/solve/{{ item.idProva }}">
+                      <i class="fa fa-eye fa-fw" aria-hidden="true"></i>
+                      Visualizar
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+            
+            <ng-template #mobileElseBlock>
+              <div class="row justify-content-center align-items-center pt-4">
+                <div class="col-12 text-center align-self-center">
+                  <h1 class="text-muted">Sem dados</h1>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+
+          <div *ngIf="!dataLoaded">
+            <div class="text-center">
+              <app-loader></app-loader>
+            </div>
+          </div>
+          <br>
+
+          <app-dynamic-paginator 
+            (searchEmitter)="searchDatabase($event)" 
+            (paginatorEmitter)="changePage($event)" 
+            [data]="items">
+          </app-dynamic-paginator>
+
+        </ng-container>
+      </section>
+    </div>
+  </div>
+</div>
