@@ -8,7 +8,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 export class BaseItemComponent {
   @Input() ItemData: any;
   @Input() selectedItems:number[];
-  @Output() emmitItemSelect = new EventEmitter<any>();;
+  @Output() emmitItemSelect = new EventEmitter<any>();
   clicked = false
 
   ngOnInit(){

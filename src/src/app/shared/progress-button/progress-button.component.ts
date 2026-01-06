@@ -6,10 +6,10 @@ import { Component, Input } from '@angular/core';
   styleUrls: ['./progress-button.component.scss']
 })
 export class ProgressButtonComponent {
-  @Input() loading: boolean = false;
-  @Input() disabled: boolean = false;
+  @Input() loading = false;
+  @Input() disabled = false;
   @Input() message: string;
-  @Input() type:string = 'outline-button';
-  @Input() color:string = 'primary';
-  @Input() size:string = 'md';
+  @Input() type = 'outline-button';
+  @Input() color = 'primary';
+  @Input() size = 'md';
 }

@@ -6,7 +6,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
   styleUrls: ['./search-table.component.scss']
 })
 export class SearchTableComponent {
-  private item :string = ''
+  private item  = ''
   @Output() searchEmitter = new EventEmitter<string>();
 
   searchDatabase(query:string){

@@ -28,7 +28,7 @@ export class RolesPermissionsService {
             return res;
          })
       );
-    ;
+    
   }
 
   listAllPermissions(): Observable<Permissions[]>  {

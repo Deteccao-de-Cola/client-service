@@ -1,5 +1,5 @@
 import { Directive } from '@angular/core';
-import {ValidatorFn, ValidationErrors ,AbstractControl } from '@angular/forms';
+import {ValidationErrors ,AbstractControl } from '@angular/forms';
 
 
 
@@ -28,7 +28,7 @@ export class RegisterDirective {
     const password_confirmation = control.get('password_confirmation');
 
     return (password && password_confirmation && password.value !== password_confirmation.value) ? { notSamePassword: true } : null;
-  };
+  }
 
 
   static required(control: AbstractControl): ValidationErrors|null {

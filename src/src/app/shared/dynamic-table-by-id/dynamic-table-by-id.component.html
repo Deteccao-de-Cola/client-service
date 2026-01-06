@@ -6,7 +6,7 @@
   </div>
   <div class="col-xl-8 col-lg-8 col-md-6 col-sm-12 align-self-center" *ngIf="'create '+roleName | guard">
     <div class="text-right mb-4">
-      <div *ngIf="createOption != false">
+      <div *ngIf="createOption !== false">
         <!-- <a class="btn btn-success btn-round btn-small" [routerLink]="['../../create']"> Novo registro </a> -->
         <ng-content select="[customCreate]">
 

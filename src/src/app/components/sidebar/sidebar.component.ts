@@ -99,7 +99,7 @@ export class SidebarComponent implements OnInit {
 
   ngOnInit() {
     this.menuItems = ROUTES.filter(menuItem => menuItem);
-    this.router.events.subscribe((event) => {
+    this.router.events.subscribe(() => {
       this.isCollapsed = true;
     });
     const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
@@ -138,7 +138,7 @@ export class SidebarComponent implements OnInit {
 
 
   hideSubmenus($elementPath){
-    for (let item in this.subMenuColapsed){
+    for (const item in this.subMenuColapsed){
       if($elementPath == item){
         continue;
       }
@@ -147,7 +147,7 @@ export class SidebarComponent implements OnInit {
   }
 
   logout(){
-    this.userService.logout().subscribe((resp) => {
+    this.userService.logout().subscribe(() => {
       localStorage.setItem('permissions', JSON.stringify(""))
       this.router.navigate(['/login']);
     })

@@ -11,14 +11,14 @@ import { List } from '../models/list';
 export class BaseListComponent {
   constructor(public baseService: BaseService){}
   dataList : List;
-  loading: boolean = true;
+  loading = true;
   orgaosMeta : Meta;
-  page:number = 1;
-  query:string = '';
-  searchableName:string = ''
-  urlFragment: string = '';
-  showLoad:boolean = true;
-  @Input() autoLoad: boolean = true;
+  page = 1;
+  query = '';
+  searchableName = ''
+  urlFragment = '';
+  showLoad = true;
+  @Input() autoLoad = true;
 
   @Output() searchEmitter = new EventEmitter<string>();
 

@@ -1,9 +1,6 @@
-import { Component, EventEmitter, Inject, LOCALE_ID, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, EventEmitter, Inject, LOCALE_ID } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ProvaService } from '../shared/prova.service';
-import Swal from 'sweetalert2';
-import { BaseList } from 'src/app/shared/base-list/base-list';
-import { BaseListComponent } from 'src/app/shared/base-selectable-list/base-selectable-list.component';
 import { List } from 'src/app/shared/models/list';
 import { DynamicTableComponent } from 'src/app/shared/dynamic-table/dynamic-table.component';
 import { ListTableService } from 'src/app/services/list-table/list-table.service';
@@ -44,7 +41,7 @@ export class ContestListComponent extends DynamicTableComponent {
   isHtml = false;
   roleName = "prova";
   createUrl = "create-prova";
-  isCollapsed: boolean = true;
+  isCollapsed = true;
 
   provaForms = this.fb.group({
     idArea: [null],
@@ -58,7 +55,7 @@ export class ContestListComponent extends DynamicTableComponent {
     this.getData(this.page, this.query);
   }
 
-  getData(page: number, query: string = '') {
+  getData(page: number, query = '') {
     console.log('get data params', query);
     
     this.provaService.listAll('provas', page, query, 'titulo', this.provaForms.value).subscribe(

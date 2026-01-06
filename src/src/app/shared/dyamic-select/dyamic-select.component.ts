@@ -32,9 +32,9 @@ export class DyamicSelectComponent implements ControlValueAccessor  {
   selectedItemIdValues
   numberOfItemsFromEndBeforeFetchingMore = 5;
   dynamicDataList: any[] = [];
-  page:number = 1;
+  page = 1;
   query:string|'' = '' ;
-  totalItemsInDatabase:number = 0;
+  totalItemsInDatabase = 0;
   selectedItems = []
   dataInput = new Subject<string>();
   items: any;

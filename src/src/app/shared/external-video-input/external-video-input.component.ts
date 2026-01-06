@@ -39,11 +39,11 @@ export class ExternalVideoInputComponent implements  ControlValueAccessor {
   onTouch: any = () => {}
   url:string
   checkYoutubeRegex(eventValue){
-    var trigger = eventValue,
-    regexp = new RegExp('(?:youtube(?:-nocookie)?\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\.be/)([^"&?/\s]{11})')
-    var youtubeIdIsPresent = regexp.test(trigger);
+    const trigger = eventValue,
+    regexp = new RegExp('(?:youtube(?:-nocookie)?\\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\\.be/)([^"&?/\\s]{11})')
+    const youtubeIdIsPresent = regexp.test(trigger);
     if(youtubeIdIsPresent){
-      var tests = trigger.match(regexp)[1];
+      const tests = trigger.match(regexp)[1];
       this.value = 'https://www.youtube.com/embed/'+ tests
       this.invalid = false
       this.invalidEmitter.emit(false);

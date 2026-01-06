@@ -27,7 +27,7 @@ export class ContestUserStatusComponent implements OnInit {
   itemTreeView: TreeviewItem[] = [];
   configTreeView: any;
   treeMap: any[] = [];
-  withChild: number = 1;
+  withChild = 1;
 
   constructor(private provaService: ProvaService) {}
 

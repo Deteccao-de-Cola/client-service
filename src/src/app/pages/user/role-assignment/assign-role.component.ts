@@ -45,7 +45,7 @@ export class AssignMultipleRolesComponent implements OnInit {
 
   loadAllUsers(): void {
     this.userService.getUsers().subscribe((users) => {
-        let allusers = users['data']
+        const allusers = users['data']
         this.allUsers = allusers.map(user => ({ ...user, selected: false }));
     });
   }

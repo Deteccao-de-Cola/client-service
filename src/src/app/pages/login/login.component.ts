@@ -1,9 +1,7 @@
 import { Router } from "@angular/router"
 import { FormBuilder, Validators } from '@angular/forms';
-import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../services/api-auth/auth.service';
-import { SwalComponent } from "@sweetalert2/ngx-sweetalert2";
-// import Swal from 'sweetalert2';
 import Swal from 'sweetalert2';
 import { forkJoin } from "rxjs";
 
@@ -12,7 +10,7 @@ import { forkJoin } from "rxjs";
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit, OnDestroy {
+export class LoginComponent implements OnInit {
 
   constructor(public authService: AuthService, private fb: FormBuilder, private router: Router) { }
 
@@ -49,8 +47,6 @@ export class LoginComponent implements OnInit, OnDestroy {
           return;
         }
       })
-  }
-  ngOnDestroy() {
   }
 
   loginAttempt() {
@@ -111,7 +107,6 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   redirectToUserSpace(){
-    let permissionsArray = JSON.parse( localStorage.getItem('permissions') );
 
     this.router.navigate(['user/my-account']);
   }

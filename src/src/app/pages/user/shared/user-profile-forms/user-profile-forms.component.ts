@@ -13,11 +13,11 @@ import { AuthService } from 'src/app/services/api-auth/auth.service';
 export class UserProfileFormsComponent {
   constructor(private profileService: ProfileService, private fb: FormBuilder, private authService: AuthService) { }
   public isCollapsed = false;
-  @Input() loading:boolean = false;
+  @Input() loading = false;
   userProfile:any =[];
   userId:number;
   statusValue:string;
-  updated: boolean = false;
+  updated = false;
   @Input() loaded!:boolean | number;
   @Output() loadEmmit = new EventEmitter<boolean>();
   @Output() accountStatusEmmit = new EventEmitter<boolean>();

@@ -45,7 +45,6 @@ export class PdfInputComponent {
       queryParams = queryParams.append("caminho", this.src);
 
       this.http.get<any>(this.API_URL+'pdf-storage', { params: queryParams }).subscribe((res) => {
-        var reader = new FileReader();
         console.log(res)
         this.src = 'data:application/pdf;base64,'+res['pdf']
       })
@@ -59,7 +58,7 @@ export class PdfInputComponent {
     if (event.target.files && event.target.files[0]) {
       this.isPdf = (event.target.files[0].type == "application/pdf") ? true : false
       if(this.isPdf){
-        var reader = new FileReader();
+        const reader = new FileReader();
         reader.onload = (event: any) => {
           this.src = event.target.result;
           // console.log(this.src)

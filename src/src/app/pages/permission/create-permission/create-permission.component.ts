@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BaseService } from 'src/app/shared/base.service';
-import { PermissionService } from 'src/app/pages/permission/shared/permission.service';
 import Swal from 'sweetalert2';
 import { CustomAsyncValidatorss } from 'src/app/shared/unique-validator.directive';
 
@@ -28,9 +27,6 @@ export class CreatePermissionComponent {
   });
 
   get name() { return this.permissionForms.get('name'); }
-
-  ngOnInit(){
-  }
 
   toggleSubmit(){
     if(this.loading == true){

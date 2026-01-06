@@ -148,7 +148,7 @@
               <i class="{{ menuItem.icon }} text-center" tooltipClass="tooltip-custom-class" ngbTooltip="{{ menuItem.title }}" ></i>
               <span class="lateral-menu-title" [ngClass]="sideBarCollapsed ? 'hidden' : ''" > {{ menuItem.title }}
                 <span *ngIf="menuItem.subRoute" class="text-right" >
-                    <i class="fas" [class]="subMenuColapsed[menuItem.path] == true ?  'fa-chevron-left' : 'fa-chevron-down'">
+                    <i class="fas" [class]="subMenuColapsed[menuItem.path] === true ?  'fa-chevron-left' : 'fa-chevron-down'">
                     </i>
                 </span>
               </span>

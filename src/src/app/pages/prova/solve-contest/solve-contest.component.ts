@@ -15,17 +15,17 @@ import { QuestaoService } from '../../questao/shared/questao.service';
 export class SolveContestComponent implements OnInit, OnDestroy {
   questionList: any[] = [];
   currentQuestion: Questao | null = null;
-  totalQuestions: number = 0;
-  currentQuestionCounter: number = 1;
-  loading: boolean = false;
-  isCollapsed: boolean = true;
-  submittingProva: boolean = false;
+  totalQuestions = 0;
+  currentQuestionCounter = 1;
+  loading = false;
+  isCollapsed = true;
+  submittingProva = false;
 
   // Timer
-  timeRemaining: number = 0; // em segundos
-  totalTime: number = 0; // em segundos
+  timeRemaining = 0; // em segundos
+  totalTime = 0; // em segundos
   timerSubscription: Subscription | null = null;
-  timerStarted: boolean = false;
+  timerStarted = false;
 
   // Informações da prova
   provaInfo: any = null;
@@ -139,9 +139,9 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         this.currentQuestion = data;
         
         // Padroniza o ID da questão
-        if (!this.currentQuestion.idQuestao) {
-          this.currentQuestion.idQuestao = this.currentQuestion.idQuestao;
-        }
+        // if (!this.currentQuestion.idQuestao) {
+        //   this.currentQuestion.idQuestao = this.currentQuestion.idQuestao;
+        // }
         
         const index = this.questionList.findIndex(x => 
           (x.id == this.currentQuestion.idQuestao)
@@ -320,7 +320,7 @@ export class SolveContestComponent implements OnInit, OnDestroy {
       this.questaoService
         .submitAnswer(currentQuestionId, currentAnswer)
         .subscribe({
-          next: (resp) => {
+          next: () => {
             const questionIndex = this.questionList.findIndex(
               x => (x.id === currentQuestionId || x.idQuestao === currentQuestionId)
             );

@@ -21,13 +21,10 @@ export class VideoInputComponent {
   @Input() preview:string|null = '';
   onTouch: any = () => {}
   @Input() imgSrc:any
-  @Input() progress:number = 0
+  @Input() progress = 0
   onChange:any;
 
-  writeValue(value: any): void { }
   registerOnChange(fn: any): void {this.onChange = fn;}
-  registerOnTouched(fn: any): void {  }
-  setDisabledState?(isDisabled: boolean): void {  }
 
   @HostListener('change', ['$event.target.files']) emitFiles( event: FileList ) {
     this.file = event && event.item(0);

@@ -15,10 +15,6 @@ export class PaginatorComponent {
   @Input() total : number;
   @Output() paginatorEmitter = new EventEmitter<number>();
 
-  ngOnInit(){}
-
-  ngOnChanges(){}
-
   changePage(page: number) {
     if(page >= 1 && page <= this.lastPage){
       this.currentPage = page

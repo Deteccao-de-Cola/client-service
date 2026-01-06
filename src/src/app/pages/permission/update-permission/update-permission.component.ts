@@ -30,8 +30,8 @@ export class UpdatePermissionComponent {
       ],
       // updateOn: 'blur'
     }],
-    roles: [,],
-    idArea: [,]
+    roles: [null],
+    idArea: [null]
   });
 
   get name(){ return this.permissionForm.get('name')}

@@ -14,8 +14,8 @@ export class UserProfileComponent implements AfterViewInit{
   constructor(private profileService: ProfileService, private fb: FormBuilder) { }
   statusValue:string;
   public isCollapsed = false;
-  formsLoaded:boolean = false;
-  loading:boolean = false;
+  formsLoaded = false;
+  loading = false;
 
   // @ViewChildren(UserProfileFormsComponent) userProfileFormsComponent!: UserProfileFormsComponent;
   @ViewChild(UserProfileFormsComponent)

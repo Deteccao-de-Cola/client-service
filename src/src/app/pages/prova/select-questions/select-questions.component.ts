@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { BaseService } from 'src/app/shared/base.service';
 import { ProvaService } from '../shared/prova.service';
@@ -14,7 +14,6 @@ import Swal from 'sweetalert2';
 export class SelectQuestionsComponent {
   constructor(
     private fb: FormBuilder, 
-    private baseService: BaseService, 
     private provaService: ProvaService, 
     private route: ActivatedRoute
   ) {}

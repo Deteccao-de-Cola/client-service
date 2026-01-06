@@ -9,8 +9,8 @@ import { BaseService } from 'src/app/shared/base.service'
 export class CollapseItemComponent {
   constructor(private baseService: BaseService){}
   @Input() name:string;
-  collapse:string = "";
-  @Input() isCollapsed:boolean = false;
+  collapse = "";
+  @Input() isCollapsed = false;
 
 
 

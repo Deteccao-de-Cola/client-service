@@ -1,10 +1,9 @@
-import { Component, OnInit, ElementRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ROUTES } from '../sidebar/sidebar.component';
-import { Location, LocationStrategy, PathLocationStrategy } from '@angular/common';
+import { Location } from '@angular/common';
 import { Router } from '@angular/router';
 import { UsersService } from 'src/app/pages/user/shared/user.service';
 import { User } from 'src/app/pages/user/shared/user';
-import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-navbar',
@@ -16,7 +15,7 @@ export class NavbarComponent implements OnInit {
   public listTitles: any[];
   public location: Location;
   user:User;
-  constructor(location: Location,  private element: ElementRef, private router: Router, private userService: UsersService) {
+  constructor(location: Location, private router: Router, private userService: UsersService) {
     this.location = location;
   }
   ngOnInit() {
@@ -27,12 +26,12 @@ export class NavbarComponent implements OnInit {
     })
   }
   getTitle(){
-    var titlee = this.location.prepareExternalUrl(this.location.path());
+    let titlee = this.location.prepareExternalUrl(this.location.path());
     if(titlee.charAt(0) === '#'){
         titlee = titlee.slice( 1 );
     }
 
-    for(var item = 0; item < this.listTitles.length; item++){
+    for(let item = 0; item < this.listTitles.length; item++){
         if(this.listTitles[item].path === titlee){
             return this.listTitles[item].title;
         }
@@ -41,12 +40,9 @@ export class NavbarComponent implements OnInit {
   }
 
   logout(){
-    this.userService.logout().subscribe((resp) => {
+    this.userService.logout().subscribe(() => {
       localStorage.setItem('permissions', JSON.stringify(""))
-      // alert()
-      // setTimeout(()=>{                           // <<<---using ()=> syntax
       this.router.navigate(['/login']);
-      // }, 2000);
     })
   }
 

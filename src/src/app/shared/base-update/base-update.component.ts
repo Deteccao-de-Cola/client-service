@@ -20,7 +20,7 @@ export class BaseUpdateComponent implements BaseUpdate {
   searchableParameterName = ''
   dataFromServer : any;
   dataId : number;
-  page:number = 1;
+  page = 1;
   query:string|'' = '' ;
 
   getData(resp){

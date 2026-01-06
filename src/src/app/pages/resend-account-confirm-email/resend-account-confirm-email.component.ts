@@ -12,7 +12,7 @@ import { UsersService } from '../user/shared/user.service';
 export class ResendAccountConfirmEmailComponent {
   constructor(private resendAccountConfirmEmailService: ResendAccountConfirmEmailService, private router:Router, private userService: UsersService){}
   email:string|undefined;
-  loading:boolean = false;
+  loading = false;
   ngOnInit(){
     this.resendAccountConfirmEmailService.getUserInfo().subscribe((res)=>{
       this.getData(res['data'])

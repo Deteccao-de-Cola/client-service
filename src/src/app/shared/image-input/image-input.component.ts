@@ -20,7 +20,7 @@ export class ImageInputComponent implements ControlValueAccessor{
   @Input() preview:any;
   onTouch: any = () => {}
   @Input() imgSrc:any
-  @Input() progress:number = 0
+  @Input() progress = 0
   onChange:any;
 
   writeValue(value: any): void {  }

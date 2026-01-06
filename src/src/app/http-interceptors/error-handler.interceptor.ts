@@ -20,7 +20,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
   intercept(request: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
     const skipInterceptor = request.headers.has('X-Skip-Interceptor');
 
-    var errorMessages = {
+    const errorMessages = {
       // "200": "OK. A requisição foi bem sucedida.",
       "201": "Criado. A requisição foi bem sucedida.",
       "204": "Sem Conteúdo. A requisição foi bem sucedida, mas não há conteúdo para retornar.",

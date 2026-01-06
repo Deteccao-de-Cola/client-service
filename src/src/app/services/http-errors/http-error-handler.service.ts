@@ -12,7 +12,7 @@ export class HttpErrorHandlerService {
 
     // return this.http.get<any>('//localhost:8000/sanctum/csrf-cookie')
 
-    var errorMessages = {
+    const errorMessages = {
       "200": "OK. A requisição foi bem sucedida.",
       "201": "Criado. A requisição foi bem sucedida e um novo recurso foi criado como resultado.",
       "204": "Sem Conteúdo. A requisição foi bem sucedida, mas não há conteúdo para retornar.",

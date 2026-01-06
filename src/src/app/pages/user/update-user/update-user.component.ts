@@ -37,7 +37,7 @@ export class UpdateUserComponent {
     status: ['', Validators.required],
     lastIpAddress: ['', Validators.maxLength(46)],
     fotoPerfil: ['', Validators.maxLength(120)],
-    roles: [,],
+    roles: [null],
     schoolSufix: ['']
   });
 
@@ -51,7 +51,7 @@ export class UpdateUserComponent {
   get fotoPerfil() {return this.userForm.get('fotoPerfil');}
   get roles() {return this.userForm.get('roles');}
   get schoolSufix() {return this.userForm.get('schoolSufix');}
-  progress:number = 0
+  progress = 0
 
 
   ngOnInit() {

@@ -33,7 +33,7 @@ export class UpdateQuestaoComponent {
   dataId: number;
   questao: Questao | null;
   tCorrection: string | undefined;
-  loadingCorrectionSelection: boolean = false;
+  loadingCorrectionSelection = false;
 
   questaoForm = this.fb.group({
     nome: ['', Validators.required],
@@ -76,7 +76,7 @@ export class UpdateQuestaoComponent {
   }
 
   clearCorrections() {
-    for (let correction in this.questao['explicada']) {
+    for (const correction in this.questao['explicada']) {
       this.questao['explicada'][correction]['correcaoSelecionada'] = 0;
     }
   }

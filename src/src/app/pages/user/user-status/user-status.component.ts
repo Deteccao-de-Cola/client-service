@@ -21,7 +21,7 @@ export class UserStatusComponent {
 
   getData(){
     this.userService.getQuestionsStats().subscribe((resp) => {
-      let data = resp['data']
+      const data = resp['data']
       this.allQuestions(data['allQuestions'])
       this.byDate(data['byDate'])
       this.byDiscipline(data['byDiscipline'])

@@ -32,7 +32,7 @@ export class UpdateRoleComponent {
       ],
       // updateOn: 'blur'
     }],
-    permissions: [,]
+    permissions: [null]
   });
 
   get name(){ return this.roleForm.get('name')}

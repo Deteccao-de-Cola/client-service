@@ -28,7 +28,7 @@ export class DynamicVideoListComponent {
     ) { }
 
     @Input() urlFragment : string;
-    @Input() createOption : boolean = true;
+    @Input() createOption  = true;
     @Input() tableName : string;
     @Input() customId : string;
     @Input() filter : string[];
@@ -38,23 +38,23 @@ export class DynamicVideoListComponent {
     @Output() searchEmitter = new EventEmitter<string>();
     @Output() deleteEmitter = new EventEmitter<number>();
 
-    protected currentPage:number = 1;
+    protected currentPage = 1;
     protected first_page_url:string;
     protected last_page :number;
     protected per_page :number;
     protected total :number;
     dataLoaded: Promise<boolean>;
 
-    showLoad:boolean = true;
-    noDataFound:boolean = false;
+    showLoad = true;
+    noDataFound = false;
     labels = []
     itemValues = []
     objectKeys = Object.keys
     objectValues = Object.values
     pageData = []
 
-    page:number = 1;
-    query:string = '';
+    page = 1;
+    query = '';
 
 
     ngOnInit(){
@@ -114,19 +114,19 @@ export class DynamicVideoListComponent {
     }
 
     filterArray() {
-      for(let item of this.filter){
+      for(const item of this.filter){
         this.labels = this.labels.filter(e => e !== item);
       }
 
-      for(let item of this.filter){
-        for(let arrayItem in this.itemValues){
+      for(const item of this.filter){
+        for(const arrayItem in this.itemValues){
           delete this.itemValues[arrayItem][item];
         }
       }
     }
 
     transformDate(){
-      for(let index in this.itemValues){
+      for(const index in this.itemValues){
         this.showLoad = false
 
         if(typeof(this.itemValues[index]['created_at']) !== 'undefined'){
@@ -151,7 +151,7 @@ export class DynamicVideoListComponent {
         // Use line if Backend is overCapacity
         // Handles null exception
         this.itemValues = Object.values(this.items['data'].map((x) => {
-          for(let label of this.labels){
+          for(const label of this.labels){
             x[label] = (x[label] == null) ? '' : x[label]
           }
           return x;
