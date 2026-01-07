@@ -1,8 +1,6 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormBuilder, ValidationErrors, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
-import { BaseService } from 'src/app/shared/base.service';
-import { CustomAsyncValidatorss } from 'src/app/shared/unique-validator.directive';
+import { Router } from '@angular/router';
 import { ProvaService } from '../shared/prova.service';
 import Swal from 'sweetalert2';
 
@@ -42,11 +40,8 @@ export class CreateProvaComponent {
   get tempoMaximo() { return this.provaForms.get('tempoMaximo'); }
   get dataHoraAplicacao() { return this.provaForms.get('dataHoraAplicacao'); }
 
-  ngOnInit() {
-  }
-
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {

@@ -1,5 +1,5 @@
 import { Directive } from '@angular/core';
-import {ValidatorFn, ValidationErrors ,AbstractControl } from '@angular/forms';
+import {ValidationErrors ,AbstractControl } from '@angular/forms';
 
 
 
@@ -12,7 +12,7 @@ function isEmptyInputValue(value: any): boolean {
    * This avoids falsely rejecting objects that contain a custom length attribute.
    * For example, the object {id: 1, length: 0, width: 0} should not be returned as empty.
    */
-  return value == null ||
+  return value === null ||
       ((typeof value === 'string' || Array.isArray(value)) && value.length === 0);
 }
 
@@ -28,7 +28,7 @@ export class RegisterDirective {
     const password_confirmation = control.get('password_confirmation');
 
     return (password && password_confirmation && password.value !== password_confirmation.value) ? { notSamePassword: true } : null;
-  };
+  }
 
 
   static required(control: AbstractControl): ValidationErrors|null {

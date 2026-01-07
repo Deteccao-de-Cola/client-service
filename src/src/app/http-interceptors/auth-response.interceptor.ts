@@ -20,10 +20,10 @@ export class AuthResponseInterceptor implements HttpInterceptor {
       tap({
         next: (event) => {
           if (event instanceof HttpResponse) {
-            if(event.status == 401) {
+            if(event.status === 401) {
               alert('Unauthorized access!')
             }
-            else if(event.status == 419){
+            else if(event.status === 419){
               this.authService.getUpdatedCrsfToken().subscribe()
               console.log(event)
             }

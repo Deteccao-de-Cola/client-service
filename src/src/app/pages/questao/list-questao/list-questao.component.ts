@@ -49,7 +49,7 @@ export class ListQuestaoComponent extends DynamicTableComponent {
   get idProva() { return this.questaoForm.get('idProva'); }
   
   public isCollapsed = true;
-  showLoad: boolean = true;
+  showLoad = true;
 
   remapFilterParams($ev) {
     if ($ev?.prova) {
@@ -63,7 +63,7 @@ export class ListQuestaoComponent extends DynamicTableComponent {
       (resp) => {
         this.items = resp;
         this.showLoad = false;
-        this.convertData(this.page, this.query);
+        this.convertData();
         this.dataLoaded = Promise.resolve(true);
       },
       error => {

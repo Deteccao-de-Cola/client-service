@@ -12,17 +12,17 @@ export class BaseListScrollableComponent {
   constructor(public baseService: BaseService){}
   currentItem;
   dataList : List;
-  page:number = 1;
-  query:string = '';
-  urlFragment:string = ''
-  loading: boolean = true;
-  searchableName:string = ''
+  page = 1;
+  query = '';
+  urlFragment = ''
+  loading = true;
+  searchableName = ''
   lastPage = 0
-  @Input() autoLoad: boolean = true;
+  @Input() autoLoad = true;
   @Output() searchEmitter = new EventEmitter<string>();
 
 
-  totalItems:number = 0
+  totalItems = 0
 
   ngOnInit(){
     this.dataList = <List>{}
@@ -31,7 +31,7 @@ export class BaseListScrollableComponent {
   }
 
   selectItem(resumoId){
-    let index = this.dataList['data'].map((x) => {return x.id}).indexOf( resumoId )
+    const index = this.dataList['data'].map((x) => {return x.id}).indexOf( resumoId )
     this.currentItem = this.dataList['data'][index]
   }
 
@@ -46,7 +46,7 @@ export class BaseListScrollableComponent {
   }
 
   nextInQueue(){
-    if(this.loading == true){
+    if(this.loading === true){
       return
     }
     const index = this.dataList['data'].findIndex(x => x.id === this.currentItem.id);
@@ -73,7 +73,7 @@ export class BaseListScrollableComponent {
     this.baseService.listAll(this.urlFragment, page, query, this.searchableName).subscribe(
       (resp) => {
 
-        if(resp['data'].length == 0){
+        if(resp['data'].length === 0){
           Swal.fire({
             position: 'top-end',
             icon: 'info',
@@ -84,14 +84,12 @@ export class BaseListScrollableComponent {
           this.loading = false
           return;
         }
-        else if(Object.keys(this.dataList).length == 0){
+        else if(Object.keys(this.dataList).length === 0){
           this.dataList = resp
           this.currentItem = this.dataList['data'][0]
         }
         else{
           this.dataList['data'].push(...resp['data'])
-          this.dataList['meta'] = this.dataList['meta']
-          this.dataList['links'] = this.dataList['links']
         }
         this.page+=1
 
@@ -109,7 +107,7 @@ export class BaseListScrollableComponent {
 
   destroyElement(id, url = ''){
     console.log('teh urlFragment ' + this.urlFragment )
-    let deleteUrl = url != '' ? url : this.urlFragment
+    const deleteUrl = url != '' ? url : this.urlFragment
     Swal.fire({
       position: 'center',
       icon: 'warning',
@@ -122,7 +120,7 @@ export class BaseListScrollableComponent {
       })
       .then((result) => {
         if (result.isConfirmed) {
-          this.baseService.destroyRow(deleteUrl, id).subscribe(data => {
+          this.baseService.destroyRow(deleteUrl, id).subscribe(() => {
             Swal.fire({
               position: 'top-end',
               icon: 'success',
@@ -130,10 +128,10 @@ export class BaseListScrollableComponent {
               showConfirmButton: false,
               timer: 2000
             }).then(() => {
-              let index = this.dataList['data'].map((x) => {return x.id}).indexOf( id )
+              const index = this.dataList['data'].map((x) => {return x.id}).indexOf( id )
               this.dataList['data'].splice(index, 1); // 2nd parameter means remove one item only
               this.getData(this.page , this.query)
-              if(this.dataList['data'].length == 0){
+              if(this.dataList['data'].length === 0){
                 this.totalItems = 0
               }
             })

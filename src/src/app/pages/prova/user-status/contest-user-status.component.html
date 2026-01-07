@@ -1,15 +1,15 @@
 <ng-template #itemTemplate let-item="item" let-onCollapseExpand="onCollapseExpand"
   let-onCheckedChange="onCheckedChange">
   <div class="row align-items-center">
-    <div [ngClass]="item.value?.root == true ? 'col-12' : 'col-6'">
-      <i *ngIf="(item.children?.length > 0 || item.value?.root == true) && withChild == 1" 
+    <div [ngClass]="item.value?.root === true ? 'col-12' : 'col-6'">
+      <i *ngIf="(item.children?.length > 0 || item.value?.root === true) && withChild === 1" 
          class="mr-1" 
          (click)="onCollapseExpand()" 
          aria-hidden="true">
-        <i *ngIf="item.collapsed == true" class="text-primary fas fa-folder"></i>
-        <i *ngIf="item.collapsed == false" class="text-primary fas fa-folder-open"></i>
+        <i *ngIf="item.collapsed === true" class="text-primary fas fa-folder"></i>
+        <i *ngIf="item.collapsed === false" class="text-primary fas fa-folder-open"></i>
       </i>
-      <i *ngIf="(item.children === undefined && !item.value?.root) || withChild==0" 
+      <i *ngIf="(item.children === undefined && !item.value?.root) || withChild===0" 
          class="mr-1" 
          aria-hidden="true">
         <i class="far fa-file-alt"></i>

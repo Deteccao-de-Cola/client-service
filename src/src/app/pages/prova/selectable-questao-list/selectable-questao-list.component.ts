@@ -23,15 +23,15 @@ export class SelectableQuestaoListComponent  extends BaseListComponent{
   isCollapsed=true;
   questaosData : List;
   questaosMeta : Meta;
-  page:number = 1;
-  query:string = '';
-  showPreview:boolean = false;
+  page = 1;
+  query = '';
+  showPreview = false;
   questaoForm = this.fb.group({
     page : 0,
     per_page : 15,
     nome: ['']
   });
-  remapFilterParams($ev){
+  remapFilterParams(){
     this.getData(this.page , this.query)
   }
   get nome() {return this.questaoForm.get('nome');}

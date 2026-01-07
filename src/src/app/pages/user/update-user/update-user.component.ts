@@ -37,7 +37,7 @@ export class UpdateUserComponent {
     status: ['', Validators.required],
     lastIpAddress: ['', Validators.maxLength(46)],
     fotoPerfil: ['', Validators.maxLength(120)],
-    roles: [,],
+    roles: [null],
     schoolSufix: ['']
   });
 
@@ -51,7 +51,7 @@ export class UpdateUserComponent {
   get fotoPerfil() {return this.userForm.get('fotoPerfil');}
   get roles() {return this.userForm.get('roles');}
   get schoolSufix() {return this.userForm.get('schoolSufix');}
-  progress:number = 0
+  progress = 0
 
 
   ngOnInit() {
@@ -95,7 +95,7 @@ export class UpdateUserComponent {
       })
       .then((result) => {
         if (result.isConfirmed) {
-          this.userService.assignUserType(this.dataId, userType).subscribe((resp) => {
+          this.userService.assignUserType(this.dataId, userType).subscribe(() => {
             Swal.fire({
               position: 'top-end',
               icon: 'success',
@@ -125,7 +125,7 @@ export class UpdateUserComponent {
       }).then((result)=>{
         if (result.isConfirmed) {
             this.userService.deleteUsersByRequest(this.dataId).subscribe((resp) => {
-              if(resp['error'] == ''){
+              if(resp['error'] === ''){
                 Swal.fire({
                   position: 'center',
                   icon: 'info',
@@ -142,7 +142,7 @@ export class UpdateUserComponent {
   }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {
@@ -150,8 +150,8 @@ export class UpdateUserComponent {
       this.disabled = true;
     }
   }
-  private getEventMessage(event: HttpEvent<any>, file: File) {
-      if (event.type == HttpEventType.UploadProgress) {
+  private getEventMessage(event: HttpEvent<any>) {
+      if (event.type === HttpEventType.UploadProgress) {
         this.progress = event.total ? Math.round(100 * event.loaded / event.total) : 0;
       }
     }
@@ -171,7 +171,7 @@ export class UpdateUserComponent {
     //   )
 
     this.baseService.updateItemWithFile('user/'+this.dataId, formData).pipe(
-        map(event => this.getEventMessage(event, this.file)),
+        map(event => this.getEventMessage(event)),
         last(),
       ).subscribe(resp => {
         console.log(resp)

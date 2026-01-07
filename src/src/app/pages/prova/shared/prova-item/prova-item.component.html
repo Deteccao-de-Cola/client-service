@@ -2,7 +2,7 @@
   <th scope="row">
     <button
       (click)="selectItem(ItemData)"
-      [class.itemSelected]="clicked == true"
+      [class.itemSelected]="clicked === true"
       [class]="clicked ? 'btn-outline-warning' : 'btn-outline-success'"
       class="btn btn-sm btn-outline-success">
       <span class="fas" [class]="clicked ? 'fa-minus' : 'fa-plus'"></span>

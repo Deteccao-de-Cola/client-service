@@ -6,7 +6,7 @@
   </div>
   <div class="col-xl-8 col-lg-8 col-md-6 col-sm-12 align-self-center" *ngIf="'create '+roleName | guard">
     <div class="text-right mb-4">
-      <div *ngIf="createOption != false">
+      <div *ngIf="createOption !== false">
         <!-- <a class="btn btn-success btn-round btn-small" [routerLink]="['../../create']"> Novo registro </a> -->
         <ng-content select="[customCreate]">
 
@@ -36,7 +36,7 @@
         </th>
       </tr>
     </thead>
-    <tbody *ngIf="noDataFound==false; else elseBlock">
+    <tbody *ngIf="noDataFound===false; else elseBlock">
       <tr *ngFor="let itemValue of itemValues">
         <td [ngClass]="showLoad ? 'loading' : 'ready'" >
           <span></span>
@@ -66,7 +66,7 @@
     </ng-template>
   </table>
 
-  <div *ngIf="noDataFound==true"  class="row justify-content-center align-items-center  pt-4">
+  <div *ngIf="noDataFound===true"  class="row justify-content-center align-items-center  pt-4">
     <div class="col-12 text-center align-self-center">
       <h1 class="text-muted">
         Sem dados

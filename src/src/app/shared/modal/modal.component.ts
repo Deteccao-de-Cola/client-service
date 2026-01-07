@@ -17,7 +17,5 @@ export class ModalComponent {
     this.display = "none";
     this.closeModalEmiter.emit('closed')
   }
-  ngOnInit() {
-  }
 
 }

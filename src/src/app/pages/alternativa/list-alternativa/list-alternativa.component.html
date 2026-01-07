@@ -5,7 +5,7 @@
         <input 
           (input)="questionSelected(item.id)" 
           formControlName="selectedQuestion" 
-          [attr.checked]="selectedAlternativa == item.id ? '' : null"   
+          [attr.checked]="selectedAlternativa === item.id ? '' : null"   
           class="form-check-input" 
           type="radio" 
           id="opcao{{ item.id }}" 

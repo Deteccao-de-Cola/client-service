@@ -11,7 +11,7 @@
             <div class="col-auto ml-auto">
               <button (click)="onSubmit()" [disabled]="!userForm.valid || disabled || !userForm.touched"  class="btn btn-outline-success" type="submit">Salvar <i class="fa fa-spinner fa-spin" *ngIf="loading"></i></button>
             </div>
-            <div class="col-auto ml-auto" *ngIf="user.status == -1">
+            <div class="col-auto ml-auto" *ngIf="user.status === -1">
               <button (click)="deleteAccount()" class="btn btn-outline-danger" type="submit">Deletar Conta <i class="fa fa-spinner fa-spin" *ngIf="loading"></i></button>
             </div>
           </div>
@@ -59,8 +59,8 @@
                     <label class="form-control-label" for="input-status">Status</label>
                     <select id="input-status" [formControl]="status" class="form-control form-control-alternative">
                       <option value="" disabled>Select status</option>
-                      <option [selected]="status.value == '1'" value="1">Ativo</option>
-                      <option [selected]="status.value == '0'" value="0">Inativo</option>
+                      <option [selected]="status.value === '1'" value="1">Ativo</option>
+                      <option [selected]="status.value === '0'" value="0">Inativo</option>
                     </select>
                     <div *ngIf="status.invalid && status.touched">
                       <div *ngIf="status.errors.required">Status is required.</div>

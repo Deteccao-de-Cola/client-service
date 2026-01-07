@@ -12,7 +12,7 @@ import { QuestaoService } from '../../questao/shared/questao.service';
   styleUrls: ['./get-solved-by-train.component.scss']
 })
 export class GetSolvedByTrainComponent {
-  collapsed: boolean = true;
+  collapsed = true;
   questionList: Questao[];
   chartNames: string[];
   state: boolean[] = [];
@@ -20,7 +20,7 @@ export class GetSolvedByTrainComponent {
   userChoices: string[] = [];
   dataId: number;
   totalQuestions: number;
-  graphLoaded: boolean = false;
+  graphLoaded = false;
   contestResults: any;
 
   constructor(
@@ -70,10 +70,10 @@ export class GetSolvedByTrainComponent {
   }
 
   generateCorrectAnswers(resp) {
-    for (let question of resp['data']) {
+    for (const question of resp['data']) {
 
       const correctAlt = question['alternativas']?.find(
-        (x) => x.idAlternativa == question['opcaoCorreta']
+        (x) => x.idAlternativa === question['opcaoCorreta']
       );
       
       if (correctAlt) {
@@ -83,7 +83,7 @@ export class GetSolvedByTrainComponent {
       // Find user's chosen answer
       if (question['responde'] && question['responde'][0]) {
         const userAlt = question['alternativas']?.find(
-          (x) => x.idAlternativa == question['responde'][0]['resposta']
+          (x) => x.idAlternativa === question['responde'][0]['resposta']
         );
         
         if (userAlt) {
@@ -96,15 +96,15 @@ export class GetSolvedByTrainComponent {
   }
 
   calculateStudentMark(resp) {
-    let totalCorretas = resp['data']
+    const totalCorretas = resp['data']
       .map((x) => {
         const hasResponse = x['responde'] && x['responde'][0] !== undefined;
-        const isCorrect = hasResponse && x['opcaoCorreta'] == x['responde'][0]['resposta'];
+        const isCorrect = hasResponse && x['opcaoCorreta'] === x['responde'][0]['resposta'];
         return isCorrect ? 1 : 0;
       })
       .reduce((partialSum, a) => partialSum + a, 0);
     
-    let total = resp['data'].length;
+    const total = resp['data'].length;
     return [totalCorretas, total];
   }
 
@@ -146,7 +146,6 @@ export class GetSolvedByTrainComponent {
       const results = stats.questionResults;
       const correct = results.filter(r => r.correct === 1).length;
       const total = results.length;
-      const incorrect = total - correct;
 
       console.log(`Statistics: ${correct}/${total} correct answers`);
     }
@@ -161,16 +160,16 @@ export class GetSolvedByTrainComponent {
 
     if (data.length > 1) {
       data.forEach(item => {
-        let total = item.Total || item.total || 0;
-        let corrects = item.Corrects || item.corrects || 0;
+        const total = item.Total || item.total || 0;
+        const corrects = item.Corrects || item.corrects || 0;
         const percentage = total > 0 ? (corrects * 100) / total : 0;
         array.push(percentage);
       });
     } else {
-      let item = data[0];
-      let total = item.Total || item.total || 0;
-      let corrects = item.Corrects || item.corrects || 0;
-      let percentage = total > 0 ? (corrects * 100) / total : 0;
+      const item = data[0];
+      const total = item.Total || item.total || 0;
+      const corrects = item.Corrects || item.corrects || 0;
+      const percentage = total > 0 ? (corrects * 100) / total : 0;
       array.push(percentage);
       array.push(100 - percentage);
     }
@@ -178,6 +177,4 @@ export class GetSolvedByTrainComponent {
     return array;
   }
 
-  renderChart(resp) {
-  }
 }

@@ -1,20 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { TreeviewItem, TreeviewConfig } from 'ngx-treeview';
-import { QuestaoService } from '../../questao/shared/questao.service';
+import { TreeviewItem } from 'ngx-treeview';
 import { ProvaService } from '../shared/prova.service';
 
-interface ContestStats {
-  total: number;
-  hits: number;
-  mistakes: number;
-}
-
-interface SubjectNode {
-  id: number;
-  name: string;
-  stats?: ContestStats;
-  children?: SubjectNode[];
-}
 
 @Component({
   selector: 'contest-user-status',
@@ -27,7 +14,7 @@ export class ContestUserStatusComponent implements OnInit {
   itemTreeView: TreeviewItem[] = [];
   configTreeView: any;
   treeMap: any[] = [];
-  withChild: number = 1;
+  withChild = 1;
 
   constructor(private provaService: ProvaService) {}
 

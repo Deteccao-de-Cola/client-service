@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment'
-import { Observable, delay, map, of } from 'rxjs';
-import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
+import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { List } from '../services/list/list';
 

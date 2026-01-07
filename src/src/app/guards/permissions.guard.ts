@@ -1,6 +1,6 @@
-import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
+import { ActivatedRouteSnapshot } from '@angular/router';
 
-export const permissionGuard = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
+export const permissionGuard = (route: ActivatedRouteSnapshot) => {
   return JSON.parse(localStorage.getItem('permissions')).includes(route.data.permission) ? true : false;
 }
 

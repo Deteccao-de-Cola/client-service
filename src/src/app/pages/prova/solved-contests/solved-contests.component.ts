@@ -1,9 +1,6 @@
-import { Component, EventEmitter, Inject, LOCALE_ID, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, EventEmitter, Inject, LOCALE_ID } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ProvaService } from '../shared/prova.service';
-import Swal from 'sweetalert2';
-import { BaseList } from 'src/app/shared/base-list/base-list';
-import { BaseListComponent } from 'src/app/shared/base-selectable-list/base-selectable-list.component';
 import { List } from 'src/app/shared/models/list';
 import { DynamicTableComponent } from 'src/app/shared/dynamic-table/dynamic-table.component';
 import { ListTableService } from 'src/app/services/list-table/list-table.service';
@@ -44,7 +41,7 @@ export class SolvedContestsComponent extends DynamicTableComponent {
   isHtml = false;
   roleName = "prova";
   createUrl = "create-prova";
-  isCollapsed: boolean = true;
+  isCollapsed = true;
 
   provaForms = this.fb.group({
     idArea: [null],
@@ -55,15 +52,15 @@ export class SolvedContestsComponent extends DynamicTableComponent {
 
   remapFilterParams($ev) {
     this.idAssunto.setValue($ev['assunto'].map(x => x.data));
-    this.getData(this.page, this.query);
+    this.getData();
   }
 
-  getData(page: number, query: string = '') {  
+  getData() {  
     this.provaService.listUserContests().subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;
-        this.convertData(this.page, this.query);
+        this.convertData();
         this.dataLoaded = Promise.resolve(true);
       }
     );

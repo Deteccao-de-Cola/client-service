@@ -10,7 +10,7 @@ export class SortsHelperService {
   binarySearch(
     arr: number[],
     target: number,
-    left: number = 0,
+    left = 0,
     right: number = arr.length - 1
   ): number {
     if (left > right) {

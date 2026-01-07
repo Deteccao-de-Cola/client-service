@@ -3,7 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../../environments/environment'
 import { Roles } from './roles/roles';
 import { Permissions } from './permissions/permissions';
-import { Observable, tap } from 'rxjs';
+import { Observable } from 'rxjs';
 import { List } from '../list/list';
 import {map} from 'rxjs/operators';
 
@@ -28,7 +28,7 @@ export class RolesPermissionsService {
             return res;
          })
       );
-    ;
+    
   }
 
   listAllPermissions(): Observable<Permissions[]>  {

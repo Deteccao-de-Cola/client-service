@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
 export class AppComponent {
   title = 'argon-dashboard-angular';
   ngOnInit(){
-    if(localStorage.getItem('permissions') == "")
+    if(localStorage.getItem('permissions') === "")
       localStorage.setItem('permissions', JSON.stringify(""))
   }
 }

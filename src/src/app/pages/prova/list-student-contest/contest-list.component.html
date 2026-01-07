@@ -14,7 +14,7 @@
       <section class="app-table-content">
         <ng-container *ngIf="'read ' + roleName | guard">
           <div class="container-fluid" *ngIf="dataLoaded | async">
-            <div class="row g-3" *ngIf="noDataFound == false; else elseBlock">
+            <div class="row g-3" *ngIf="noDataFound === false; else elseBlock">
               <div class="col-12 col-md-6 col-lg-4 col-xl-3 mb-3" *ngFor="let item of items.data; let i = index">
                 <div class="card h-100 shadow-sm" [ngClass]="showLoad ? 'loading' : 'ready'">
                   <div class="card-body"  >
@@ -60,7 +60,7 @@
 
           <!-- Mobile View -->
           <div class="d-md-none" *ngIf="dataLoaded | async">
-            <ng-container *ngIf="noDataFound == false; else mobileElseBlock">
+            <ng-container *ngIf="noDataFound === false; else mobileElseBlock">
               <div 
                 *ngFor="let itemValue of itemValues" 
                 class="card mb-3 shadow-sm">
@@ -90,7 +90,7 @@
                     </button>
                     <button 
                       class="btn btn-outline-danger btn-sm" 
-                      *ngIf="('delete ' + roleName | guard) && (deleteOption == true)" 
+                      *ngIf="('delete ' + roleName | guard) && (deleteOption === true)" 
                       (click)="destroyRow(itemValue.id)">
                       <i class="fa fa-trash fa-fw"></i>
                     </button>

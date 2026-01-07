@@ -11,8 +11,8 @@ export class SlugifyPipe implements PipeTransform {
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .replace(/\s+/g, '-')                 // espaços → hífens
-      .replace(/[^a-z0-9\-]/g, '')          // remove símbolos
-      .replace(/\-+/g, '-')                 // múltiplos hífens → 1
-      .replace(/^\-+|\-+$/g, '');           // remove hífens extremos
+      .replace(/[^a-z0-9-]/g, '')          // remove símbolos
+      .replace(/-+/g, '-')                 // múltiplos hífens → 1
+      .replace(/^-+|-+$/g, '');           // remove hífens extremos
   }
 }

@@ -16,10 +16,16 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 })
 
 export class DynamicFileInputComponent implements ControlValueAccessor{
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   writeValue(obj: any): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   registerOnChange(fn: any): void { this._onChange = fn }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   registerOnTouched(fn: any): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   setDisabledState?(isDisabled: boolean): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _onChange(value){}
 
   file:File

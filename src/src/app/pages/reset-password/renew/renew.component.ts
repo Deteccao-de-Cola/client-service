@@ -32,9 +32,8 @@ export class RenewComponent {
 
   submitPassowrd(){
     this.loading = true;
-    if(this.password_confirmation.value == this.password.value){
-      this.resetPasswordService.renewPass(this.renewPassForm.value).subscribe((resp)=>{
-        // alert('data sended')
+    if(this.password_confirmation.value === this.password.value){
+      this.resetPasswordService.renewPass(this.renewPassForm.value).subscribe(()=>{
         this.loading = false;
         Swal.fire({
           position: 'center',

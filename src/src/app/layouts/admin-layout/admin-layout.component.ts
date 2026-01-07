@@ -20,7 +20,7 @@ export class AdminLayoutComponent implements OnInit {
       },
     )
   }
-  expandMainContent($event){
+  expandMainContent(){
     this.mainContentCollapsed = !this.mainContentCollapsed
   }
 }

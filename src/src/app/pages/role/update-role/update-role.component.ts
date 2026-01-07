@@ -2,10 +2,8 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
 import { Role } from './../shared/role'
 import { RoleService } from './../shared/role.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import Swal from 'sweetalert2';
-import { CustomAsyncValidatorss } from 'src/app/shared/unique-validator.directive';
-import { BaseService } from 'src/app/shared/base.service';
 import { Permission } from '../../permission/shared/permission';
 import { AuthService } from 'src/app/services/api-auth/auth.service'
 
@@ -15,7 +13,7 @@ import { AuthService } from 'src/app/services/api-auth/auth.service'
   styleUrls: ['./update-role.component.scss']
 })
 export class UpdateRoleComponent {
-  constructor(private fb: FormBuilder , private router: Router,  private authService: AuthService, private baseService: BaseService, private roleService : RoleService, private route: ActivatedRoute ){}
+  constructor(private fb: FormBuilder,  private authService: AuthService, private roleService : RoleService, private route: ActivatedRoute ){}
 
   form!: FormGroup;
   loading = false;
@@ -32,7 +30,7 @@ export class UpdateRoleComponent {
       ],
       // updateOn: 'blur'
     }],
-    permissions: [,]
+    permissions: [null]
   });
 
   get name(){ return this.roleForm.get('name')}
@@ -53,7 +51,7 @@ export class UpdateRoleComponent {
   }
 
   toggleSubmit(){
-    if(this.loading == true){
+    if(this.loading === true){
       this.loading = false;
       this.disabled = false;
     }else{

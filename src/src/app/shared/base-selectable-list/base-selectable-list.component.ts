@@ -13,8 +13,8 @@ export class BaseListComponent implements BaseSelectableList{
   @Input() itemSelectedList: any[] = [];
 
   ListData : List;
-  page:number = 1;
-  query:string = '';
+  page = 1;
+  query = '';
   namedRoute = ''
   itemName = ''
 
@@ -42,7 +42,7 @@ export class BaseListComponent implements BaseSelectableList{
   }
 
   toggleSelection(newItem: any) {
-    let index = this.itemSelectedList.map(e => {return e['id']}).indexOf(newItem['id'], 0);
+    const index = this.itemSelectedList.map(e => {return e['id']}).indexOf(newItem['id'], 0);
     index > -1 ? this.itemSelectedList.splice(index, 1) : this.itemSelectedList.push(newItem);
     this.emitSelections(this.itemSelectedList)
   }

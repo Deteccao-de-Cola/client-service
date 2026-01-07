@@ -14,7 +14,7 @@ export class OpenRequestComponent {
   resetRequestFb = this.fb.group({
     email:['',{validators:[Validators.required]}]
   });
-  loading:boolean = false;
+  loading = false;
   // ngOnInit(){
   //   this.userService.logout().subscribe((resp) => {
   //     localStorage.setItem('permissions', JSON.stringify(""))

@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
@@ -33,7 +33,7 @@ export class UpdateQuestaoComponent {
   dataId: number;
   questao: Questao | null;
   tCorrection: string | undefined;
-  loadingCorrectionSelection: boolean = false;
+  loadingCorrectionSelection = false;
 
   questaoForm = this.fb.group({
     nome: ['', Validators.required],
@@ -65,18 +65,18 @@ export class UpdateQuestaoComponent {
     this.loadingCorrectionSelection = true;
     this.questaoService.pickCorrection(this.dataId, correctionId).subscribe((resp) => {
       this.loadingCorrectionSelection = false;
-      if (resp == 1) {
+      if (resp === 1) {
         this.clearCorrections();
         this.questao['explicada'][internalIndexCorrection]['correcaoSelecionada'] = 1;
       }
-      if (resp == -2) {
+      if (resp === -2) {
         this.questao['explicada'][internalIndexCorrection]['correcaoSelecionada'] = 0;
       }
     });
   }
 
   clearCorrections() {
-    for (let correction in this.questao['explicada']) {
+    for (const correction in this.questao['explicada']) {
       this.questao['explicada'][correction]['correcaoSelecionada'] = 0;
     }
   }
@@ -98,7 +98,7 @@ export class UpdateQuestaoComponent {
   }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {

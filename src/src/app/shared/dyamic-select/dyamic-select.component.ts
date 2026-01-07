@@ -32,9 +32,9 @@ export class DyamicSelectComponent implements ControlValueAccessor  {
   selectedItemIdValues
   numberOfItemsFromEndBeforeFetchingMore = 5;
   dynamicDataList: any[] = [];
-  page:number = 1;
+  page = 1;
   query:string|'' = '' ;
-  totalItemsInDatabase:number = 0;
+  totalItemsInDatabase = 0;
   selectedItems = []
   dataInput = new Subject<string>();
   items: any;
@@ -65,7 +65,7 @@ export class DyamicSelectComponent implements ControlValueAccessor  {
    */
   getDefaultItemsData(){
     console.log("defaults", this.defaultItens );
-    if(this.multiple == false){
+    if(this.multiple === false){
       if(this.defaultItens){
         this.baseService.getById(this.urlGetDataById, this.defaultItens).subscribe((resp) => {
           this.dynamicDataList= [resp['data']] //Adiciona selecionados na lista
@@ -96,7 +96,7 @@ export class DyamicSelectComponent implements ControlValueAccessor  {
    */
   updateItems(items){
     this.selectedItems = []
-    if(this.multiple == true){
+    if(this.multiple === true){
       this.onChange(items.map((x) => {return x.id}));
       this.selectedItems = items.map(x =>{ return {id:x['id'], name:x[this.fieldName]}})
     }

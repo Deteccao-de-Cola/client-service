@@ -23,12 +23,12 @@ export class ListUserComponent extends DynamicTableComponent{
   }
   usersData : List;
   usersMeta : Meta;
-  page:number = 1;
-  query:string = '';
-  filterByUserType:string = '';
-  email:string = '';
-  status:string = '';
-  showLoad:boolean = true;
+  page = 1;
+  query = '';
+  filterByUserType = '';
+  email = '';
+  status = '';
+  showLoad = true;
   urlFragment ="user"
 
   ngOnInit(){

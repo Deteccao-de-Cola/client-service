@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
+import { Component } from '@angular/core';
+import { FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UsersService } from '../shared/user.service';
 import Swal from 'sweetalert2';
@@ -9,7 +9,7 @@ import Swal from 'sweetalert2';
   templateUrl: './register-user.component.html',
   styleUrls: ['./register-user.component.scss'],
 })
-export class RegisterUserComponent implements OnInit {
+export class RegisterUserComponent {
   constructor(
     private userService: UsersService,
     private fb: FormBuilder,
@@ -30,7 +30,6 @@ export class RegisterUserComponent implements OnInit {
   get password() { return this.registrationForm.get('password'); }
   get passwordConfirmation() { return this.registrationForm.get('password_confirmation'); }
 
-  ngOnInit(): void {}
 
   passwordMatchingValidator(control: AbstractControl): ValidationErrors | null {
     const password = control.get('password');

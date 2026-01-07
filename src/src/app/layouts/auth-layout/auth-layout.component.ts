@@ -13,17 +13,17 @@ export class AuthLayoutComponent implements OnInit, OnDestroy {
   constructor(private router: Router) { }
 
   ngOnInit() {
-    var html = document.getElementsByTagName("html")[0];
+    const html = document.getElementsByTagName("html")[0];
     html.classList.add("auth-layout");
     // var body = document.getElementsByTagName("body")[0];
     // body.classList.add("bg-default");
-    this.router.events.subscribe((event) => {
+    this.router.events.subscribe(() => {
       this.isCollapsed = true;
    });
   }
 
   ngOnDestroy() {
-    var html = document.getElementsByTagName("html")[0];
+    const html = document.getElementsByTagName("html")[0];
     html.classList.remove("auth-layout");
     // var body = document.getElementsByTagName("body")[0];
     // body.classList.remove("bg-default");

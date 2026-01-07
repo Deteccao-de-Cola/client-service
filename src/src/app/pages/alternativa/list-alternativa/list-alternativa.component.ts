@@ -16,8 +16,8 @@ export class ListAlternativaComponent {
   
   alternativasData: List;
   alternativasMeta: Meta;
-  page: number = 1;
-  query: string = '';
+  page = 1;
+  query = '';
   emptyArray: boolean;
 
   @Input() selectedAlternativa: number = null;
@@ -30,26 +30,28 @@ export class ListAlternativaComponent {
   
   get selectedQuestion() { return this.fakeForm.get('selectedQuestion'); }
 
-  showLoad: boolean = true;
+  showLoad = true;
 
   ngOnInit() {
-    this.getData(1, this.questaoId);
+    this.page = 1;
+    
+    this.getData();
     this.selectedQuestion.setValue(this.selectedAlternativa);
   }
 
   filterQuery(query: string) {
     this.query = query;
     this.page = 1;
-    this.getData(this.page, query);
+    this.getData();
   }
 
   changePage(page: number) {
     this.page = page;
-    this.getData(page, this.query);
+    this.getData();
   }
 
   deletedItem() {
-    this.getData(this.page, this.query);
+    this.getData();
   }
 
   questionSelected(value) {
@@ -70,7 +72,7 @@ export class ListAlternativaComponent {
       cancelButtonText: 'Cancelar'
     }).then((result) => {
       if (result.isConfirmed) {
-        this.baseService.destroyRow('alternativas', id).subscribe(data => {
+        this.baseService.destroyRow('alternativas', id).subscribe(() => {
           Swal.fire({
             position: 'top-end',
             icon: 'success',
@@ -78,7 +80,7 @@ export class ListAlternativaComponent {
             showConfirmButton: false,
             timer: 2000
           }).then(() => {
-            this.getData(this.page, this.query);
+            this.getData();
           });
         }, error => {
           Swal.fire({
@@ -93,8 +95,8 @@ export class ListAlternativaComponent {
     });
   }
 
-  getData(page: number, query: string) {
-    this.baseService.listAll('alternativas', page, this.questaoId, 'idQuestao').subscribe(
+  getData() {
+    this.baseService.listAll('alternativas', this.page, this.questaoId, 'idQuestao').subscribe(
       (resp) => {
         this.alternativasData = resp['data'];
         this.emptyArray = isEmptyArray(this.alternativasData);

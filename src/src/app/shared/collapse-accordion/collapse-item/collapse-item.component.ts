@@ -1,22 +1,17 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import Swal from 'sweetalert2';
-import { BaseService } from 'src/app/shared/base.service'
+import { Component, Input } from '@angular/core';
 @Component({
   selector: 'app-collapse-item',
   templateUrl: './collapse-item.component.html',
   styleUrls: ['./collapse-item.component.scss']
 })
 export class CollapseItemComponent {
-  constructor(private baseService: BaseService){}
+  constructor(){}
   @Input() name:string;
-  collapse:string = "";
-  @Input() isCollapsed:boolean = false;
-
-
-
+  collapse = "";
+  @Input() isCollapsed = false;
 
   toggleCollapsable() {
-    if(this.isCollapsed == false){
+    if(this.isCollapsed === false){
       this.collapse = "show";
       this.isCollapsed = true;
     }

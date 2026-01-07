@@ -20,7 +20,7 @@ export class BaseUpdateComponent implements BaseUpdate {
   searchableParameterName = ''
   dataFromServer : any;
   dataId : number;
-  page:number = 1;
+  page = 1;
   query:string|'' = '' ;
 
   getData(resp){
@@ -37,7 +37,7 @@ export class BaseUpdateComponent implements BaseUpdate {
   }
 
   toggleSubmit(){
-    if(this.loading == true){
+    if(this.loading === true){
       this.loading = false;
       this.disabled = false;
     }else{

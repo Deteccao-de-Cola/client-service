@@ -31,7 +31,7 @@ export class ListProvaComponent extends DynamicTableComponent {
   isHtml = false;
   roleName = "prova";
   createUrl = "create-prova";
-  isCollapsed: boolean = true;
+  isCollapsed = true;
 
   provaForms = this.fb.group({
     idArea: [null],
@@ -45,14 +45,14 @@ export class ListProvaComponent extends DynamicTableComponent {
     this.getData(this.page, this.query);
   }
 
-  getData(page: number, query: string = '') {
+  getData(page: number, query = '') {
     console.log('get data params', query);
     
     this.provaService.listAll('provas', page, query, 'titulo', this.provaForms.value).subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;
-        this.convertData(this.page, this.query);
+        this.convertData();
         this.dataLoaded = Promise.resolve(true);
       }
     );

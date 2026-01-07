@@ -12,11 +12,11 @@ import { UsersService } from '../user/shared/user.service';
 export class ResendAccountConfirmEmailComponent {
   constructor(private resendAccountConfirmEmailService: ResendAccountConfirmEmailService, private router:Router, private userService: UsersService){}
   email:string|undefined;
-  loading:boolean = false;
+  loading = false;
   ngOnInit(){
     this.resendAccountConfirmEmailService.getUserInfo().subscribe((res)=>{
       this.getData(res['data'])
-      if(res['data']['mustVerifyEmail'] == false){
+      if(res['data']['mustVerifyEmail'] === false){
         this.router.navigate([''])
       }
     });
@@ -40,7 +40,7 @@ export class ResendAccountConfirmEmailComponent {
   }
 
   switchAccount(){
-    this.userService.logout().subscribe((resp) => {
+    this.userService.logout().subscribe(() => {
       localStorage.setItem('permissions', JSON.stringify(""))
       this.router.navigate(['/login']);
     })

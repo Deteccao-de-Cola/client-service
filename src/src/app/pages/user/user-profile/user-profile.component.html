@@ -97,10 +97,10 @@
             <app-user-profile-forms (loadEmmit)="formsLoaded=$event" (accountStatusEmmit)="statusValue=$event"  [loading]="loading"></app-user-profile-forms>
             <br />
             <div class="d-flex justify-content-between">
-                <!-- <button type="button" *ngIf="statusValue != '-1'" (click)="deleteAccount()" class="btn btn-danger btn-round rounded">
+                <!-- <button type="button" *ngIf="statusValue !== '-1'" (click)="deleteAccount()" class="btn btn-danger btn-round rounded">
                   Deletar conta <i class="fa fa-trash"></i>
                 </button> -->
-                <!-- <button *ngIf="statusValue == '-1'" type="button" (click)="cancelAccountDeletion()" class="btn btn-danger btn-round rounded">
+                <!-- <button *ngIf="statusValue === '-1'" type="button" (click)="cancelAccountDeletion()" class="btn btn-danger btn-round rounded">
                   Cancelar deleção de conta <i class="fa fa-check"></i>
                 </button> -->
 <!--

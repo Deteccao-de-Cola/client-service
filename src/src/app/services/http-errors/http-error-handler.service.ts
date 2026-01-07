@@ -12,7 +12,7 @@ export class HttpErrorHandlerService {
 
     // return this.http.get<any>('//localhost:8000/sanctum/csrf-cookie')
 
-    var errorMessages = {
+    const errorMessages = {
       "200": "OK. A requisição foi bem sucedida.",
       "201": "Criado. A requisição foi bem sucedida e um novo recurso foi criado como resultado.",
       "204": "Sem Conteúdo. A requisição foi bem sucedida, mas não há conteúdo para retornar.",
@@ -42,7 +42,7 @@ export class HttpErrorHandlerService {
     //     // alert(error.status)
     // }
     // Return an observable with a user-facing error message.
-    // if(error.status == 419){
+    // if(error.status === 419){
     //   // alert('token renewed')
     //   // this.authService.getUpdatedCrsfToken().subscribe(resp=>{
     //   //   console.log(resp)}
@@ -56,8 +56,6 @@ export class HttpErrorHandlerService {
     }
   }
 
-  public handleLogin(error: HttpErrorResponse){
-
-  }
+  public handleLogin(){}
 
 }

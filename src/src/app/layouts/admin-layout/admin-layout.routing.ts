@@ -4,7 +4,6 @@ import { UserProfileComponent } from '../../pages/user/user-profile/user-profile
 import { NgModule } from '@angular/core';
 import { UserComponent } from 'src/app/pages/user/user.component';
 import { UserStatusComponent } from 'src/app/pages/user/user-status/user-status.component';
-import { QuestaoRoutingModule } from 'src/app/pages/questao/questao-routing.module';
 import { QuestaoComponent } from 'src/app/pages/questao/questao.component';
 import { AlternativaComponent } from 'src/app/pages/alternativa/alternativa.component';
 

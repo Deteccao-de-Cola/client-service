@@ -22,12 +22,12 @@ export class ViewProvaComponent {
   }
 
   viewQuestao(QuestionId) {
-    var popupWinWidth = 800;
-    var popupWinHeight = 600;
-    var left = (screen.width - popupWinWidth) / 2;
-    var top = (screen.height - popupWinHeight) / 2;
+    const popupWinWidth = 800;
+    const popupWinHeight = 600;
+    const left = (screen.width - popupWinWidth) / 2;
+    const top = (screen.height - popupWinHeight) / 2;
 
-    var url = window.location.origin + '/#/questao/update/' + QuestionId;
+    const url = window.location.origin + '/#/questao/update/' + QuestionId;
     console.log(screen.width);
     
     window.open(

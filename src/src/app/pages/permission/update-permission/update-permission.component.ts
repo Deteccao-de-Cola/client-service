@@ -30,8 +30,8 @@ export class UpdatePermissionComponent {
       ],
       // updateOn: 'blur'
     }],
-    roles: [,],
-    idArea: [,]
+    roles: [null],
+    idArea: [null]
   });
 
   get name(){ return this.permissionForm.get('name')}
@@ -57,7 +57,7 @@ export class UpdatePermissionComponent {
   }
 
   toggleSubmit(){
-    if(this.loading == true){
+    if(this.loading === true){
       this.loading = false;
       this.disabled = false;
     }else{

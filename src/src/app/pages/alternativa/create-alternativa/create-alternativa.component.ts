@@ -1,6 +1,5 @@
 import { Component, Input } from '@angular/core';
 import { FormBuilder, ValidationErrors, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
 import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
 import * as Editor from 'ckeditor/build/ckeditor';
@@ -13,7 +12,6 @@ import * as Editor from 'ckeditor/build/ckeditor';
 export class CreateAlternativaComponent {
   constructor(
     private fb: FormBuilder, 
-    private router: Router, 
     private baseService: BaseService
   ) { }
   
@@ -41,7 +39,7 @@ export class CreateAlternativaComponent {
   }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {
@@ -60,7 +58,7 @@ export class CreateAlternativaComponent {
 
   onSubmit() {
     this.toggleSubmit();
-    this.baseService.createItem('alternativas', this.alternativaForm.value).subscribe(resp => {
+    this.baseService.createItem('alternativas', this.alternativaForm.value).subscribe(() => {
       Swal.fire({
         position: 'top-end',
         icon: 'success',

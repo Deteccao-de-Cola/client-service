@@ -1,18 +1,18 @@
 import { Directive, Input } from '@angular/core';
-import { AbstractControl, NG_VALIDATORS, ValidationErrors, Validators } from '@angular/forms';
+import { AbstractControl, NG_VALIDATORS, ValidationErrors } from '@angular/forms';
 
 @Directive({
   selector: '[cpfValidator]',
   providers: [
     {
       provide: NG_VALIDATORS,
-      useExisting: CpfDirectiveValidator,
+      useExisting: CpfDirectiveValidatorDirective,
       multi: true,
     },
   ],
   standalone: true,
 })
-export class CpfDirectiveValidator {
+export class CpfDirectiveValidatorDirective {
   @Input('cpfValidator') cpfField = '';
 
   static validate(control: AbstractControl): ValidationErrors | null {
@@ -62,7 +62,7 @@ export class CpfDirectiveValidator {
       }
 
       return null;
-    };
+    }
   }
 
 }

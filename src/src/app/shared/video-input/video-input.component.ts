@@ -21,25 +21,22 @@ export class VideoInputComponent {
   @Input() preview:string|null = '';
   onTouch: any = () => {}
   @Input() imgSrc:any
-  @Input() progress:number = 0
+  @Input() progress = 0
   onChange:any;
 
-  writeValue(value: any): void { }
   registerOnChange(fn: any): void {this.onChange = fn;}
-  registerOnTouched(fn: any): void {  }
-  setDisabledState?(isDisabled: boolean): void {  }
 
   @HostListener('change', ['$event.target.files']) emitFiles( event: FileList ) {
     this.file = event && event.item(0);
     this.preview = ''
 
     if (this.file) {
-      if(event[0].type == "video/mp4" ||
-        event[0].type == "video/webm"  ||
-        event[0].type == "video/x-m4v"  ||
-        event[0].type == "video/mpeg" ||
-        event[0].type == "video/x-msvideo"||
-        event[0].type == "video/x-matroska"
+      if(event[0].type === "video/mp4" ||
+        event[0].type === "video/webm"  ||
+        event[0].type === "video/x-m4v"  ||
+        event[0].type === "video/mpeg" ||
+        event[0].type === "video/x-msvideo"||
+        event[0].type === "video/x-matroska"
       ){
         const reader = new FileReader();
         reader.readAsDataURL(this.file);

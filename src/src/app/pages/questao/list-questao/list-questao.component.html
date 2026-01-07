@@ -83,7 +83,7 @@
               </h2>
             </div>
             <div class="col-auto ml-auto" *ngIf="'create ' + roleName | guard">
-              <div *ngIf="createOption != false">
+              <div *ngIf="createOption !== false">
                 <a class="btn btn-success btn-round btn-small" [routerLink]="['create']">
                   <i class="fa fa-solid fa-plus"></i>
                 </a>
@@ -114,7 +114,7 @@
                   </tr>
                 </thead>
 
-                <tbody *ngIf="noDataFound == false; else elseBlock">
+                <tbody *ngIf="noDataFound === false; else elseBlock">
                   <tr *ngFor="let itemValue of itemValues">
                     <td 
                       class="text-left" 
@@ -131,7 +131,7 @@
                         </button>
                         <button 
                           class="btn btn-outline-danger btn-sm" 
-                          *ngIf="('delete ' + roleName | guard) && (deleteOption == true)" 
+                          *ngIf="('delete ' + roleName | guard) && (deleteOption === true)" 
                           (click)="destroyRow(itemValue.id)"
                         >
                           <i class="fa fa-trash fa-fw"></i>
@@ -154,7 +154,7 @@
                 </ng-template>
               </table>
 
-              <div *ngIf="noDataFound == true" class="row justify-content-center align-items-center pt-4">
+              <div *ngIf="noDataFound === true" class="row justify-content-center align-items-center pt-4">
                 <div class="col-12 text-center align-self-center">
                   <h1 class="text-muted">Sem dados</h1>
                   <p class="text-muted">Nenhuma questão encontrada com os filtros selecionados</p>
@@ -163,7 +163,7 @@
             </div>
 
             <div class="d-xl-none d-lg-none d-md-none d-sm-block mobile" *ngIf="dataLoaded | async">
-              <ng-container *ngIf="noDataFound == false">
+              <ng-container *ngIf="noDataFound === false">
                 <div 
                   *ngFor="let itemValue of itemValues" 
                   style="border: 1px solid #ccc!important; border-radius: 25px;" 
@@ -195,7 +195,7 @@
                       </button>
                       <button 
                         class="btn btn-outline-danger btn-sm" 
-                        *ngIf="('delete ' + roleName | guard) && (deleteOption == true)" 
+                        *ngIf="('delete ' + roleName | guard) && (deleteOption === true)" 
                         (click)="destroyRow(itemValue.id)"
                       >
                         <i class="fa fa-trash fa-fw"></i>
@@ -205,14 +205,14 @@
                 </div>
               </ng-container>
 
-              <div *ngIf="noDataFound == true" class="row justify-content-center align-items-center pt-4">
+              <div *ngIf="noDataFound === true" class="row justify-content-center align-items-center pt-4">
                 <div class="col-12 text-center align-self-center">
                   <h1 class="text-muted">Sem dados</h1>
                 </div>
               </div>
             </div>
 
-            <div *ngIf="!(dataLoaded | async)">
+            <div *ngIf="(dataLoaded | async)">
               <div class="text-center">
                 <app-loader></app-loader>
               </div>

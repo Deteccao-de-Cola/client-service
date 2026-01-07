@@ -30,9 +30,9 @@ export class UpdateProvaComponent {
   dataId: number;
   numberOfItemsFromEndBeforeFetchingMore = 5;
 
-  page: number = 1;
+  page = 1;
   query: string | '' = '';
-  totalItemsInDatabase: number = 0;
+  totalItemsInDatabase = 0;
   selectedItems = [];
   peopleInput = new Subject<string>();
   
@@ -69,7 +69,7 @@ export class UpdateProvaComponent {
   }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {

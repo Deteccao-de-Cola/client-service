@@ -6,7 +6,7 @@
       </h2>
     </div>
     <div class="col-auto ml-auto" *ngIf="'create '+roleName | guard">
-      <div *ngIf="createOption != false">
+      <div *ngIf="createOption !== false">
         <a class="btn btn-success btn-round btn-small" [routerLink]="['create']">  <i class="fa fa-solid fa-plus"></i> </a>
       </div>
     </div>
@@ -14,7 +14,7 @@
 </section>
 
 <section class="app-table-search">
-  <app-search-table *ngIf="('read '+roleName | guard) && searchEnabled == true" (searchEmitter)="searchDatabase($event)">
+  <app-search-table *ngIf="('read '+roleName | guard) && searchEnabled === true" (searchEmitter)="searchDatabase($event)">
     <ng-content search>
     </ng-content>
   </app-search-table>
@@ -40,14 +40,14 @@
           </tr>
         </thead>
 
-        <tbody *ngIf="noDataFound==false; else elseBlock">
+        <tbody *ngIf="noDataFound===false; else elseBlock">
           <tr *ngFor="let itemValue of itemValues">
             <td class="text-left" [ngClass]="showLoad ? 'loading' : 'ready'" *ngIf="('update '+roleName | guard) || ('delete '+roleName | guard)" >
               <span>
                 <button class="btn btn-sm btn-outline-primary" *ngIf="'update '+roleName | guard" routerLink="update/{{ itemValue.id }}" >
                   <i class="fa fa-pencil-alt fa-fw" aria-hidden="true"></i>
                 </button>
-                <button class="btn btn-outline-danger btn-sm" *ngIf="('delete '+roleName | guard) && (deleteOption == true) "  (click)="destroyRow(itemValue.id)">
+                <button class="btn btn-outline-danger btn-sm" *ngIf="('delete '+roleName | guard) && (deleteOption === true) "  (click)="destroyRow(itemValue.id)">
                   <i class="fa fa-trash fa-fw"></i>
                 </button>
               </span>
@@ -64,7 +64,7 @@
         </ng-template>
       </table>
 
-      <div *ngIf="noDataFound==true"  class="row justify-content-center align-items-center  pt-4">
+      <div *ngIf="noDataFound===true"  class="row justify-content-center align-items-center  pt-4">
         <div class="col-12 text-center align-self-center">
           <h1 class="text-muted">
             Sem dados
@@ -74,7 +74,7 @@
     </div>
 
     <div class="d-xl-none d-lg-none d-md-none d-sm-block mobile" *ngIf="dataLoaded | async"  >
-      <ng-container *ngIf="noDataFound==false;">
+      <ng-container *ngIf="noDataFound===false;">
 
         <div *ngFor="let itemValue of itemValues" style="border: 1px solid #ccc!important;border-radius: 25px;" class="mb-2 py-2 px-3">
           <div [ngClass]="showLoad ? 'loading' : 'ready'"   class="text-left" *ngFor="let value of objectValues(itemValue); let i = index;">
@@ -95,7 +95,7 @@
                 <button class="btn btn-sm btn-outline-primary" *ngIf="'update '+roleName | guard" routerLink="update/{{ itemValue.id }}" >
                   <i class="fa fa-pencil-alt fa-fw" aria-hidden="true"></i>
                 </button>
-                <button class="btn btn-outline-danger btn-sm" *ngIf="('delete '+roleName | guard) && (deleteOption == true) " (click)="destroyRow(itemValue.id)">
+                <button class="btn btn-outline-danger btn-sm" *ngIf="('delete '+roleName | guard) && (deleteOption === true) " (click)="destroyRow(itemValue.id)">
                   <i class="fa fa-trash fa-fw"></i>
                 </button>
                 <ng-content additionalAction>
@@ -104,7 +104,7 @@
           </div>
         </div>
       </ng-container>
-      <div *ngIf="noDataFound==true"  class="row justify-content-center align-items-center  pt-4">
+      <div *ngIf="noDataFound===true"  class="row justify-content-center align-items-center  pt-4">
         <div class="col-12 text-center align-self-center">
           <h1 class="text-muted">
             Sem dados
