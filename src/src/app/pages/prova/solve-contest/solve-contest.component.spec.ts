@@ -4,8 +4,8 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { SolveContestComponent } from './solve-contest.component';
-import { QuestaoService } from '../shared/questao.service';
 import { ProvaService } from '../shared/prova.service';
+import { QuestaoService } from '../../questao/shared/questao.service';
 
 describe('SolveContestComponent', () => {
   let component: SolveContestComponent;
