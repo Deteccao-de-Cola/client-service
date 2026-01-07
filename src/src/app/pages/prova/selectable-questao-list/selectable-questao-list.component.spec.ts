@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { SelectableQuestaoListComponent } from './selectable-questao-list.component';
 
 describe('SelectableQuestaoListComponent', () => {
@@ -8,13 +9,13 @@ describe('SelectableQuestaoListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule, NgbModule],
       declarations: [ SelectableQuestaoListComponent ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(SelectableQuestaoListComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {

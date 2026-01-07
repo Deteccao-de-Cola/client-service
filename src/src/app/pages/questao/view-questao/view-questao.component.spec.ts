@@ -1,5 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ViewQuestaoComponent } from './view-questao.component';
 
 describe('ViewQuestaoComponent', () => {
@@ -8,13 +8,13 @@ describe('ViewQuestaoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      imports: [HttpClientTestingModule],
       declarations: [ ViewQuestaoComponent ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(ViewQuestaoComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {

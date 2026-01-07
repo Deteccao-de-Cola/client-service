@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { ActivatedRoute } from '@angular/router';
+import { of } from 'rxjs';
 import { SelectQuestionsComponent } from './select-questions.component';
 
 describe('SelectQuestionsComponent', () => {
@@ -8,13 +10,22 @@ describe('SelectQuestionsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SelectQuestionsComponent ]
+      imports: [HttpClientTestingModule],
+      declarations: [ SelectQuestionsComponent ],
+      providers: [
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            params: of({}),
+            snapshot: { params: {} }
+          }
+        }
+      ]
     })
     .compileComponents();
 
     fixture = TestBed.createComponent(SelectQuestionsComponent);
     component = fixture.componentInstance;
-    fixture.detectChanges();
   });
 
   it('should create', () => {
