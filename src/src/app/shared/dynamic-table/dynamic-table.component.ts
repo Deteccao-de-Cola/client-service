@@ -220,7 +220,7 @@ export class DynamicTableComponent {
           console.log('executed before')
           this.items = resp
           this.showLoad = false
-          this.convertData(this.query);
+          this.convertData();
           this.dataLoaded = Promise.resolve(true);
       })
     }

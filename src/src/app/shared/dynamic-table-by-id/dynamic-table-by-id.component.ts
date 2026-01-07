@@ -56,7 +56,7 @@ export class DynamicTableByIdComponent extends DynamicTableComponent {
               this.deleteEmitter.emit(1)
               this.getData(this.page , this.query)
 
-              this.convertData(this.query)
+              this.convertData()
             })
           })
         }

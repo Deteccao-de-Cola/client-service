@@ -63,7 +63,7 @@ export class ListQuestaoComponent extends DynamicTableComponent {
       (resp) => {
         this.items = resp;
         this.showLoad = false;
-        this.convertData(this.query);
+        this.convertData();
         this.dataLoaded = Promise.resolve(true);
       },
       error => {

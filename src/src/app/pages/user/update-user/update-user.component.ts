@@ -171,7 +171,7 @@ export class UpdateUserComponent {
     //   )
 
     this.baseService.updateItemWithFile('user/'+this.dataId, formData).pipe(
-        map(event => this.getEventMessage(event, this.file)),
+        map(event => this.getEventMessage(event)),
         last(),
       ).subscribe(resp => {
         console.log(resp)
