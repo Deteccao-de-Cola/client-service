@@ -5,7 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "test:ci": "ng test --watch=false --browsers=ChromeHeadless",
-    "build": "ng build && cp ../back/resources/front/dist/index.html ../back/resources/front/dist/angular.blade.php",
+    "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
     "lint:fix": "ng lint --fix",
