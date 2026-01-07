@@ -23,10 +23,13 @@ export class ImageInputComponent implements ControlValueAccessor{
   @Input() progress = 0
   onChange:any;
 
-  writeValue(value: any): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  writeValue(_value: any): void {  }
   registerOnChange(fn: any): void {this.onChange = fn;}
-  registerOnTouched(fn: any): void {  }
-  setDisabledState?(isDisabled: boolean): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  registerOnTouched(_fn: any): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  setDisabledState?(_isDisabled: boolean): void {  }
 
   @HostListener('change', ['$event.target.files']) emitFiles( event: FileList ) {
     this.file = event && event.item(0);

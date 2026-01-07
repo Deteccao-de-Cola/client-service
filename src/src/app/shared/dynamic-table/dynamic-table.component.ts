@@ -1,5 +1,5 @@
 
-import { Component, ContentChild, EventEmitter, Inject, Input, Output, SimpleChanges, TemplateRef } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, Output, SimpleChanges, TemplateRef } from '@angular/core';
 import { LOCALE_ID } from '@angular/core';
 import { formatDate } from '@angular/common';
 import { List } from '../../services/list/list'
@@ -67,7 +67,7 @@ export class DynamicTableComponent {
 
       if(!this.autoLoad){
         this.showLoad = false
-        this.convertData(this.page, this.query);
+        this.convertData();
         this.dataLoaded = Promise.resolve(true);
         // alert('executed Firts init')
 
@@ -77,16 +77,16 @@ export class DynamicTableComponent {
         this.getData(1, '');
       }
 
-      if(!this.autoLoad && this.items == null){
+      if(!this.autoLoad && this.items === null){
         alert('Pleas provide array of items loaded from server')
       }
       this.componentInit = true
     }
-
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     ngOnChanges(changes: SimpleChanges){
       if(this.componentInit){
         this.showLoad = true
-        this.convertData(this.page , 'query')
+        this.convertData()
       }
     }
 
@@ -128,7 +128,7 @@ export class DynamicTableComponent {
         })
         .then((result) => {
           if (result.isConfirmed) {
-            this.listTableService.destroyRow(this.urlFragment, id).subscribe(data => {
+            this.listTableService.destroyRow(this.urlFragment, id).subscribe(() => {
               Swal.fire({
                 position: 'top-end',
                 icon: 'success',
@@ -139,7 +139,7 @@ export class DynamicTableComponent {
                 this.deleteEmitter.emit(1)
                 this.getData(this.page , this.query)
 
-                this.convertData(this.page , this.query)
+                this.convertData()
               })
             })
           }
@@ -185,7 +185,7 @@ export class DynamicTableComponent {
         // Handles null exception
         this.itemValues = Object.values(this.items['data'].map((x) => {
           for(const label of this.labels){
-            x[label] = (x[label] == null) ? '' : x[label]
+            x[label] = (x[label] === null) ? '' : x[label]
           }
           return x;
         }) )
@@ -200,7 +200,7 @@ export class DynamicTableComponent {
       }
     }
 
-    convertData(page:number , query:string){
+    convertData(){
       this.noDataFound = false
       this.currentPage = this.items.meta.current_page
       this.first_page_url = this.items.links.first
@@ -220,7 +220,7 @@ export class DynamicTableComponent {
           console.log('executed before')
           this.items = resp
           this.showLoad = false
-          this.convertData(this.page, this.query);
+          this.convertData(this.query);
           this.dataLoaded = Promise.resolve(true);
       })
     }

@@ -1,5 +1,5 @@
 <!-- Sidenav -->
-<app-sidebar (emitSideBarCollapsed)="expandMainContent($event)"></app-sidebar>
+<app-sidebar (emitSideBarCollapsed)="expandMainContent()"></app-sidebar>
 <div class="main-content" [ngClass]="mainContentCollapsed ? 'collapsed' : ''">
   <!-- Top navbar -->
   <app-navbar ></app-navbar>

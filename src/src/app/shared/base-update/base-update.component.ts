@@ -37,7 +37,7 @@ export class BaseUpdateComponent implements BaseUpdate {
   }
 
   toggleSubmit(){
-    if(this.loading == true){
+    if(this.loading === true){
       this.loading = false;
       this.disabled = false;
     }else{

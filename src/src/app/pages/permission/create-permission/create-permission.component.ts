@@ -29,7 +29,7 @@ export class CreatePermissionComponent {
   get name() { return this.permissionForms.get('name'); }
 
   toggleSubmit(){
-    if(this.loading == true){
+    if(this.loading === true){
       this.loading = false;
       this.disabled = false;
     }else{

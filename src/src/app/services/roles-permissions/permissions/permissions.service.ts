@@ -1,9 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Permissions } from './../../roles-permissions/permissions/permissions';
 import { environment } from '../../../../environments/environment'
-import { List } from '../../list/list';
-import { Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'

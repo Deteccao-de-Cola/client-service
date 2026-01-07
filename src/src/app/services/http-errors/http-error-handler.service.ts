@@ -42,7 +42,7 @@ export class HttpErrorHandlerService {
     //     // alert(error.status)
     // }
     // Return an observable with a user-facing error message.
-    // if(error.status == 419){
+    // if(error.status === 419){
     //   // alert('token renewed')
     //   // this.authService.getUpdatedCrsfToken().subscribe(resp=>{
     //   //   console.log(resp)}
@@ -56,8 +56,6 @@ export class HttpErrorHandlerService {
     }
   }
 
-  public handleLogin(error: HttpErrorResponse){
-
-  }
+  public handleLogin(){}
 
 }

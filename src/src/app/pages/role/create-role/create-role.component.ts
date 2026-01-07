@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, ValidationErrors, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BaseService } from 'src/app/shared/base.service';
 import { AuthService } from 'src/app/services/api-auth/auth.service'
-import { RoleService } from 'src/app/pages/role/shared/role.service';
 import Swal from 'sweetalert2';
 import { CustomAsyncValidatorss } from 'src/app/shared/unique-validator.directive';
 
@@ -30,11 +29,8 @@ export class CreateRoleComponent {
 
   get name() { return this.roleForms.get('name'); }
 
-  ngOnInit(){
-  }
-
   toggleSubmit(){
-    if(this.loading == true){
+    if(this.loading === true){
       this.loading = false;
       this.disabled = false;
     }else{
@@ -54,7 +50,7 @@ export class CreateRoleComponent {
   onSubmit(){
 
       this.toggleSubmit()
-      this.baseService.createItem('role', this.roleForms.value).subscribe(resp =>{
+      this.baseService.createItem('role', this.roleForms.value).subscribe(() =>{
 
       Swal.fire({
         position: 'top-end',

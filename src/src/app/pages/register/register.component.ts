@@ -35,7 +35,7 @@ export class RegisterComponent implements OnInit {
   ngOnInit() {
     this.authService.getIfIsLogged().subscribe(
       (resp) => {
-        if (resp.body.status == 'auth') {
+        if (resp.body.status === 'auth') {
           this.loading = true;
           this.disabled = true;
           this.email.setValue(resp.body.email);

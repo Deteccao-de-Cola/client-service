@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { BaseService } from 'src/app/shared/base.service';
 import { ProvaService } from '../shared/prova.service';
 import { Prova } from '../shared/prova';
 import Swal from 'sweetalert2';
@@ -54,7 +53,7 @@ export class SelectQuestionsComponent {
   }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {
@@ -67,7 +66,7 @@ export class SelectQuestionsComponent {
   onSubmit(){
     this.toggleSubmit()
     this.provaService.updateQuestionsInputs(this.dataId, this.provaForm.value).subscribe({
-        next: (resp) => { 
+        next: () => { 
           this.provaService.getDataById(this.dataId ).subscribe((resp) => {this.getData(resp['data'])})
           this.toggleSubmit()
           Swal.fire({

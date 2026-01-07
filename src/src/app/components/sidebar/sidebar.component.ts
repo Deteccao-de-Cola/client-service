@@ -130,7 +130,7 @@ export class SidebarComponent implements OnInit {
   }
 
   showSubMenu($elementPath){
-    if(this.sideBarCollapsed == false){
+    if(this.sideBarCollapsed === false){
       this.subMenuColapsed[$elementPath] = !this.subMenuColapsed[$elementPath]
       this.hideSubmenus($elementPath)
     }
@@ -139,7 +139,7 @@ export class SidebarComponent implements OnInit {
 
   hideSubmenus($elementPath){
     for (const item in this.subMenuColapsed){
-      if($elementPath == item){
+      if($elementPath === item){
         continue;
       }
       this.subMenuColapsed[item] = false

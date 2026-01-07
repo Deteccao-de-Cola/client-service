@@ -12,7 +12,7 @@ function isEmptyInputValue(value: any): boolean {
    * This avoids falsely rejecting objects that contain a custom length attribute.
    * For example, the object {id: 1, length: 0, width: 0} should not be returned as empty.
    */
-  return value == null ||
+  return value === null ||
       ((typeof value === 'string' || Array.isArray(value)) && value.length === 0);
 }
 

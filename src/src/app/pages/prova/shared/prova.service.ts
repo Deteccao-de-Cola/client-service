@@ -19,7 +19,7 @@ export class ProvaService {
     queryParams = queryParams.append("per_page", 15);
     
     if (forms && forms.idAssunto) {
-      queryParams = queryParams.append("idAssunto[]", forms.idAssunto == null ? '' : forms.idAssunto);
+      queryParams = queryParams.append("idAssunto[]", forms.idAssunto === null ? '' : forms.idAssunto);
     }
 
     return this.http.get<List>(this.API_URL + 'provas', { params: queryParams });

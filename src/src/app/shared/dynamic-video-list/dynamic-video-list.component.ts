@@ -59,13 +59,14 @@ export class DynamicVideoListComponent {
 
     ngOnInit(){
       this.showLoad = true
-      this.convertData(this.page, this.query);
+      this.convertData();
       this.dataLoaded = Promise.resolve(true);
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     ngOnChanges(changes: SimpleChanges){
       this.showLoad = true
-      this.convertData(this.page , 'query')
+      this.convertData()
     }
 
     changePage(page: number) {
@@ -97,7 +98,7 @@ export class DynamicVideoListComponent {
         })
         .then((result) => {
           if (result.isConfirmed) {
-            this.listTableService.destroyRow(this.urlFragment, id).subscribe(data => {
+            this.listTableService.destroyRow(this.urlFragment, id).subscribe(() => {
               Swal.fire({
                 position: 'top-end',
                 icon: 'success',
@@ -106,7 +107,7 @@ export class DynamicVideoListComponent {
                 timer: 2000
               }).then(() => {
                 this.deleteEmitter.emit(1)
-                this.convertData(this.page , this.query)
+                this.convertData()
               })
             })
           }
@@ -152,7 +153,7 @@ export class DynamicVideoListComponent {
         // Handles null exception
         this.itemValues = Object.values(this.items['data'].map((x) => {
           for(const label of this.labels){
-            x[label] = (x[label] == null) ? '' : x[label]
+            x[label] = (x[label] === null) ? '' : x[label]
           }
           return x;
         }) )
@@ -167,7 +168,7 @@ export class DynamicVideoListComponent {
       }
     }
 
-    convertData(page:number , query:string){
+    convertData(){
       this.noDataFound = false
       this.currentPage = this.items.meta.current_page
       this.first_page_url = this.items.links.first

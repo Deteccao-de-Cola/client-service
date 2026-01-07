@@ -63,7 +63,7 @@ export class ContestListComponent extends DynamicTableComponent {
         this.items = resp;
         this.showLoad = false;
         console.log("TESTE", this.items)
-        this.convertData(this.page, this.query);
+        this.convertData(this.query);
         this.dataLoaded = Promise.resolve(true);
       }
     );

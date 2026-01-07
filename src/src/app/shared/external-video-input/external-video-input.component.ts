@@ -1,5 +1,5 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Optional, Output, Self, forwardRef } from '@angular/core';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
+import { Component, ElementRef, EventEmitter, Output, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { Renderer2 } from '@angular/core';
 
 @Component({
@@ -32,8 +32,10 @@ export class ExternalVideoInputComponent implements  ControlValueAccessor {
     this.checkYoutubeRegex(obj)
   }
   registerOnChange(fn: any){this.onChange = fn;}
-  registerOnTouched(fn: any): void {}
-  setDisabledState(isDisabled: boolean) {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  registerOnTouched(_fn: any): void {}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  setDisabledState(_isDisabled: boolean) {  }
 
 
   onTouch: any = () => {}
@@ -59,7 +61,7 @@ export class ExternalVideoInputComponent implements  ControlValueAccessor {
   }
 
   setValues(valid){
-    if(valid == 1){
+    if(valid === 1){
       this.writeValue(this.value);
       this.onChange(this.value)
     }
@@ -75,7 +77,8 @@ export class ExternalVideoInputComponent implements  ControlValueAccessor {
     this.onTouch(event.target.value)
     this.setValues(this.checkYoutubeRegex(event.target.value))
   }
-  onChange: any = (val) => { }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  onChange: any = (_val) => { }
 
   // onChange(event){
   //   if(!this.checkYoutubeRegex(event)){

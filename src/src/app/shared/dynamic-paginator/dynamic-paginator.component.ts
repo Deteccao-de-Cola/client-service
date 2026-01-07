@@ -17,8 +17,6 @@ export class DynamicPaginatorComponent {
 
   @Output() paginatorEmitter = new EventEmitter<number>();
 
-  ngOnInit(){}
-
   ngOnChanges(){
     this.currentPage = this.data?.meta.current_page
     this.lastPage = this.data?.meta.last_page

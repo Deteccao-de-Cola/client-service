@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormBuilder, ValidationErrors, Validators } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
 import * as Editor from 'ckeditor/build/ckeditor';
@@ -35,7 +35,7 @@ export class CreateQuestaoComponent {
   get idProva() { return this.questaoForm.get('idProva'); }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {

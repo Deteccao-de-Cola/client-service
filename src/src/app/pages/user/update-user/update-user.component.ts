@@ -95,7 +95,7 @@ export class UpdateUserComponent {
       })
       .then((result) => {
         if (result.isConfirmed) {
-          this.userService.assignUserType(this.dataId, userType).subscribe((resp) => {
+          this.userService.assignUserType(this.dataId, userType).subscribe(() => {
             Swal.fire({
               position: 'top-end',
               icon: 'success',
@@ -125,7 +125,7 @@ export class UpdateUserComponent {
       }).then((result)=>{
         if (result.isConfirmed) {
             this.userService.deleteUsersByRequest(this.dataId).subscribe((resp) => {
-              if(resp['error'] == ''){
+              if(resp['error'] === ''){
                 Swal.fire({
                   position: 'center',
                   icon: 'info',
@@ -142,7 +142,7 @@ export class UpdateUserComponent {
   }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {
@@ -150,8 +150,8 @@ export class UpdateUserComponent {
       this.disabled = true;
     }
   }
-  private getEventMessage(event: HttpEvent<any>, file: File) {
-      if (event.type == HttpEventType.UploadProgress) {
+  private getEventMessage(event: HttpEvent<any>) {
+      if (event.type === HttpEventType.UploadProgress) {
         this.progress = event.total ? Math.round(100 * event.loaded / event.total) : 0;
       }
     }

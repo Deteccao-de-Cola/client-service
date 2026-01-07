@@ -1,9 +1,8 @@
 // jaccard-chart.component.ts
 import { Component, OnInit } from '@angular/core';
-import { Chart, registerables } from 'chart.js';
 import { ProvaService } from '../../prova/shared/prova.service';
 import { ActivatedRoute } from '@angular/router';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 
 @Component({

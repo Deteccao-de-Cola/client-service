@@ -31,12 +31,12 @@ export class VideoInputComponent {
     this.preview = ''
 
     if (this.file) {
-      if(event[0].type == "video/mp4" ||
-        event[0].type == "video/webm"  ||
-        event[0].type == "video/x-m4v"  ||
-        event[0].type == "video/mpeg" ||
-        event[0].type == "video/x-msvideo"||
-        event[0].type == "video/x-matroska"
+      if(event[0].type === "video/mp4" ||
+        event[0].type === "video/webm"  ||
+        event[0].type === "video/x-m4v"  ||
+        event[0].type === "video/mpeg" ||
+        event[0].type === "video/x-msvideo"||
+        event[0].type === "video/x-matroska"
       ){
         const reader = new FileReader();
         reader.readAsDataURL(this.file);

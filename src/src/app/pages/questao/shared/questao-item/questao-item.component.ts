@@ -1,7 +1,5 @@
-import { Component, EventEmitter , Input, Renderer2, ElementRef} from '@angular/core';
+import { Component, Input, Renderer2} from '@angular/core';
 import { BaseItemComponent } from 'src/app/shared/base-item/base-item.component';
-import { BaseItem } from 'src/app/shared/base-item/base-item.interface';
-import { SelectableItemComponent } from 'src/app/shared/custom-selectable-list/selectable-item/selectable-item.component';
 import { Questao } from '../questao';
 
 @Component({

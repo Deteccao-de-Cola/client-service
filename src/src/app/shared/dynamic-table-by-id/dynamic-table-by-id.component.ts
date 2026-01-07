@@ -21,11 +21,12 @@ export class DynamicTableByIdComponent extends DynamicTableComponent {
   @Input() lastCreatedItem:number //Get the last updated data to trigger angular onChange (:'
   @Input() urlFragmentToDelete:number
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   ngOnChanges(changes: SimpleChanges){
     this.itemValues = []
     if(this.componentInit){
       this.showLoad = true
-      this.convertData(this.page , 'query')
+      this.convertData()
     }
     this.getData(1, '');
   }
@@ -44,7 +45,7 @@ export class DynamicTableByIdComponent extends DynamicTableComponent {
       })
       .then((result) => {
         if (result.isConfirmed) {
-          this.listTableService.destroyRow(this.urlFragmentToDelete, id).subscribe(data => {
+          this.listTableService.destroyRow(this.urlFragmentToDelete, id).subscribe(() => {
             Swal.fire({
               position: 'top-end',
               icon: 'success',
@@ -55,7 +56,7 @@ export class DynamicTableByIdComponent extends DynamicTableComponent {
               this.deleteEmitter.emit(1)
               this.getData(this.page , this.query)
 
-              this.convertData(this.page , this.query)
+              this.convertData(this.query)
             })
           })
         }

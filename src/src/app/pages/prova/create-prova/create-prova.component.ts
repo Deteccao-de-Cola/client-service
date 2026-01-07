@@ -41,7 +41,7 @@ export class CreateProvaComponent {
   get dataHoraAplicacao() { return this.provaForms.get('dataHoraAplicacao'); }
 
   toggleSubmit() {
-    if (this.loading == true) {
+    if (this.loading === true) {
       this.loading = false;
       this.disabled = false;
     } else {

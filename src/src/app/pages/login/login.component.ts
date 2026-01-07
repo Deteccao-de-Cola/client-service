@@ -32,7 +32,7 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     this.authService.getIfIsLogged().subscribe(
       (resp) => {
-        if (resp.body.status == 'auth') {
+        if (resp.body.status === 'auth') {
           this.loading = true;
           this.disabled = true;
 
@@ -43,7 +43,7 @@ export class LoginComponent implements OnInit {
             // this.router.navigate(['overview'])
             this.redirectToUserSpace()
           }, 100)
-        }else if(resp.body.status == 'guest'){
+        }else if(resp.body.status === 'guest'){
           return;
         }
       })

@@ -144,7 +144,7 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         // }
         
         const index = this.questionList.findIndex(x => 
-          (x.id == this.currentQuestion.idQuestao)
+          (x.id === this.currentQuestion.idQuestao)
         );
         console.log("INDEXXX", index ,this.questionList)
         this.currentQuestionCounter = index + 1;
@@ -447,6 +447,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
    * Conta questões não respondidas
    */
   getUnansweredCount(): number {
-    return this.questionList.filter(q => q.resposta == null).length;
+    return this.questionList.filter(q => q.resposta === null).length;
   }
 }

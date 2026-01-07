@@ -47,7 +47,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
         let errorMsg = '';
         console.log("ERROR OCURRED",error.status)
 
-        if(error.status == 401){
+        if(error.status === 401){
           Swal.fire({
             // position: 'top-end',
             icon: 'error',
@@ -73,7 +73,7 @@ export class ErrorHandlerInterceptor implements HttpInterceptor {
           }
         }
         else {
-          if(error.error.message == 'Your email address is not verified.'){
+          if(error.error.message === 'Your email address is not verified.'){
             this.router.navigate(['resend-account-confirm'])
           }
 

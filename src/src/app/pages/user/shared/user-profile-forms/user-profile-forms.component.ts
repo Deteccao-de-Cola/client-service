@@ -2,7 +2,6 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ProfileService } from '../../../../services/profile/profile.service';
 import Swal from 'sweetalert2';
-import { Observable } from 'rxjs';
 import { AuthService } from 'src/app/services/api-auth/auth.service';
 
 @Component({

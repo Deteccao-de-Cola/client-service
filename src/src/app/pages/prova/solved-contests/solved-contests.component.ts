@@ -52,15 +52,15 @@ export class SolvedContestsComponent extends DynamicTableComponent {
 
   remapFilterParams($ev) {
     this.idAssunto.setValue($ev['assunto'].map(x => x.data));
-    this.getData(this.page, this.query);
+    this.getData();
   }
 
-  getData(page: number, query = '') {  
+  getData() {  
     this.provaService.listUserContests().subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;
-        this.convertData(this.page, this.query);
+        this.convertData(this.query);
         this.dataLoaded = Promise.resolve(true);
       }
     );

@@ -1,10 +1,8 @@
 // src/app/components/assign-multiple-roles/assign-multiple-roles.component.ts
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Role, RoleAssignmentService } from '../shared/role-assignment.service';
 import { User } from '../shared/user';
-import { DyamicSelectComponent } from 'src/app/shared/dyamic-select/dyamic-select.component';
-import { RoleService } from '../../role/shared/role.service';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -118,7 +116,7 @@ export class AssignMultipleRolesComponent implements OnInit {
     this.saving = true;
     const userIdsArray = Array.from(this.selectedUserIds);
 
-    this.userService.assignMultipleRoles(roleId, userIdsArray).subscribe((response) => {
+    this.userService.assignMultipleRoles(roleId, userIdsArray).subscribe(() => {
         this.saving = false;
         this.loadUsersFromRole(Number(roleId));
 

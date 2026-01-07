@@ -73,7 +73,7 @@ export class GetSolvedByTrainComponent {
     for (const question of resp['data']) {
 
       const correctAlt = question['alternativas']?.find(
-        (x) => x.idAlternativa == question['opcaoCorreta']
+        (x) => x.idAlternativa === question['opcaoCorreta']
       );
       
       if (correctAlt) {
@@ -83,7 +83,7 @@ export class GetSolvedByTrainComponent {
       // Find user's chosen answer
       if (question['responde'] && question['responde'][0]) {
         const userAlt = question['alternativas']?.find(
-          (x) => x.idAlternativa == question['responde'][0]['resposta']
+          (x) => x.idAlternativa === question['responde'][0]['resposta']
         );
         
         if (userAlt) {
@@ -99,7 +99,7 @@ export class GetSolvedByTrainComponent {
     const totalCorretas = resp['data']
       .map((x) => {
         const hasResponse = x['responde'] && x['responde'][0] !== undefined;
-        const isCorrect = hasResponse && x['opcaoCorreta'] == x['responde'][0]['resposta'];
+        const isCorrect = hasResponse && x['opcaoCorreta'] === x['responde'][0]['resposta'];
         return isCorrect ? 1 : 0;
       })
       .reduce((partialSum, a) => partialSum + a, 0);

@@ -33,23 +33,25 @@ export class ListAlternativaComponent {
   showLoad = true;
 
   ngOnInit() {
-    this.getData(1, this.questaoId);
+    this.page = 1;
+    
+    this.getData();
     this.selectedQuestion.setValue(this.selectedAlternativa);
   }
 
   filterQuery(query: string) {
     this.query = query;
     this.page = 1;
-    this.getData(this.page, query);
+    this.getData();
   }
 
   changePage(page: number) {
     this.page = page;
-    this.getData(page, this.query);
+    this.getData();
   }
 
   deletedItem() {
-    this.getData(this.page, this.query);
+    this.getData();
   }
 
   questionSelected(value) {
@@ -78,7 +80,7 @@ export class ListAlternativaComponent {
             showConfirmButton: false,
             timer: 2000
           }).then(() => {
-            this.getData(this.page, this.query);
+            this.getData();
           });
         }, error => {
           Swal.fire({
@@ -93,8 +95,8 @@ export class ListAlternativaComponent {
     });
   }
 
-  getData(page: number) {
-    this.baseService.listAll('alternativas', page, this.questaoId, 'idQuestao').subscribe(
+  getData() {
+    this.baseService.listAll('alternativas', this.page, this.questaoId, 'idQuestao').subscribe(
       (resp) => {
         this.alternativasData = resp['data'];
         this.emptyArray = isEmptyArray(this.alternativasData);

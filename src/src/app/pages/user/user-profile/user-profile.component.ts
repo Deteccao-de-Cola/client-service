@@ -1,5 +1,5 @@
-import { AfterViewInit, Component, OnInit, ViewChild, ViewChildren } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { Component, ViewChild } from '@angular/core';
+import { FormBuilder } from '@angular/forms';
 import { ProfileService } from '../../../services/profile/profile.service';
 import Swal from 'sweetalert2';
 import { UserProfileFormsComponent } from '../shared/user-profile-forms/user-profile-forms.component';
@@ -9,7 +9,7 @@ import { UserProfileFormsComponent } from '../shared/user-profile-forms/user-pro
   templateUrl: './user-profile.component.html',
   styleUrls: ['./user-profile.component.scss']
 })
-export class UserProfileComponent implements AfterViewInit{
+export class UserProfileComponent{
   userProfile:any =[];
   constructor(private profileService: ProfileService, private fb: FormBuilder) { }
   statusValue:string;
@@ -20,9 +20,6 @@ export class UserProfileComponent implements AfterViewInit{
   // @ViewChildren(UserProfileFormsComponent) userProfileFormsComponent!: UserProfileFormsComponent;
   @ViewChild(UserProfileFormsComponent)
   userProfileFormsComponent
-  ngAfterViewInit() {
-  //   this.formsLoaded = this.userProfileFormsComponent.loaded;
-  }
 
   submitForms(){
     this.userProfileFormsComponent.onSubmit();
@@ -104,7 +101,7 @@ export class UserProfileComponent implements AfterViewInit{
             cancelButtonText: 'Cancelar'
         }).then((result)=>{
           if (result.isConfirmed) {
-            this.profileService.deleteAccount().subscribe((resp) => {
+            this.profileService.deleteAccount().subscribe(() => {
               window.location.reload();
             });
           }
@@ -115,29 +112,8 @@ export class UserProfileComponent implements AfterViewInit{
   }
 
   cancelAccountDeletion(){
-    this.profileService.cancelAccountDeletion().subscribe((resp) => {
+    this.profileService.cancelAccountDeletion().subscribe(() => {
       window.location.reload();
-
     });
   }
-
-  // onSubmit(): void {
-  //   this.profileService.updateProfile(this.profileForm.value).subscribe({
-  //     next: (resp) => {
-  //       Swal.fire({
-  //         position: 'top-right',
-  //         icon: 'success',
-  //         title: 'Dados atualizados com sucesso.',
-  //         showConfirmButton: false,
-  //         text: '',
-  //       })
-  //       console.log(resp)
-  //     },
-  //     error : (error) => {                              //Error callback
-  //       console.log(error.message)
-  //       alert('error')
-  //     }
-  //   })
-  // }
-
 }

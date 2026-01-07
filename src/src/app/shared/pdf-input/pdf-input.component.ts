@@ -21,11 +21,14 @@ export class PdfInputComponent {
   constructor(private http:HttpClient){}
 
   API_URL = environment.API_URL;
-  writeValue(obj: any): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  writeValue(_obj: any): void {  }
   registerOnChange(fn: any): void { this._onChange = fn }
   registerOnTouched(fn: any): void { this._onTouch = fn }
-  setDisabledState?(isDisabled: boolean): void {  }
-  _onChange(value){}
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  setDisabledState?(_isDisabled: boolean): void {  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  _onChange(_value){}
   _onTouch(){}
   file:File
 
@@ -56,7 +59,7 @@ export class PdfInputComponent {
     this.file = event.target.files[0];
 
     if (event.target.files && event.target.files[0]) {
-      this.isPdf = (event.target.files[0].type == "application/pdf") ? true : false
+      this.isPdf = (event.target.files[0].type === "application/pdf") ? true : false
       if(this.isPdf){
         const reader = new FileReader();
         reader.onload = (event: any) => {
