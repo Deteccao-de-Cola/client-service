@@ -9,11 +9,17 @@ import { ContestListComponent } from './list-student-contest/contest-list.compon
 import { SolveContestComponent } from './solve-contest/solve-contest.component';
 import { SolvedContestsComponent } from './solved-contests/solved-contests.component';
 import { GetSolvedByTrainComponent } from './contest-user-status/get-solved-by-train.component';
+import { DashboardProvaComponent } from './dashboard-prova/dashboard-prova.component';
 
 const routes: Routes = [
   {
     path : '',
     component: ListProvaComponent
+  },
+  {
+    path : 'dashboard',
+    component: DashboardProvaComponent,
+    data: {animtion: 'openClosePage'}
   },
   {
     path : 'select/questao/:id',

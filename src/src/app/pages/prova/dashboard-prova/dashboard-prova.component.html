@@ -1,0 +1,176 @@
+<div class="row">
+    <div class="col-md-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0">
+                <i class="fa fa-tachometer me-2"></i>
+                Dashboard de Provas
+            </h4>
+            <button
+                class="btn btn-outline-dark d-flex align-items-center gap-2"
+                (click)="refreshStats()"
+                [disabled]="stats.loading">
+                <i class="fa fa-refresh"></i>
+                <span>Atualizar</span>
+            </button>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 notification-card shadow-sm">
+                    <div class="card-body text-center">
+                        <div *ngIf="stats.loading; else provasContent">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Carregando...</span>
+                            </div>
+                        </div>
+                        <ng-template #provasContent>
+                            <i class="fa fa-file-text-o text-primary mb-2" style="font-size: 48px;"></i>
+                            <h2 class="mb-0">{{ stats.totalProvas }}</h2>
+                            <p class="text-muted mb-0 small">Provas Cadastradas</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 notification-card shadow-sm">
+                    <div class="card-body text-center">
+                        <div *ngIf="stats.loading; else questoesContent">
+                            <div class="spinner-border text-success" role="status">
+                                <span class="sr-only">Carregando...</span>
+                            </div>
+                        </div>
+                        <ng-template #questoesContent>
+                            <i class="fa fa-question-circle text-success mb-2" style="font-size: 48px;"></i>
+                            <h2 class="mb-0">{{ stats.totalQuestoes }}</h2>
+                            <p class="text-muted mb-0 small">Questões Cadastradas</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card border-0 notification-card shadow-sm">
+                    <div class="card-body text-center">
+                        <div *ngIf="stats.loading; else disponiveisContent">
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="sr-only">Carregando...</span>
+                            </div>
+                        </div>
+                        <ng-template #disponiveisContent>
+                            <i class="fa fa-calendar text-warning mb-2" style="font-size: 48px;"></i>
+                            <h2 class="mb-0">{{ stats.provasDisponiveis }}</h2>
+                            <p class="text-muted mb-0 small">Provas Disponíveis</p>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+            <div class="card border-0 notification-card">
+                <div class="card-header notification-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <i class="fa fa-tachometer me-2"></i>
+                        <h5 class="mb-0 fw-bold">Visão Geral do Sistema de Provas</h5>
+                    </div>
+                </div>
+                <div class="card-body p-3">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fa fa-file-text-o text-primary d-block mb-2" style="font-size: 32px;"></i>
+                                <h4 class="mb-0">{{ stats.totalProvas }}</h4>
+                                <small class="text-muted">Provas Cadastradas</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fa fa-question-circle text-success d-block mb-2" style="font-size: 32px;"></i>
+                                <h4 class="mb-0">{{ stats.totalQuestoes }}</h4>
+                                <small class="text-muted">Questões</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center p-3 bg-light rounded">
+                                <i class="fa fa-calendar text-warning d-block mb-2" style="font-size: 32px;"></i>
+                                <h4 class="mb-0">{{ stats.provasDisponiveis }}</h4>
+                                <small class="text-muted">Provas Disponíveis</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <div class="row g-2">
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-check-circle text-success me-2"></i>
+                                <small><strong>Sistema:</strong> Operacional</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-cloud text-success me-2"></i>
+                                <small><strong>Banco de Dados:</strong> Conectado</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center">
+                                <i class="fa fa-clock-o text-info me-2"></i>
+                                <small><strong>Última atualização:</strong> Agora</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12 mb-3">
+            <div class="card border-0 notification-card">
+                <div class="card-header notification-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <i class="fa fa-th me-2"></i>
+                        <h5 class="mb-0 fw-bold">Acesso Rápido</h5>
+                    </div>
+                </div>
+                <div class="card-body p-3">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3">
+                            <a [routerLink]="['/provas']" class="text-decoration-none">
+                                <div class="p-3 border rounded text-center hover-shadow">
+                                    <i class="fa fa-list text-primary d-block mb-2" style="font-size: 36px;"></i>
+                                    <small class="fw-semibold">Ver Todas Provas</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a [routerLink]="['/create-prova']" class="text-decoration-none">
+                                <div class="p-3 border rounded text-center hover-shadow">
+                                    <i class="fa fa-plus-circle text-success d-block mb-2" style="font-size: 36px;"></i>
+                                    <small class="fw-semibold">Criar Nova Prova</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a [routerLink]="['/questoes']" class="text-decoration-none">
+                                <div class="p-3 border rounded text-center hover-shadow">
+                                    <i class="fa fa-question-circle text-warning d-block mb-2" style="font-size: 36px;"></i>
+                                    <small class="fw-semibold">Ver Questões</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <a [routerLink]="['/provas/contests']" class="text-decoration-none">
+                                <div class="p-3 border rounded text-center hover-shadow">
+                                    <i class="fa fa-calendar text-info d-block mb-2" style="font-size: 36px;"></i>
+                                    <small class="fw-semibold">Minhas Provas</small>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

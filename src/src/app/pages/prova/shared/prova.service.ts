@@ -89,8 +89,32 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'provas/user/solved');
   }
 
-  generateReport(examId, jaccardIndex): Observable<any> {
-    
-    return this.http.get<any>(this.API_URL + 'api/detection',{params: {examId: examId, jaccardIndex: jaccardIndex}});
+  generateReportJaccard(examId, jaccardIndex): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'api/detection/jaccard',{params: {examId: examId, jaccardIndex: jaccardIndex}});
+  }
+
+  collectUsersResponses(examId){
+    return this.http.get<any>(this.API_URL + 'provas/answers',{params: {examId: examId}});
+  }
+
+  generateReportDemearauLevenshtein(examId, jaccardIndex): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'api/detection/damerau-levenshtein',{params: {examId: examId, jaccardIndex: jaccardIndex}});
+  }
+
+  /**
+   * Unified comparison endpoint that can calculate both Jaccard and Damerau-Levenshtein metrics
+   * @param examId - The exam ID to analyze
+   * @param jaccardIndex - Threshold value for filtering results
+   * @param metric - Which metric to calculate: 'jaccard', 'dl', or 'both' (default: 'both')
+   * @returns Observable with comparison results including both metrics if requested
+   */
+  generateUnifiedReport(examId, jaccardIndex, metric: 'jaccard' | 'dl' | 'both' = 'both'): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'api/detection/comparison', {
+      params: {
+        examId: examId,
+        jaccardIndex: jaccardIndex,
+        metric: metric
+      }
+    });
   }
 }

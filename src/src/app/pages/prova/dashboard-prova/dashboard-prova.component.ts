@@ -1,0 +1,87 @@
+import { Component, OnInit } from '@angular/core';
+import { ProvaService } from '../shared/prova.service';
+import { QuestaoService } from '../../questao/shared/questao.service';
+
+interface DashboardStats {
+  totalProvas: number;
+  totalQuestoes: number;
+  provasDisponiveis: number;
+  loading: boolean;
+}
+
+@Component({
+  selector: 'app-dashboard-prova',
+  templateUrl: './dashboard-prova.component.html',
+  styleUrls: ['./dashboard-prova.component.scss']
+})
+export class DashboardProvaComponent implements OnInit {
+  stats: DashboardStats = {
+    totalProvas: 0,
+    totalQuestoes: 0,
+    provasDisponiveis: 0,
+    loading: true
+  };
+
+  constructor(
+    private provaService: ProvaService,
+    private questaoService: QuestaoService
+  ) {}
+
+  ngOnInit(): void {
+    this.loadDashboardStats();
+  }
+
+  loadDashboardStats(): void {
+    this.stats.loading = true;
+
+    this.provaService.getAll().subscribe({
+      next: (provas) => {
+        this.stats.totalProvas = provas.length || 0;
+        this.checkLoadingComplete();
+      },
+      error: (err) => {
+        console.error('Erro ao carregar provas:', err);
+        this.stats.totalProvas = 0;
+        this.checkLoadingComplete();
+      }
+    });
+
+    this.questaoService.getAll().subscribe({
+      next: (questoes) => {
+        this.stats.totalQuestoes = questoes.length || 0;
+        this.checkLoadingComplete();
+      },
+      error: (err) => {
+        console.error('Erro ao carregar questões:', err);
+        this.stats.totalQuestoes = 0;
+        this.checkLoadingComplete();
+      }
+    });
+
+    this.provaService.listUserContests().subscribe({
+      next: (contests) => {
+        this.stats.provasDisponiveis = contests?.data?.length || 0;
+        this.checkLoadingComplete();
+      },
+      error: (err) => {
+        console.error('Erro ao carregar provas disponíveis:', err);
+        this.stats.provasDisponiveis = 0;
+        this.checkLoadingComplete();
+      }
+    });
+  }
+
+  private loadCounter = 0;
+  private checkLoadingComplete(): void {
+    this.loadCounter++;
+    if (this.loadCounter >= 3) {
+      this.stats.loading = false;
+      this.loadCounter = 0;
+    }
+  }
+
+  refreshStats(): void {
+    this.loadCounter = 0;
+    this.loadDashboardStats();
+  }
+}

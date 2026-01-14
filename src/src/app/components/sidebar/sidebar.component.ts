@@ -16,62 +16,69 @@ export const ROUTES: RouteInfo[] = [
   {
     path: '/login',
     title: 'Login',
-    icon: 'ni-key-25 text-info',
+    icon: 'fa fa-sign-in text-info',
     class: '',
+  },
+  {
+    path: '/prova/dashboard',
+    title: 'Dashboard',
+    icon: 'fas fa-chart-pie text-grey',
+    class: '',
+    permission: ''
   },
   {
     path: '/user/my-account',
     title: 'Atualizar dados',
-    icon: 'fas fa-user text-grey',
+    icon: 'fa fa-user text-grey',
     class: '',
-    permission: '' 
+    permission: ''
   },
   {
     path: '/role',
     title: 'Papéis',
-    icon: 'fas fa-user-cog text-grey',
+    icon: 'fa fa-users text-grey',
     class: '',
     permission: 'read role'
   },
   {
     path: '/permission',
     title: 'Permissões de usuários',
-    icon: 'fas fa-lock text-grey',
+    icon: 'fa fa-lock text-grey',
     class: '',
     permission: 'read permission'
   },
   {
     path: '/user/assign',
     title: 'Atribuir Papeis',
-    icon: 'fas fa-lock text-grey',
+    icon: 'fa fa-user-plus text-grey',
     class: '',
-    permission: 'read role' 
+    permission: 'read role'
   },
   {
     path: '/questao',
     title: 'Lista de Questoes',
-    icon: 'fas fa-clipboard-list',
+    icon: 'fa fa-question-circle text-grey',
     class: '',
     permission: 'read questao',
   },
   {
     path: '/prova',
     title: 'Lista de Provas',
-    icon: 'fas fa-stream',
+    icon: 'fas fa-file text-grey',
     class: '',
-    permission: 'read prova' 
+    permission: 'read prova'
   },
   {
     path: '/prova/list-contests',
     title: 'Provas disponíveis',
-    icon: 'fas fa-book-reader',
+    icon: 'fa fa-calendar text-grey',
     class: '',
-    permission: 'participate prova' 
+    permission: 'participate prova'
   },
   {
     path: '/prova/my-contests',
     title: 'Minhas Provas',
-    icon: 'fas fa-bookmark',
+    icon: 'fa fa-bookmark-o text-grey',
     class: '',
     permission: 'participate prova'
   },

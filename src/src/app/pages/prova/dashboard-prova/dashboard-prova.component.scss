@@ -1,0 +1,117 @@
+.notification-card {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.notification-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 1rem;
+
+  h5 {
+    color: #333;
+    font-weight: 600;
+  }
+
+  i.fa {
+    font-size: 1.5rem;
+    vertical-align: middle;
+  }
+}
+
+.card-body {
+  padding: 1.5rem;
+
+  i.fa {
+    display: block;
+  }
+
+  h2 {
+    font-weight: 700;
+    color: #333;
+  }
+
+  .text-muted {
+    color: #6c757d !important;
+  }
+
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    margin: 1rem 0;
+  }
+}
+
+.hover-shadow {
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-4px);
+    background-color: #f8f9fa;
+  }
+
+  i.fa {
+    transition: transform 0.3s ease-in-out;
+  }
+
+  &:hover i.fa {
+    transform: scale(1.1);
+  }
+}
+
+.bg-light {
+  background-color: #f8f9fa !important;
+  border: 1px solid #e9ecef;
+}
+
+.text-primary {
+  color: #007bff !important;
+}
+
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-warning {
+  color: #ffc107 !important;
+}
+
+.text-info {
+  color: #17a2b8 !important;
+}
+
+.btn-outline-dark {
+  transition: all 0.2s ease-in-out;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .card-body h2 {
+    font-size: 1.5rem;
+  }
+
+  i.fa {
+    font-size: 36px !important;
+  }
+
+  .hover-shadow {
+    padding: 1rem !important;
+  }
+}

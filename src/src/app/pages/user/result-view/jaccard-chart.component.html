@@ -1,10 +1,14 @@
 <div class="container mt--9">
   <h2>Similaridade de Jaccard</h2>
   
-  <div class="chart-image-box mb-4" *ngIf="comparisons?.chart_file">
-    <img [src]="storage_url+comparisons?.chart_file" 
-        alt="Gráfico de Distribuição Jaccard" 
-        class="img-fluid rounded shadow">
+  <div class="chart-container mb-4" *ngIf="comparisons?.comparison_matrix" style="position: relative; height: 400px;">
+    <canvas id="jaccardDistributionChart"></canvas>
+  </div>
+
+
+  <h2>Similaridade de Demerau Levenshtein</h2>
+  <div class="chart-container mb-4" *ngIf="comparisonsDemerau?.comparison_matrix" style="position: relative; height: 400px;">
+    <canvas id="dlDistributionChart"></canvas>
   </div>
 
   <div class="info mb-3">
@@ -25,6 +29,7 @@
           <th>Usuário</th>
           <th>Comparado com</th>
           <th>Índice Jaccard</th>
+          <th>Demerau Levenshtein</th>
           <th>Respostas Usuário</th>
           <th>Respostas Comparado</th>
           <th>Similaridade</th>
@@ -32,15 +37,16 @@
       </thead>
       <tbody>
         <ng-container *ngFor="let comp of comparisons?.comparison_matrix">
-          <tr >
+          <tr (click)="toggleRow(comp)" [class.expanded]="isRowExpanded(comp)" class="clickable-row">
             <td>{{ comp.user }}</td>
             <td>{{ comp.compared_with }}</td>
             <td>{{ comp.jaccard_index.toFixed(4) }}</td>
+            <td>{{ comp.dl_similarity.toFixed(4) }}</td>            
             <td>{{ comp.totalUser }}</td>
             <td>{{ comp.totalComparedUser }}</td>
             <td>
               <div class="progress">
-                <div class="progress-bar" 
+                <div class="progress-bar"
                      [style.width.%]="comp.jaccard_index * 100"
                      [class.bg-warning]="comp.jaccard_index > 0.5"
                      [class.bg-danger]="comp.jaccard_index > 0.7">
@@ -49,9 +55,73 @@
               </div>
             </td>
           </tr>
+          <tr *ngIf="isRowExpanded(comp)" class="expansion-row">
+            <td colspan="8">
+              <div class="comparison-details">
+                <div class="row">
+                  <!-- Timeline Cronológica -->
+                  <div class="col-md-6">
+                    <h5 class="section-title">Timeline Cronológica</h5>
+                    <div class="timeline">
+                      <div *ngIf="!expandedRow.timeline || expandedRow.timeline.length === 0" class="empty-message">
+                        Nenhuma resposta encontrada
+                      </div>
+                      <div *ngFor="let event of expandedRow.timeline"
+                           class="timeline-item"
+                           [class.user1-event]="event.type === 'user1'"
+                           [class.user2-event]="event.type === 'user2'">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                          <div class="timeline-header">
+                            <span class="question-tag">Questão {{ event.questionId }}</span>
+                            <span class="timeline-date">{{ event.date }}</span>
+                          </div>
+                          <div class="timeline-body">
+                            <span class="user-badge" [class.user1]="event.type === 'user1'" [class.user2]="event.type === 'user2'">
+                              {{ event.type === 'user1' ? 'User ' + expandedRow.user : 'User ' + expandedRow.compared_with }}
+                            </span>
+                            <span class="answer-text">Resposta: {{ event.answer }}</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Comparação Lado a Lado -->
+                  <div class="col-md-6">
+                    <h5 class="section-title">Comparação por Questão</h5>
+                    <div class="side-by-side">
+                      <div *ngIf="!expandedRow.comparisons || expandedRow.comparisons.length === 0" class="empty-message">
+                        Nenhuma comparação encontrada
+                      </div>
+                      <div *ngFor="let comp of expandedRow.comparisons"
+                           class="comparison-row"
+                           [class.match]="comp.match"
+                           [class.skip]="comp.bothSkipped">
+                        <div class="question-header">Questão {{ comp.questionId }}</div>
+                        <div class="answers-grid">
+                          <div class="answer-col">
+                            <div class="user-label">User {{ expandedRow.user }}</div>
+                            <div class="answer-value" [class.skipped]="comp.userSkipped">
+                              {{ comp.userAnswer }}
+                            </div>
+                          </div>
+                          <div class="answer-col">
+                            <div class="user-label">User {{ expandedRow.compared_with }}</div>
+                            <div class="answer-value" [class.skipped]="comp.comparedSkipped">
+                              {{ comp.comparedAnswer }}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
         </ng-container>
       </tbody>
     </table>
   </div>
-
 </div>
