@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ProvaService } from '../shared/prova.service';
 import { QuestaoService } from '../../questao/shared/questao.service';
+import { UsersService } from '../../user/shared/user.service';
 
 interface DashboardStats {
   totalProvas: number;
   totalQuestoes: number;
   provasDisponiveis: number;
+  totalUsers: number; 
   loading: boolean;
 }
 
@@ -19,12 +21,14 @@ export class DashboardProvaComponent implements OnInit {
     totalProvas: 0,
     totalQuestoes: 0,
     provasDisponiveis: 0,
+    totalUsers: 0,
     loading: true
   };
 
   constructor(
     private provaService: ProvaService,
-    private questaoService: QuestaoService
+    private questaoService: QuestaoService,
+    public userService: UsersService,
   ) {}
 
   ngOnInit(): void {
@@ -36,7 +40,7 @@ export class DashboardProvaComponent implements OnInit {
 
     this.provaService.getAll().subscribe({
       next: (provas) => {
-        this.stats.totalProvas = provas.length || 0;
+        this.stats.totalProvas = provas['meta'].total || 0;
         this.checkLoadingComplete();
       },
       error: (err) => {
@@ -48,7 +52,7 @@ export class DashboardProvaComponent implements OnInit {
 
     this.questaoService.getAll().subscribe({
       next: (questoes) => {
-        this.stats.totalQuestoes = questoes.length || 0;
+        this.stats.totalQuestoes = questoes['meta'].total || 0;
         this.checkLoadingComplete();
       },
       error: (err) => {
@@ -58,23 +62,32 @@ export class DashboardProvaComponent implements OnInit {
       }
     });
 
-    this.provaService.listUserContests().subscribe({
-      next: (contests) => {
-        this.stats.provasDisponiveis = contests?.data?.length || 0;
+    // this.provaService.listUserContests().subscribe({
+    //   next: (contests) => {
+    //     console.log(contests)
+    //     this.stats.provasDisponiveis = contests?.meta?.total || 0;
+    //     this.checkLoadingComplete();
+    //   },
+    //   error: (err) => {
+    //     console.error('Erro ao carregar provas disponíveis:', err);
+    //     this.stats.provasDisponiveis = 0;
+    //     this.checkLoadingComplete();
+    //   }
+    // });
+
+
+    this.userService.listAll(1, '', 'name', '', '').subscribe(
+      (resp) => {
+        this.stats.totalUsers = resp?.meta?.total;
         this.checkLoadingComplete();
-      },
-      error: (err) => {
-        console.error('Erro ao carregar provas disponíveis:', err);
-        this.stats.provasDisponiveis = 0;
-        this.checkLoadingComplete();
-      }
-    });
+    })
   }
 
   private loadCounter = 0;
   private checkLoadingComplete(): void {
     this.loadCounter++;
-    if (this.loadCounter >= 3) {
+    if (this.loadCounter >= 3
+    ) {
       this.stats.loading = false;
       this.loadCounter = 0;
     }

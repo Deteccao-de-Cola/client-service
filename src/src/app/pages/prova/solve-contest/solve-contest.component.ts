@@ -318,7 +318,7 @@ export class SolveContestComponent implements OnInit, OnDestroy {
 
     return new Promise((resolve, reject) => {
       this.questaoService
-        .submitAnswer(currentQuestionId, currentAnswer)
+        .submitAnswer(currentQuestionId, currentAnswer, this.dataId)
         .subscribe({
           next: () => {
             const questionIndex = this.questionList.findIndex(

@@ -9,7 +9,7 @@
 }
 
 .notification-header {
-  background-color: #f8f9fa;
+  background-color: #f8f9fa00;
   border-bottom: 1px solid #dee2e6;
   padding: 1rem;
 
@@ -114,4 +114,43 @@
   .hover-shadow {
     padding: 1rem !important;
   }
+}
+
+.quick-access-card {
+    aspect-ratio: 1 / 1;
+    width: 136px;
+    height: 136px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.75rem;
+    border: 1px solid #e9ecef;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.quick-access-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #dee2e6;
+}
+
+.quick-access-card i {
+    font-size: 1.75rem;
+    transition: transform 0.3s ease;
+}
+
+.quick-access-card:hover i {
+    transform: scale(1.1);
+}
+
+.quick-access-card small {
+    text-align: center;
+    line-height: 1.2;
+    display: block;
+    font-size: 0.8rem;
 }
