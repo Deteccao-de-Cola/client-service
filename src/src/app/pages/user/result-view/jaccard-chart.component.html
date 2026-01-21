@@ -76,7 +76,7 @@
                             <span class="question-tag">Questão {{ event.questionId }}</span>
                             <span class="timeline-date">{{ event.date }}</span>
                           </div>
-                          <div class="timeline-body">
+                          <div class="timeline-body" style="min-height: 10px;">
                             <span class="user-badge" [class.user1]="event.type === 'user1'" [class.user2]="event.type === 'user2'">
                               {{ event.type === 'user1' ? 'User ' + expandedRow.user : 'User ' + expandedRow.compared_with }}
                             </span>

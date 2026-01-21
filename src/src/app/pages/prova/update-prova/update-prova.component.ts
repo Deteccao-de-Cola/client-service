@@ -43,18 +43,23 @@ export class UpdateProvaComponent {
     tempoMaximo: [null],
     dataHoraAplicacao: ['', {
       validators: [Validators.required],
+    }],
+    dataHoraFim: ['', {
+      validators: [Validators.required],
     }]
   });
 
   get titulo() { return this.provaForm.get('titulo'); }
   get tempoMaximo() { return this.provaForm.get('tempoMaximo'); }
   get dataHoraAplicacao() { return this.provaForm.get('dataHoraAplicacao'); }
+  get dataHoraFim() { return this.provaForm.get('dataHoraFim'); }
 
   getData(resp) {
     this.prova = resp;
     this.titulo.setValue(this.prova.titulo);
     this.tempoMaximo.setValue(this.prova.tempoMaximo);
     this.dataHoraAplicacao.setValue(this.prova.dataHoraAplicacao);
+    this.dataHoraFim.setValue(this.prova.dataHoraFim);
   }
 
   refreshData(page: number, query: string): Observable<List> {

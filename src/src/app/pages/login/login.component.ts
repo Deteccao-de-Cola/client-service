@@ -108,7 +108,7 @@ export class LoginComponent implements OnInit {
 
   redirectToUserSpace(){
 
-    this.router.navigate(['user/my-account']);
+    this.router.navigate(['prova/dashboard']);
   }
 
   onSubmit(): void {

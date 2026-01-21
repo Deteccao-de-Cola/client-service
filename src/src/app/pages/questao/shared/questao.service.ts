@@ -58,9 +58,10 @@ export class QuestaoService {
     return this.http.get(this.API_URL + 'questoes/student', { params });
   }
 
-  submitAnswer(questaoId: number, selectedId: number): Observable<any> {
+  submitAnswer(questaoId: number, selectedId: number, idProva: number): Observable<any> {
     return this.http.post(this.API_URL + `questoes/${questaoId}/answer`, {
-      selectedId
+      selectedId,
+      idProva
     });
   }
 

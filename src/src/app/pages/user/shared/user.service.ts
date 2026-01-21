@@ -65,7 +65,7 @@ export class UsersService {
     queryParams = queryParams.append("email" ,email);
     queryParams = queryParams.append("per_page",15);
 
-    return this.http.get<List>(this.API_URL+'user', {params:queryParams});
+    return this.http.get<List>(this.API_URL+'users', {params:queryParams});
   }
 
   getQuestionsStats(){

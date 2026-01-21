@@ -22,7 +22,7 @@ export class ProvaService {
       queryParams = queryParams.append("idAssunto[]", forms.idAssunto === null ? '' : forms.idAssunto);
     }
 
-    return this.http.get<List>(this.API_URL + 'provas', { params: queryParams });
+    return this.http.get<List>(this.API_URL + urlFragment, { params: queryParams });
   }
 
   verifyUnique(titulo: string): Observable<any> {

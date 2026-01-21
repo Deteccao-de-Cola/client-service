@@ -58,7 +58,7 @@ export class ContestListComponent extends DynamicTableComponent {
   getData(page: number, query = '') {
     console.log('get data params', query);
     
-    this.provaService.listAll('provas', page, query, 'titulo', this.provaForms.value).subscribe(
+    this.provaService.listAll('provas/available', page, query, 'titulo', this.provaForms.value).subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;
