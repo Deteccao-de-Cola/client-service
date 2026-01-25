@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ProvaService } from '../../prova/shared/prova.service';
 import { ActivatedRoute } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -11,7 +11,7 @@ Chart.register(...registerables);
   templateUrl: './jaccard-chart.component.html',
   styleUrls: ['./jaccard-chart.component.scss']
 })
-export class JaccardChartComponent implements OnInit, AfterViewInit {
+export class JaccardChartComponent implements OnInit {
   dataId: number;
   comparisonsDemerau: any;
   usersAnswersArray: any;
@@ -41,9 +41,6 @@ export class JaccardChartComponent implements OnInit, AfterViewInit {
         console.log(err)
       }
     })
-  }
-
-  ngAfterViewInit() {
   }
 
   private loadDataUnified() {

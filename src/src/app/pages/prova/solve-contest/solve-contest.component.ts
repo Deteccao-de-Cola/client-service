@@ -49,7 +49,79 @@ export class SolveContestComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
-    this.loadProvaData();
+    this.checkProvaStatus();
+  }
+
+  checkProvaStatus(): void {
+    this.loading = true;
+    this.provaService.checkProvaStatus(this.dataId).subscribe({
+      next: (status) => {
+        if (status.finalizada) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Prova Finalizada',
+            text: 'Esta prova ja foi finalizada e nao pode ser acessada novamente.',
+            confirmButtonText: 'Ver Resultado'
+          }).then(() => {
+            this.router.navigate(['/prova/solved/', this.dataId]);
+          });
+          return;
+        }
+        this.initProva();
+      },
+      error: (error) => {
+        console.error('Erro ao verificar status da prova:', error);
+        this.loading = false;
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro',
+          text: 'Nao foi possivel verificar o status da prova.',
+          confirmButtonText: 'OK'
+        }).then(() => {
+          this.router.navigate(['/prova/list-contests']);
+        });
+      }
+    });
+  }
+
+  initProva(): void {
+    this.provaService.initProva(this.dataId).subscribe({
+      next: (response) => {
+        if (response?.finalizada) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Prova Finalizada',
+            text: 'Esta prova ja foi finalizada e nao pode ser refeita.',
+            confirmButtonText: 'Ver Resultado'
+          }).then(() => {
+            this.router.navigate(['/prova/solved/', this.dataId]);
+          });
+          return;
+        }
+        this.loadProvaData();
+      },
+      error: (error) => {
+        console.error('Erro ao iniciar prova:', error);
+        if (error.status === 403) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Prova Finalizada',
+            text: error.error?.message || 'Esta prova ja foi finalizada e nao pode ser refeita.',
+            confirmButtonText: 'Ver Resultado'
+          }).then(() => {
+            this.router.navigate(['/prova/solved/', this.dataId]);
+          });
+        } else {
+          this.loading = false;
+          Swal.fire({
+            icon: 'error',
+            title: 'Erro',
+            text: 'Nao foi possivel iniciar a prova.',
+            confirmButtonText: 'OK'
+          });
+        }
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -117,14 +189,25 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         }
       },
       error: (error) => {
-        console.error('Erro ao carregar questões:', error);
+        console.error('Erro ao carregar questoes:', error);
         this.loading = false;
-        Swal.fire({
-          icon: 'error',
-          title: 'Erro',
-          text: 'Não foi possível carregar as questões.',
-          confirmButtonText: 'OK'
-        });
+        if (error.status === 403 && error.error?.finalizada) {
+          Swal.fire({
+            icon: 'error',
+            title: 'Prova Finalizada',
+            text: error.error?.message || 'Esta prova ja foi finalizada.',
+            confirmButtonText: 'Ver Resultado'
+          }).then(() => {
+            this.router.navigate(['/prova/solved/', this.dataId]);
+          });
+        } else {
+          Swal.fire({
+            icon: 'error',
+            title: 'Erro',
+            text: 'Nao foi possivel carregar as questoes.',
+            confirmButtonText: 'OK'
+          });
+        }
       }
     });
   }
@@ -331,6 +414,16 @@ export class SolveContestComponent implements OnInit, OnDestroy {
           },
           error: (error) => {
             console.error('Erro ao salvar resposta:', error);
+            if (error.status === 403) {
+              Swal.fire({
+                icon: 'error',
+                title: 'Prova Finalizada',
+                text: error.error?.message || 'Esta prova ja foi finalizada. Nao e possivel alterar respostas.',
+                confirmButtonText: 'Ver Resultado'
+              }).then(() => {
+                this.router.navigate(['/prova/solved/', this.dataId]);
+              });
+            }
             reject(error);
           }
         });

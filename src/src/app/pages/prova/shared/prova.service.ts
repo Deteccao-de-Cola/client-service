@@ -61,8 +61,8 @@ export class ProvaService {
     return this.http.post<any>(this.API_URL + 'provas/init', { idProva });
   }
 
-  redoContest(idProva: number): Observable<any> {
-    return this.http.post<any>(this.API_URL + 'provas/redo', { idProva });
+  checkProvaStatus(idProva: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/status', { idProva });
   }
 
   saveProvaEndTime(idProva: number): Observable<any> {

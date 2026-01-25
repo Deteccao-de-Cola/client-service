@@ -31,3 +31,18 @@ export interface RespostaUsuario {
   resposta: number;
   dataHoraResposta: string;
 }
+
+export interface RealizaProva {
+  cpf: number;
+  idProva: number;
+  dataHoraInicio: string | null;
+  dataHoraFim: string | null;
+  finalizada: boolean;
+}
+
+export interface ProvaStatus {
+  iniciada: boolean;
+  finalizada: boolean;
+  dataHoraInicio: string | null;
+  dataHoraFim: string | null;
+}

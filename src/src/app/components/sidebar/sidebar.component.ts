@@ -78,7 +78,7 @@ export const ROUTES: RouteInfo[] = [
   {
     path: '/prova/my-contests',
     title: 'Minhas Provas',
-    icon: 'fa fa-bookmark-o text-grey',
+    icon: 'fas fa-stream text-grey',
     class: '',
     permission: 'participate prova'
   },
