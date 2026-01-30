@@ -29,7 +29,7 @@ export class ListQuestaoComponent extends DynamicTableComponent {
   tableName = "Questões";
   
   filter = [
-    'created_at', 
+    'createdAt', 
     'opcaoCorreta', 
     'idProva',
     'alternativas',

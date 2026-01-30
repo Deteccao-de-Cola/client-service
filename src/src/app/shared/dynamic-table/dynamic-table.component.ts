@@ -163,11 +163,11 @@ export class DynamicTableComponent {
       for(const index in this.itemValues){
         this.showLoad = false
 
-        if(typeof(this.itemValues[index]['created_at']) !== 'undefined'){
-          this.itemValues[index]['created_at'] = formatDate(this.itemValues[index]['created_at'], 'medium', this.locale)
+        if(typeof(this.itemValues[index]['createdAt']) !== 'undefined'){
+          this.itemValues[index]['createdAt'] = formatDate(this.itemValues[index]['createdAt'], 'medium', this.locale)
         }
-        if(typeof(this.itemValues[index]['updated_at']) !== 'undefined'){
-          this.itemValues[index]['updated_at'] = formatDate(this.itemValues[index]['updated_at'], 'medium', this.locale)
+        if(typeof(this.itemValues[index]['updatedAt']) !== 'undefined'){
+          this.itemValues[index]['updatedAt'] = formatDate(this.itemValues[index]['updatedAt'], 'medium', this.locale)
         }
         if(typeof(this.itemValues[index]['deleted_at']) !== 'undefined'){
           this.itemValues[index]['deleted_at'] = formatDate(this.itemValues[index]['deleted_at'], 'medium ', this.locale)

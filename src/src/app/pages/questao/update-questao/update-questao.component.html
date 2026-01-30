@@ -25,18 +25,31 @@
         <form (ngSubmit)="onSubmit()" [formGroup]="questaoForm" id="questaoForm" *ngIf="questao">
           
           <div class="form-row">
-            <div class="form-group col-md-12">
+            <div class="form-group col-md-8">
               <label for="nome">Nome da Questão *</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                id="nome" 
-                formControlName="nome" 
+              <input
+                type="text"
+                class="form-control"
+                id="nome"
+                formControlName="nome"
                 required
               >
               <div *ngIf="nome.invalid && (nome.dirty || nome.touched)" class="text-danger mt-1">
                 <small *ngIf="nome.errors?.required">Nome da questão é obrigatório.</small>
               </div>
+            </div>
+            <div class="form-group col-md-4">
+              <label for="dificuldade">Dificuldade</label>
+              <select
+                class="form-control"
+                id="dificuldade"
+                formControlName="dificuldade"
+              >
+                <option [ngValue]="null">Selecione a dificuldade</option>
+                <option *ngFor="let option of dificuldadeOptions" [value]="option.value">
+                  {{ option.label }}
+                </option>
+              </select>
             </div>
           </div>
 
