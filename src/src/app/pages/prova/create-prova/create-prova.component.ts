@@ -31,14 +31,18 @@ export class CreateProvaComponent {
       updateOn: 'blur'
     }],
     tempoMaximo: [null],
-    dataHoraAplicacao: ['', {
+    dataHoraInicio: ['', {
+      validators: [Validators.required],
+    }],
+    dataHoraFim: ['', {
       validators: [Validators.required],
     }]
   });
 
   get titulo() { return this.provaForms.get('titulo'); }
   get tempoMaximo() { return this.provaForms.get('tempoMaximo'); }
-  get dataHoraAplicacao() { return this.provaForms.get('dataHoraAplicacao'); }
+  get dataHoraInicio() { return this.provaForms.get('dataHoraInicio'); }
+  get dataHoraFim() { return this.provaForms.get('dataHoraFim'); }
 
   toggleSubmit() {
     if (this.loading === true) {

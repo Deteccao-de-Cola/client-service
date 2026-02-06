@@ -26,13 +26,16 @@
     <table class="table">
       <thead class="">
         <tr>
-          <th>Usuário</th>
-          <th>Comparado com</th>
-          <th>Índice Jaccard</th>
-          <th>Demerau Levenshtein</th>
-          <th>Respostas Usuário</th>
-          <th>Respostas Comparado</th>
-          <th>Similaridade</th>
+          <th ngbTooltip="ID do usuário analisado" container="body">Usuário</th>
+          <th ngbTooltip="ID do usuário com quem foi comparado" container="body">Comparado com</th>
+          <th ngbTooltip="J(A,B) = |A ∩ B| / |A ∪ B|. Proporção de respostas idênticas sobre o total (0 = nenhuma igual, 1 = todas iguais)" container="body">Índice Jaccard</th>
+          <th ngbTooltip="Calcula a distância de edição entre as sequências de respostas ordenadas por questão. Operações: inserção, deleção, substituição e transposição. Similaridade = 1 - (distância / max(len(seq1), len(seq2))). Valor 0 = totalmente diferente, 1 = idêntico" container="body">Demerau Levenshtein</th>
+          <th ngbTooltip="Total de questões respondidas pelo usuário" container="body">Respostas Usuário</th>
+          <th ngbTooltip="Total de questões respondidas pelo usuário comparado" container="body">Respostas Comparado</th>
+          <th ngbTooltip="Média de |t1 - t2| em segundos para cada questão em comum. Valores baixos indicam respostas simultâneas" container="body">Diff Tempo Médio Usuários</th>
+          <th ngbTooltip="Intervalo médio entre respostas consecutivas do usuário (tempo entre uma resposta e outra)" container="body">Tempo Médio Usuário</th>
+          <th ngbTooltip="Intervalo médio entre respostas consecutivas do usuário comparado" container="body">Tempo Médio Comparado</th>
+          <th ngbTooltip="Barra visual do Índice de Jaccard em porcentagem" container="body">Similaridade</th>
         </tr>
       </thead>
       <tbody>
@@ -44,6 +47,9 @@
             <td>{{ comp.dl_similarity.toFixed(4) }}</td>            
             <td>{{ comp.totalUser }}</td>
             <td>{{ comp.totalComparedUser }}</td>
+            <td>{{ formatSeconds(comp.time_result_diff) }}</td>
+            <td>{{ formatSeconds(comp.user_1_avarage_time) }}</td>
+            <td>{{ formatSeconds(comp.user_2_avarage_time) }}</td>
             <td>
               <div class="progress">
                 <div class="progress-bar"
@@ -56,7 +62,7 @@
             </td>
           </tr>
           <tr *ngIf="isRowExpanded(comp)" class="expansion-row">
-            <td colspan="8">
+            <td colspan="12">
               <div class="comparison-details">
                 <div class="row">
                   <!-- Timeline Cronológica -->

@@ -219,6 +219,13 @@ export class JaccardChartComponent implements OnInit {
     };
   }
 
+  formatSeconds(value: number): string {
+    if (value == null) return '-';
+    if (value < 60) return `${value.toFixed(0)}s`;
+    if (value < 3600) return `${(value / 60).toFixed(1)}min`;
+    return `${(value / 3600).toFixed(1)}h`;
+  }
+
   toggleRow(comp: any) {
     if (this.expandedRow === comp) {
       this.expandedRow = null;

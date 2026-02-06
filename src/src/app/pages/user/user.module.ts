@@ -22,6 +22,7 @@ import { ImageInputModule } from 'src/app/shared/image-input/image-input.module'
 import { AssignMultipleRolesComponent } from './role-assignment/assign-role.component';
 import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynamic-video-list.module';
 import { JaccardChartComponent } from './result-view/jaccard-chart.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 
 
 @NgModule({
@@ -52,7 +53,8 @@ import { JaccardChartComponent } from './result-view/jaccard-chart.component';
     ProgressButtonModule,
     LoaderModule,
     DynamicVideoListModule,
-    FormsModule
+    FormsModule,
+    NgbTooltipModule
   ],
   exports:[
     UpdateUserComponent,
