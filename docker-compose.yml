@@ -1,14 +1,16 @@
 version: "3.9"
 services:
   node-app:
-    image: guipeeix/client-service:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: guipeeix/client-service:dev
     container_name: deteccao-cola-front
-    working_dir: /src
     volumes:
-      - ./src:/src
-      - /src/node_modules
+      - ./src:/app
+      - /app/node_modules
     ports:
-      - "4200:4200"  
+      - "4200:4200"
     networks:
       - tcc-cola-network
 

@@ -285,6 +285,65 @@ tr.expansion-row {
 }
 
 
+.prova-info {
+  .questoes-list {
+    .questao-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e9ecef;
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .questao-num {
+        font-weight: 600;
+        color: #6c757d;
+        min-width: 28px;
+        flex-shrink: 0;
+      }
+
+      .questao-nome {
+        font-size: 14px;
+        color: #333;
+        flex: 1;
+      }
+    }
+  }
+}
+
+.dificuldade-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &.facil {
+    background-color: #28a745;
+    color: white;
+  }
+
+  &.medio {
+    background-color: #17a2b8;
+    color: white;
+  }
+
+  &.dificil {
+    background-color: #ffc107;
+    color: #333;
+  }
+
+  &.muito-dificil {
+    background-color: #dc3545;
+    color: white;
+  }
+}
+
 .table td .progress
 {
     width: 120px;
