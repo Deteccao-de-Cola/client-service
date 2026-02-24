@@ -18,6 +18,7 @@ export class JaccardChartComponent implements OnInit {
   expandedRow: any = null;
   jaccardChart: Chart | null = null;
   dlChart: Chart | null = null;
+  ProvaData: any;
 
   constructor(
     private provaService: ProvaService,
@@ -46,6 +47,8 @@ export class JaccardChartComponent implements OnInit {
   private loadDataUnified() {
     this.provaService.generateUnifiedReport(this.dataId, 0.2, 'both').subscribe({
       next: (data) => {
+        this.ProvaData = data['contestInfo']
+        data = data['data'];
         this.comparisons = {
           chart_file: data.jaccard_chart_file,
           comparison_matrix: data.comparison_matrix,
@@ -217,6 +220,26 @@ export class JaccardChartComponent implements OnInit {
       labels: Object.keys(categories),
       counts: Object.values(categories)
     };
+  }
+
+  getDificuldadeClass(dificuldade: string): string {
+    const map: Record<string, string> = {
+      'FACIL': 'facil',
+      'MEDIO': 'medio',
+      'DIFICIL': 'dificil',
+      'MUITO_DIFICIL': 'muito-dificil'
+    };
+    return map[dificuldade] || '';
+  }
+
+  getDificuldadeLabel(dificuldade: string): string {
+    const map: Record<string, string> = {
+      'FACIL': 'Fácil',
+      'MEDIO': 'Médio',
+      'DIFICIL': 'Difícil',
+      'MUITO_DIFICIL': 'Muito Difícil'
+    };
+    return map[dificuldade] || dificuldade;
   }
 
   toggleRow(comp: any) {

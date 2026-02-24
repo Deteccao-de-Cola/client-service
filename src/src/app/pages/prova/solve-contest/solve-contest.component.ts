@@ -128,9 +128,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
     this.stopTimer();
   }
 
-  /**
-   * Carrega os dados da prova
-   */
   loadProvaData(): void {
     this.loading = true;
 

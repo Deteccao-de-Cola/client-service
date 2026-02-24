@@ -1,4 +1,53 @@
 <div class="container mt--9">
+
+  <!-- Dados da Prova -->
+  <div class="prova-info card mb-4" *ngIf="ProvaData">
+    <div class="card-body">
+      <h3 class="card-title">Questões</h3>
+      <hr>
+
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Questão</th>
+              <th class="text-center">Dificuldade</th>
+              <th class="text-center">Respostas</th>
+              <th class="text-center">Corretas</th>
+              <th class="text-center">Erradas</th>
+              <th class="text-center">Puladas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let questao of ProvaData; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>{{ questao.nome }}</td>
+              <td class="text-center">
+                <span class="dificuldade-badge text-center" [ngClass]="getDificuldadeClass(questao.dificuldade)">
+                  {{ getDificuldadeLabel(questao.dificuldade) }}
+                </span>
+              </td>
+              <td class="text-center">{{ questao.corretas + questao.erradas + questao.puladas}}</td>
+              <td class="text-center">{{ questao.corretas }}</td>
+              <td class="text-center">{{ questao.erradas }}</td>
+              <td class="text-center">{{ questao.puladas }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-2">
+        <div class="text-muted">
+          <div class="badge badge-info">Fácil >= 80% de acertos</div><br>
+          <div class="badge badge-info">Médio >= 60% de acertos</div><br>
+          <div class="badge badge-info">Difícil >= 25% de acertos</div><br>
+          <div class="badge badge-info">Muito Difícil < 10% de acertos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <h2>Similaridade de Jaccard</h2>
   
   <div class="chart-container mb-4" *ngIf="comparisons?.comparison_matrix" style="position: relative; height: 400px;">
