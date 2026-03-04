@@ -85,6 +85,19 @@
                   <div *ngIf="dataHoraFim.hasError('required')">Data de fim é obrigatória.</div>
                 </div>
               </div>
+              <div class="form-group col-md-12">
+                <div class="custom-control custom-checkbox">
+                  <input
+                    type="checkbox"
+                    id="salvarTempoResposta"
+                    class="custom-control-input"
+                    formControlName="salvarTempoResposta">
+                  <label class="custom-control-label" for="salvarTempoResposta">
+                    Salvar tempo de resposta
+                  </label>
+                  <small class="form-text text-muted">Registra o momento em que cada questão foi respondida</small>
+                </div>
+              </div>
             </div>
           </div>
         </form>

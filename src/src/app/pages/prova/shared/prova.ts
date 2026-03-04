@@ -6,6 +6,7 @@ export interface Prova {
   dataHoraAplicacao: string | null;
   dataHoraInicio: string | null;
   dataHoraFim: string | null;
+  salvarTempoResposta: boolean;
   questoes?: Questao[];
 }
 

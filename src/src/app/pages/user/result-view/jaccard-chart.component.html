@@ -92,13 +92,13 @@
           <tr (click)="toggleRow(comp)" [class.expanded]="isRowExpanded(comp)" class="clickable-row">
             <td>{{ comp.user }}</td>
             <td>{{ comp.compared_with }}</td>
-            <td>{{ comp.jaccard_index.toFixed(4) }}</td>
-            <td>{{ comp.dl_similarity.toFixed(4) }}</td>            
+            <td>{{ comp.jaccard_index?.toFixed(4) ?? 'N/A' }}</td>
+            <td>{{ comp.dl_similarity?.toFixed(4) ?? 'N/A' }}</td>
             <td>{{ comp.totalUser }}</td>
             <td>{{ comp.totalComparedUser }}</td>
-            <td>{{ formatSeconds(comp.time_result_diff) }}</td>
-            <td>{{ formatSeconds(comp.user_1_avarage_time) }}</td>
-            <td>{{ formatSeconds(comp.user_2_avarage_time) }}</td>
+            <td>{{ formatDuration(comp.time_result_diff) }}</td>
+            <td>{{ formatDuration(comp.user_1_avarage_time) }}</td>
+            <td>{{ formatDuration(comp.user_2_avarage_time) }}</td>
             <td>
               <div class="progress">
                 <div class="progress-bar"

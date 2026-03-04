@@ -47,16 +47,14 @@ export class JaccardChartComponent implements OnInit {
   private loadDataUnified() {
     this.provaService.generateUnifiedReport(this.dataId, 0.2, 'both').subscribe({
       next: (data) => {
-        this.ProvaData = data['contestInfo']
-        data = data['data'];
+        this.ProvaData = data['contest_info'];
+        if (!data) return;
         this.comparisons = {
-          chart_file: data.jaccard_chart_file,
           comparison_matrix: data.comparison_matrix,
           total_collected: data.total_collected
         };
 
         this.comparisonsDemerau = {
-          chart_file: data.dl_chart_file,
           comparison_matrix: data.comparison_matrix,
           total_collected: data.total_collected
         };
@@ -243,7 +241,7 @@ export class JaccardChartComponent implements OnInit {
   }
 
   toggleRow(comp: any) {
-    if (this.expandedRow === comp) {
+    if (this.expandedRow && this.expandedRow.user === comp.user && this.expandedRow.compared_with === comp.compared_with) {
       this.expandedRow = null;
     } else {
       console.log('Toggling row for:', comp.user, 'vs', comp.compared_with);
@@ -364,5 +362,24 @@ export class JaccardChartComponent implements OnInit {
         comparedSkipped: comparedAnswer.skipped
       };
     });
+  }
+
+  formatSeconds(seconds: number): string {
+    if (seconds == null || isNaN(seconds)) return '00:00';
+    const minutes = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  formatDuration(seconds: number): string {
+    if (seconds == null || isNaN(seconds)) return '-';
+    const d = Math.floor(seconds / 86400);
+    const h = Math.floor((seconds % 86400) / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = seconds % 60;
+    if (d > 0) return `${d}d${h}h${m}m${s}s`;
+    if (h > 0) return `${h}h${m}m${s}s`;
+    if (m > 0) return `${m}m${s}s`;
+    return `${s}s`;
   }
 }
