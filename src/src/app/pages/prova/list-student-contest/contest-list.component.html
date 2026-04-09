@@ -20,16 +20,14 @@
                   <div class="card-body"  >
                     <!-- Card Data -->
                     <div class="mb-2">
-                      <strong>
-                        # {{ i }} {{item.titulo}}
-                      </strong>
-                      
-                      <p>
-                        Tempo Máximo: {{ item.tempoMaximo }} min
+                      <strong># {{ i }} {{ item.titulo }}</strong>
+                      <p class="mb-1">
+                        <span class="badge badge-secondary">{{ item.tipo }}</span>
                       </p>
-
-                      <p>
-                        Aplicação: {{ item.dataHoraAplicacao }}
+                      <p class="mb-1">Tempo Máximo: {{ item.tempoMaximo }} min</p>
+                      <p class="mb-0">
+                        {{ item.dataHoraInicio | date:'dd/MM/yyyy HH:mm' }}
+                        → {{ item.dataHoraFim | date:'dd/MM/yyyy HH:mm' }}
                       </p>
                     </div>
                   </div>

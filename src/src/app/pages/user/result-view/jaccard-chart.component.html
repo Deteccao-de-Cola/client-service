@@ -1,66 +1,173 @@
-<div class="container mt--9">
+<div class="mt--9">
 
   <!-- Dados da Prova -->
-  <div class="prova-info card mb-4" *ngIf="ProvaData">
+  <div *ngIf="loading" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; ">
+    <h1 class="text-muted mr-4">
+      Realizando comparações 
+    </h1>
+    <app-loader></app-loader>
+  </div>
+  
+  <div *ngIf="apiError" class="alert alert-danger mt-3">
+    {{ apiError }}
+  </div>
+
+  <div class="prova-info card mb-4" *ngIf="dataLoaded && ProvaData?.length">
     <div class="card-body">
-      <h3 class="card-title">Questões</h3>
-      <hr>
+      <h3 class="card-title d-flex justify-content-between align-items-center" style="cursor: pointer;" (click)="questoesCollapsed = !questoesCollapsed">
+        Questões
+        <span class="text-muted" style="font-size: 0.9rem;">{{ questoesCollapsed ? '▶ Expandir' : '▼ Recolher' }}</span>
+      </h3>
 
-      <div class="table-responsive">
-        <table class="table table-sm table-hover mb-0">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Questão</th>
-              <th class="text-center">Dificuldade</th>
-              <th class="text-center">Respostas</th>
-              <th class="text-center">Corretas</th>
-              <th class="text-center">Erradas</th>
-              <th class="text-center">Puladas</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr *ngFor="let questao of ProvaData; let i = index">
-              <td>{{ i + 1 }}</td>
-              <td>{{ questao.nome }}</td>
-              <td class="text-center">
-                <span class="dificuldade-badge text-center" [ngClass]="getDificuldadeClass(questao.dificuldade)">
-                  {{ getDificuldadeLabel(questao.dificuldade) }}
-                </span>
-              </td>
-              <td class="text-center">{{ questao.corretas + questao.erradas + questao.puladas}}</td>
-              <td class="text-center">{{ questao.corretas }}</td>
-              <td class="text-center">{{ questao.erradas }}</td>
-              <td class="text-center">{{ questao.puladas }}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <ng-container *ngIf="!questoesCollapsed">
+        <hr>
 
-      <div class="mt-2">
-        <div class="text-muted">
-          <div class="badge badge-info">Fácil >= 80% de acertos</div><br>
-          <div class="badge badge-info">Médio >= 60% de acertos</div><br>
-          <div class="badge badge-info">Difícil >= 25% de acertos</div><br>
-          <div class="badge badge-info">Muito Difícil < 10% de acertos</div>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover mb-0">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Questão</th>
+                <th class="text-center">Dificuldade</th>
+                <th class="text-center">Respostas</th>
+                <th class="text-center">Corretas</th>
+                <th class="text-center">Erradas</th>
+                <th class="text-center">Puladas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let questao of ProvaData; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ questao.nome }}</td>
+                <td class="text-center">
+                  <span class="dificuldade-badge text-center" [ngClass]="getDificuldadeClass(questao.dificuldade)">
+                    {{ getDificuldadeLabel(questao.dificuldade) }}
+                  </span>
+                </td>
+                <td class="text-center">{{ questao.corretas + questao.erradas + questao.puladas}}</td>
+                <td class="text-center">{{ questao.corretas }}</td>
+                <td class="text-center">{{ questao.erradas }}</td>
+                <td class="text-center">{{ questao.puladas }}</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-      </div>
+
+        <div class="mt-2">
+          <div class="text-muted">
+            <div class="badge badge-info">Fácil >= 80% de acertos</div><br>
+            <div class="badge badge-info">Médio >= 60% de acertos</div><br>
+            <div class="badge badge-info">Difícil >= 25% de acertos</div><br>
+            <div class="badge badge-info">Muito Difícil < 10% de acertos</div>
+          </div>
+        </div>
+      </ng-container>
     </div>
   </div>
 
-  <h2>Similaridade de Jaccard</h2>
-  
-  <div class="chart-container mb-4" *ngIf="comparisons?.comparison_matrix" style="position: relative; height: 400px;">
-    <canvas id="jaccardDistributionChart"></canvas>
-  </div>
+  <ng-container *ngIf="dataLoaded">
+    <div>
+      <h2>Similaridade de Jaccard</h2>
+      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+        <canvas id="jaccardDistributionChart"></canvas>
+      </div>
+    </div>
+
+    <!-- <div>
+      <h2>Similaridade de Demerau Levenshtein</h2>
+      <div class="chart-container mb-4" style="position: relative; height: 400px;">
+        <canvas id="dlDistributionChart"></canvas>
+      </div>
+    </div> -->
+
+    <div *ngIf="dataLoaded">
+      <h2>Similaridade Levenshtein (K-Means)</h2>
+      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+        <canvas id="levDistributionChart"></canvas>
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-md-12">
+        <h4>Ranking de Suspeitos</h4>
+        <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+          <canvas id="rankingSuspeitosChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="heatmapImage">
+      <h2>Heatmap de Similaridade (Top 25 Suspeitos)</h2>
+      <div class="mb-4">
+        <img [src]="storage_url + heatmapImage" alt="Heatmap de Similaridade Jaccard" style="width: 100%; border-radius: 4px;">
+      </div>
+    </div>
 
 
-  <h2>Similaridade de Demerau Levenshtein</h2>
-  <div class="chart-container mb-4" *ngIf="comparisonsDemerau?.comparison_matrix" style="position: relative; height: 400px;">
-    <canvas id="dlDistributionChart"></canvas>
-  </div>
+    <div>
+      <h2>Horário de Entrega por Módulo</h2>
+      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+        <canvas id="deliveryTimeChart"></canvas>
+      </div>
+    </div>
 
-  <div class="info mb-3">
+    <div>
+      <h2>Distância Média de Entrega por Faixa de Jaccard</h2>
+      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+        <canvas id="avgDeliveryByJaccardChart"></canvas>
+      </div>
+    </div>
+
+    <div>
+      <h2>Diferença Média de Entrega × Jaccard</h2>
+      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+        <canvas id="scatterTimeDiffJaccardChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card mb-4">
+      <div class="card-body">
+        <h3 class="card-title">Tabela de Suspeição — Top 30</h3>
+        <hr>
+        <div class="table-responsive">
+          <table class="table table-sm table-hover">
+            <thead>
+              <tr>
+                <th>Usuário</th>
+                <th class="text-center">Jaccard Máx</th>
+                <th class="text-center">Pares Suspeitos (>0.98)</th>
+                <th>IDs dos Pares</th>
+                <th>Módulos</th>
+                <th>Entrega por Módulo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let row of suspicionTableData"
+                  [class.table-danger]="row.maxJaccard >= 0.9"
+                  [class.table-warning]="row.maxJaccard >= 0.7 && row.maxJaccard < 0.9">
+                <td><strong>U{{ row.userId }}</strong></td>
+                <td class="text-center">{{ row.maxJaccard.toFixed(4) }}</td>
+                <td class="text-center">{{ row.suspiciousPairs }}</td>
+                <td>
+                  <small *ngFor="let p of row.suspiciousPairIds">
+                    U{{ p.id }} <span class="text-muted">({{ p.jaccard.toFixed(2) }})</span><br>
+                  </small>
+                  <span *ngIf="!row.suspiciousPairIds.length" class="text-muted">—</span>
+                </td>
+                <td>{{ row.modules.join(', ') }}</td>
+                <td>
+                  <small *ngFor="let mod of row.modules">
+                    <strong>{{ mod }}:</strong> {{ row.deliveryTimes[mod] ?? '-' }}<br>
+                  </small>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="info mb-3">
     <div class="row">
       <div class="col-md-6">
         <p><strong>Comparações totais:</strong> {{ comparisons?.total_collected || 0 }}</p>
@@ -71,19 +178,25 @@
     </div>
   </div>
 
-  <div class="table-responsive">
+  <!-- <div class="table-responsive">
     <table class="table">
-      <thead class="">
+      <thead>
         <tr>
           <th ngbTooltip="ID do usuário analisado" container="body">Usuário</th>
           <th ngbTooltip="ID do usuário com quem foi comparado" container="body">Comparado com</th>
           <th ngbTooltip="J(A,B) = |A ∩ B| / |A ∪ B|. Proporção de respostas idênticas sobre o total (0 = nenhuma igual, 1 = todas iguais)" container="body">Índice Jaccard</th>
-          <th ngbTooltip="Calcula a distância de edição entre as sequências de respostas ordenadas por questão. Operações: inserção, deleção, substituição e transposição. Similaridade = 1 - (distância / max(len(seq1), len(seq2))). Valor 0 = totalmente diferente, 1 = idêntico" container="body">Demerau Levenshtein</th>
+          <th ngbTooltip="Calcula a distância de edição entre as sequências de respostas ordenadas por questão. Operações: inserção, deleção, substituição e transposição. Similaridade = 1 - (distância / max(len(seq1), len(seq2))). Valor 0 = totalmente diferente, 1 = idêntico" container="body">DL (Op)</th>
           <th ngbTooltip="Total de questões respondidas pelo usuário" container="body">Respostas Usuário</th>
           <th ngbTooltip="Total de questões respondidas pelo usuário comparado" container="body">Respostas Comparado</th>
-          <th ngbTooltip="Média de |t1 - t2| em segundos para cada questão em comum. Valores baixos indicam respostas simultâneas" container="body">Diff Tempo Médio Usuários</th>
-          <th ngbTooltip="Intervalo médio entre respostas consecutivas do usuário (tempo entre uma resposta e outra)" container="body">Tempo Médio Usuário</th>
-          <th ngbTooltip="Intervalo médio entre respostas consecutivas do usuário comparado" container="body">Tempo Médio Comparado</th>
+          <ng-container *ngIf="hasTimeData">
+            <th ngbTooltip="Média de |t1 - t2| em segundos para cada questão em comum. Valores baixos indicam respostas simultâneas" container="body">Diff Tempo Médio Usuários</th>
+            <th ngbTooltip="Intervalo médio entre respostas consecutivas do usuário (tempo entre uma resposta e outra)" container="body">Tempo Médio Usuário</th>
+            <th ngbTooltip="Intervalo médio entre respostas consecutivas do usuário comparado" container="body">Tempo Médio Comparado</th>
+          </ng-container>
+          <ng-container *ngIf="!hasTimeData">
+            <th ngbTooltip="Data de finalização de cada aplicação por tipo de prova (Usuário / Comparado)" container="body">Aplicações</th>
+          </ng-container>
+          <th ngbTooltip="Similaridade de Levenshtein entre as sequências de respostas de pares no mesmo cluster K-Means (0 = totalmente diferente, 1 = idêntico)" container="body">Levenshtein (K-Means)</th>
           <th ngbTooltip="Barra visual do Índice de Jaccard em porcentagem" container="body">Similaridade</th>
         </tr>
       </thead>
@@ -93,12 +206,21 @@
             <td>{{ comp.user }}</td>
             <td>{{ comp.compared_with }}</td>
             <td>{{ comp.jaccard_index?.toFixed(4) ?? 'N/A' }}</td>
-            <td>{{ comp.dl_similarity?.toFixed(4) ?? 'N/A' }}</td>
+            <td>{{ comp.dl_operations ?? 'N/A' }}</td>
             <td>{{ comp.totalUser }}</td>
             <td>{{ comp.totalComparedUser }}</td>
-            <td>{{ formatDuration(comp.time_result_diff) }}</td>
-            <td>{{ formatDuration(comp.user_1_avarage_time) }}</td>
-            <td>{{ formatDuration(comp.user_2_avarage_time) }}</td>
+            <ng-container *ngIf="hasTimeData">
+              <td>{{ formatDuration(comp.time_result_diff) }}</td>
+              <td>{{ formatDuration(comp.user_1_avarage_time) }}</td>
+              <td>{{ formatDuration(comp.user_2_avarage_time) }}</td>
+            </ng-container>
+            <ng-container *ngIf="!hasTimeData">
+              <td>
+                <small><strong>U:</strong> {{ formatAplicacoes(comp.user_aplicacoes) }}</small><br>
+                <small><strong>C:</strong> {{ formatAplicacoes(comp.compared_aplicacoes) }}</small>
+              </td>
+            </ng-container>
+            <td>{{ comp.lev_similarity?.toFixed(4) ?? 'N/A' }}</td>
             <td>
               <div class="progress">
                 <div class="progress-bar"
@@ -111,10 +233,9 @@
             </td>
           </tr>
           <tr *ngIf="isRowExpanded(comp)" class="expansion-row">
-            <td colspan="12">
+            <td [attr.colspan]="hasTimeData ? 11 : 9">
               <div class="comparison-details">
                 <div class="row">
-                  <!-- Timeline Cronológica -->
                   <div class="col-md-6">
                     <h5 class="section-title">Timeline Cronológica</h5>
                     <div class="timeline">
@@ -142,7 +263,6 @@
                     </div>
                   </div>
 
-                  <!-- Comparação Lado a Lado -->
                   <div class="col-md-6">
                     <h5 class="section-title">Comparação por Questão</h5>
                     <div class="side-by-side">
@@ -178,5 +298,7 @@
         </ng-container>
       </tbody>
     </table>
-  </div>
+  </div> -->
+
+  </ng-container>
 </div>

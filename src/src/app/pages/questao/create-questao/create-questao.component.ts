@@ -27,14 +27,12 @@ export class CreateQuestaoComponent {
   questaoForm = this.fb.group({
     nome: ['', Validators.required],
     descricao: ['', Validators.required],
-    opcaoCorreta: [0],
     idProva: [null, Validators.required],
     dificuldade: [null],
   });
 
   get nome() { return this.questaoForm.get('nome'); }
   get descricao() { return this.questaoForm.get('descricao'); }
-  get opcaoCorreta() { return this.questaoForm.get('opcaoCorreta'); }
   get idProva() { return this.questaoForm.get('idProva'); }
   get dificuldade() { return this.questaoForm.get('dificuldade'); }
 

@@ -48,43 +48,6 @@
                 <small class="form-text text-muted">Deixe em branco para tempo ilimitado</small>
               </div>
 
-              <div class="form-group col-md-6">
-                <label for="dataHoraInicio">Data e Hora de Aplicação</label>
-                <input
-                  class="form-control"
-                  type="text"
-                  mwlFlatpickr
-                  formControlName="dataHoraInicio"
-                  altFormat="d/m/Y H:i"
-                  [altInput]="true"
-                  dateFormat="Y-m-d H:i:s"
-                  enableTime="true"
-                  mode="single"
-                  placeholder="Selecione a data e hora"
-                />
-                <div *ngIf="dataHoraInicio.invalid && (dataHoraInicio.dirty || dataHoraInicio.touched)" class="text-danger">
-                  <div *ngIf="dataHoraInicio.hasError('required')">Data de aplicação é obrigatória.</div>
-                </div>
-              </div>
-
-              <div class="form-group col-md-6">
-                <label for="dataHoraFim">Data e Hora de Fim</label>
-                <input
-                  class="form-control"
-                  type="text"
-                  mwlFlatpickr
-                  formControlName="dataHoraFim"
-                  altFormat="d/m/Y H:i"
-                  [altInput]="true"
-                  dateFormat="Y-m-d H:i:s"
-                  enableTime="true"
-                  mode="single"
-                  placeholder="Selecione a data e hora de fim"
-                />
-                <div *ngIf="dataHoraFim.invalid && (dataHoraFim.dirty || dataHoraFim.touched)" class="text-danger">
-                  <div *ngIf="dataHoraFim.hasError('required')">Data de fim é obrigatória.</div>
-                </div>
-              </div>
               <div class="form-group col-md-12">
                 <div class="custom-control custom-checkbox">
                   <input

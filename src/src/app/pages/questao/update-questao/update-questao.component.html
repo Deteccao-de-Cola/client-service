@@ -55,11 +55,10 @@
 
           <div class="form-row">
             <div class="form-group col-md-12">
-              <label for="opcaoCorreta">Alternativas e Opção Correta *</label>
+              <label for="alternativas">Alternativas e Opção Correta *</label>
               <br>
-              <app-list-alternativa 
-                [selectedAlternativa]="questao.opcaoCorreta" 
-                (questionSelectedEvent)="selectedAlternativa($event)" 
+              <app-list-alternativa
+                (questionSelectedEvent)="selectedAlternativa($event)"
                 [questaoId]="dataId"
               ></app-list-alternativa>
 
@@ -70,10 +69,6 @@
                   </button>
                   <app-create-alternativa [idQuestaoInput]="dataId"></app-create-alternativa>
                 </app-modal>
-              </div>
-              
-              <div *ngIf="opcaoCorreta.invalid && (opcaoCorreta.dirty || opcaoCorreta.touched)" class="text-danger mt-2">
-                <small>Selecione a alternativa correta.</small>
               </div>
             </div>
           </div>

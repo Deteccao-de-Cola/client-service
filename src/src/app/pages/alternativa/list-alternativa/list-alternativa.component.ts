@@ -1,7 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Meta } from '@angular/platform-browser';
-import { List } from 'src/app/services/list/list';
 import { BaseService } from 'src/app/shared/base.service';
 import { isEmptyArray } from 'src/app/shared/utils';
 import Swal from 'sweetalert2';
@@ -14,7 +13,7 @@ import Swal from 'sweetalert2';
 export class ListAlternativaComponent {
   constructor(private baseService: BaseService, private fb: FormBuilder) { }
   
-  alternativasData: List;
+  alternativasData: any[];
   alternativasMeta: Meta;
   page = 1;
   query = '';
@@ -34,9 +33,7 @@ export class ListAlternativaComponent {
 
   ngOnInit() {
     this.page = 1;
-    
     this.getData();
-    this.selectedQuestion.setValue(this.selectedAlternativa);
   }
 
   filterQuery(query: string) {
@@ -100,6 +97,10 @@ export class ListAlternativaComponent {
       (resp) => {
         this.alternativasData = resp['data'];
         this.emptyArray = isEmptyArray(this.alternativasData);
+        const correta = this.alternativasData?.find((a: any) => a.alternativaCorreta);
+        if (correta) {
+          this.selectedQuestion.setValue(correta.id);
+        }
       }
     );
   }

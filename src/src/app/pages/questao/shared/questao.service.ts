@@ -58,21 +58,21 @@ export class QuestaoService {
     return this.http.get(this.API_URL + 'questoes/student', { params });
   }
 
-  submitAnswer(questaoId: number, selectedId: number, idProva: number): Observable<any> {
+  submitAnswer(questaoId: number, selectedId: number, idAplicacao: number): Observable<any> {
     return this.http.post(this.API_URL + `questoes/${questaoId}/answer`, {
       selectedId,
-      idProva
+      idAplicacao
     });
   }
 
-  getQuestionFromExam(idProva: number, idQuestao: number): Observable<any> {
-    return this.http.get(this.API_URL + `questoes/exam/${idProva}/question/${idQuestao}`);
+  getQuestionFromExam(idAplicacao: number, idQuestao: number): Observable<any> {
+    return this.http.get(this.API_URL + `questoes/exam/${idAplicacao}/question/${idQuestao}`);
   }
 
-  getQuestionListByUserResponse(questionList: number[], idProva: number): Observable<any> {
+  getQuestionListByUserResponse(questionList: number[], idAplicacao: number): Observable<any> {
     return this.http.post(this.API_URL + 'questoes/list/by-response', {
       questionList: [questionList.join(',')],
-      idProva
+      idAplicacao
     });
   }
 

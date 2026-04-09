@@ -36,7 +36,7 @@ export class SolvedContestsComponent extends DynamicTableComponent {
   customId = "idProva";
   searchable = ["titulo"];
   tableName = "Provas";
-  filter = ['dataHoraAplicacao'];
+  filter = [];
   urlFragment = "provas";
   isHtml = false;
   roleName = "prova";

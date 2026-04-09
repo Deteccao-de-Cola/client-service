@@ -54,6 +54,10 @@ export class BaseService {
     return this.http.get<any>(this.API_URL+urlFragment);
   }
 
+  updateItem(urlFragment: string, id: any, data: any): Observable<any> {
+    return this.http.put<any>(this.API_URL + urlFragment + '/' + id, data);
+  }
+
   destroyRow(urlFragment, id){
     return this.http.delete<any>(this.API_URL+urlFragment+'/'+id);
   }

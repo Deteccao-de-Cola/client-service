@@ -31,19 +31,11 @@ export class CreateProvaComponent {
       updateOn: 'blur'
     }],
     tempoMaximo: [null],
-    dataHoraInicio: ['', {
-      validators: [Validators.required],
-    }],
-    dataHoraFim: ['', {
-      validators: [Validators.required],
-    }],
     salvarTempoResposta: [false]
   });
 
   get titulo() { return this.provaForms.get('titulo'); }
   get tempoMaximo() { return this.provaForms.get('tempoMaximo'); }
-  get dataHoraInicio() { return this.provaForms.get('dataHoraInicio'); }
-  get dataHoraFim() { return this.provaForms.get('dataHoraFim'); }
   get salvarTempoResposta() { return this.provaForms.get('salvarTempoResposta'); }
 
   toggleSubmit() {

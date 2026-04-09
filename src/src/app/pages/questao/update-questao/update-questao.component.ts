@@ -39,19 +39,17 @@ export class UpdateQuestaoComponent {
   questaoForm = this.fb.group({
     nome: ['', Validators.required],
     descricao: [''],
-    opcaoCorreta: [0, Validators.required],
     idProva: [null, Validators.required],
     dificuldade: [null],
   });
 
   get nome() { return this.questaoForm.get('nome'); }
   get descricao() { return this.questaoForm.get('descricao'); }
-  get opcaoCorreta() { return this.questaoForm.get('opcaoCorreta'); }
   get idProva() { return this.questaoForm.get('idProva'); }
   get dificuldade() { return this.questaoForm.get('dificuldade'); }
 
   selectedAlternativa(idAlternativa: number) {
-    this.opcaoCorreta.setValue(idAlternativa);
+    this.baseService.updateItem('alternativas', idAlternativa, { alternativaCorreta: true }).subscribe();
   }
 
   getData(resp) {

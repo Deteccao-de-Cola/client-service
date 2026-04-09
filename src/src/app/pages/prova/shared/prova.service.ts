@@ -53,24 +53,36 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'provas/user/solved');
   }
 
-  getUserContest(idProva: number): Observable<any> {
-    return this.http.get<any>(this.API_URL + 'provas/' + idProva + '/user-contest');
+  getUserContest(idAplicacao: number): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'provas/' + idAplicacao + '/user-contest');
   }
 
-  initProva(idProva: number): Observable<any> {
-    return this.http.post<any>(this.API_URL + 'provas/init', { idProva });
+  initProva(idAplicacao: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/init', { idAplicacao });
   }
 
-  checkProvaStatus(idProva: number): Observable<any> {
-    return this.http.post<any>(this.API_URL + 'provas/status', { idProva });
+  checkProvaStatus(idAplicacao: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/status', { idAplicacao });
   }
 
-  saveProvaEndTime(idProva: number): Observable<any> {
-    return this.http.post<any>(this.API_URL + 'provas/finalize', { idProva });
+  saveProvaEndTime(idAplicacao: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/finalize', { idAplicacao });
   }
 
-  getResults(idProva: number): Observable<any> {
-    return this.http.post<any>(this.API_URL + 'provas/results', { idProva });
+  getResults(idAplicacao: number): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/results', { idAplicacao });
+  }
+
+  storeAplicacao(idProva: number, data: any): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'provas/' + idProva + '/aplicacoes', data);
+  }
+
+  updateAplicacao(idProva: number, idAplicacao: number, data: any): Observable<any> {
+    return this.http.put<any>(this.API_URL + 'provas/' + idProva + '/aplicacoes/' + idAplicacao, data);
+  }
+
+  deleteAplicacao(idProva: number, idAplicacao: number): Observable<any> {
+    return this.http.delete<any>(this.API_URL + 'provas/' + idProva + '/aplicacoes/' + idAplicacao);
   }
 
   listAllProvas(): Observable<any> {
@@ -101,14 +113,7 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'api/detection/damerau-levenshtein',{params: {examId: examId, jaccardIndex: jaccardIndex}});
   }
 
-  /**
-   * Unified comparison endpoint that can calculate both Jaccard and Damerau-Levenshtein metrics
-   * @param examId - The exam ID to analyze
-   * @param jaccardIndex - Threshold value for filtering results
-   * @param metric - Which metric to calculate: 'jaccard', 'dl', or 'both' (default: 'both')
-   * @returns Observable with comparison results including both metrics if requested
-   */
-  generateUnifiedReport(examId, jaccardIndex, metric: 'jaccard' | 'dl' | 'both' = 'both'): Observable<any> {
+  generateUnifiedReport(examId, jaccardIndex, metric: 'jaccard' | 'dl' | 'both' | 'kmeans' = 'both'): Observable<any> {
     return this.http.get<any>(this.API_URL + 'api/detection/comparison', {
       params: {
         examId: examId,

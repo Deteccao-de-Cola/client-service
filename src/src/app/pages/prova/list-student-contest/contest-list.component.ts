@@ -33,10 +33,10 @@ export class ContestListComponent extends DynamicTableComponent {
   }
 
   
-  customId = "idProva";
+  customId = "id";
   searchable = ["titulo"];
   tableName = "Provas";
-  filter = ['dataHoraAplicacao'];
+  filter = [];
   urlFragment = "provas";
   isHtml = false;
   roleName = "prova";

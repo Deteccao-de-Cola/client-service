@@ -13,12 +13,29 @@ Chart.register(...registerables);
 })
 export class JaccardChartComponent implements OnInit {
   dataId: number;
-  comparisonsDemerau: any;
   usersAnswersArray: any;
   expandedRow: any = null;
   jaccardChart: Chart | null = null;
   dlChart: Chart | null = null;
+  levChart: Chart | null = null;
+  scatterJaccardDLChart: Chart | null = null;
+  rankingSuspeitosChart: Chart | null = null;
+  deliveryTimeChart: Chart | null = null;
+  scatterTimeDiffJaccardChart: Chart | null = null;
+  avgDeliveryByJaccardChart: Chart | null = null;
+  suspicionTableData: Array<{
+    userId: number;
+    maxJaccard: number;
+    suspiciousPairs: number;
+    suspiciousPairIds: { id: number; jaccard: number }[];
+    modules: string[];
+    deliveryTimes: Record<string, string>;
+  }> = [];
   ProvaData: any;
+  loading = false;
+  dataLoaded = false;
+  apiError: string | null = null;
+  questoesCollapsed = true;
 
   constructor(
     private provaService: ProvaService,
@@ -29,6 +46,7 @@ export class JaccardChartComponent implements OnInit {
   chart: any;
   comparisons: any;
   storage_url = environment.DETECTION_STORAGE_URL
+  heatmapImage: string | null = null;
 
   ngOnInit() {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
@@ -45,29 +63,112 @@ export class JaccardChartComponent implements OnInit {
   }
 
   private loadDataUnified() {
+    this.loading = true;
+    this.apiError = null;
     this.provaService.generateUnifiedReport(this.dataId, 0.2, 'both').subscribe({
       next: (data) => {
+        if (!data) {
+          this.apiError = 'Nenhum dado retornado pela API.';
+          this.loading = false;
+          this.dataLoaded = true;
+          return;
+        }
         this.ProvaData = data['contest_info'];
-        if (!data) return;
+        this.heatmapImage = data.heatmap_image ?? null;
         this.comparisons = {
-          comparison_matrix: data.comparison_matrix,
-          total_collected: data.total_collected
+          comparison_matrix: data.comparison_matrix ?? [],
+          total_collected: data.total_collected ?? 0
         };
 
-        this.comparisonsDemerau = {
-          comparison_matrix: data.comparison_matrix,
-          total_collected: data.total_collected
-        };
+        this.suspicionTableData = (data.suspicion_table ?? []).slice(0, 30).map((d: any) => ({
+          userId: d.user_id,
+          maxJaccard: d.max_jaccard,
+          suspiciousPairs: d.suspicious_pairs,
+          suspiciousPairIds: d.suspicious_pair_ids ?? [],
+          modules: d.modules,
+          deliveryTimes: d.delivery_times
+        }));
+        this.loading = false;
+        this.dataLoaded = true;
 
         setTimeout(() => {
-          this.generateJaccardChart();
-          this.generateDLChart();
-        }, 100);
+          try {
+            this.generateJaccardChart();
+            this.generateDLChart();
+            this.generateLevChart(data.comparison_matrix ?? []);
+            this.generateScatterJaccardDL(data.comparison_matrix ?? []);
+            this.generateRankingSuspeitos(data.comparison_matrix ?? []);
+            this.generateDeliveryTimeChart(data.comparison_matrix ?? []);
+            this.generateScatterTimeDiffJaccard(data.scatter_delivery_jaccard ?? []);
+            this.generateAvgDeliveryByJaccardChart(data.delivery_by_jaccard_range ?? []);
+
+          } catch (e) {
+            console.error(e);
+          }
+        }, 50);
       },
       error: (err) => {
-        console.log(err)
+        console.log(err);
+        this.apiError = 'Erro ao carregar os dados de comparação.';
+        this.loading = false;
+        this.dataLoaded = true;
       }
     })
+  }
+
+  private generateLevChart(matrix: any[]) {
+    const chartData = this.categorizeSimilarities(matrix, 'lev_similarity');
+
+    const canvas = document.getElementById('levDistributionChart') as HTMLCanvasElement;
+    if (!canvas) return;
+
+    if (this.levChart) {
+      this.levChart.destroy();
+    }
+
+    this.levChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: chartData.labels,
+        datasets: [{
+          label: 'Número de Comparações',
+          data: chartData.counts,
+          backgroundColor: ['#ff9999', '#ffcc99', '#ffff99', '#99ff99', '#99ccff'],
+          borderColor: '#000',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Distribuição da Similaridade Levenshtein (K-Means)',
+            font: { size: 16, weight: 'bold' }
+          },
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Número de Comparações',
+              font: { weight: 'bold' }
+            },
+            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Faixa de Similaridade',
+              font: { weight: 'bold' }
+            }
+          }
+        }
+      }
+    });
   }
 
   private generateJaccardChart() {
@@ -131,10 +232,10 @@ export class JaccardChartComponent implements OnInit {
   }
 
   private generateDLChart() {
-    if (!this.comparisonsDemerau?.comparison_matrix) return;
+    if (!this.comparisons?.comparison_matrix) return;
 
     const chartData = this.categorizeSimilarities(
-      this.comparisonsDemerau.comparison_matrix,
+      this.comparisons.comparison_matrix,
       'dl_similarity'
     );
 
@@ -184,6 +285,186 @@ export class JaccardChartComponent implements OnInit {
               text: 'Faixa de Similaridade',
               font: { weight: 'bold' }
             }
+          }
+        }
+      }
+    });
+  }
+
+
+  private generateAvgDeliveryByJaccardChart(ranges: any[]) {
+    const canvas = document.getElementById('avgDeliveryByJaccardChart') as HTMLCanvasElement;
+    if (!canvas || !ranges.length) return;
+    if (this.avgDeliveryByJaccardChart) this.avgDeliveryByJaccardChart.destroy();
+
+    this.avgDeliveryByJaccardChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: ranges.map(r => r.label),
+        datasets: [{
+          label: 'Diferença média de entrega (min)',
+          data: ranges.map(r => r.avg_diff),
+          backgroundColor: ['rgba(40,167,69,0.8)', 'rgba(40,167,69,0.7)', 'rgba(255,193,7,0.9)', 'rgba(255,99,132,0.8)', 'rgba(220,53,69,0.9)'],
+          borderWidth: 1,
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Distância Média de Entrega por Faixa de Jaccard',
+            font: { size: 15, weight: 'bold' }
+          },
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx: any) => `Média: ${ranges[ctx.dataIndex].avg_diff}min | ${ranges[ctx.dataIndex].count} pares`
+            }
+          }
+        },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Diferença média de entrega (min)', font: { weight: 'bold' } } },
+          x: { title: { display: true, text: 'Faixa de Jaccard', font: { weight: 'bold' } } }
+        }
+      }
+    });
+  }
+
+  private generateScatterTimeDiffJaccard(scatterData: any[]) {
+    const canvas = document.getElementById('scatterTimeDiffJaccardChart') as HTMLCanvasElement;
+    if (!canvas || !scatterData.length) return;
+    if (this.scatterTimeDiffJaccardChart) this.scatterTimeDiffJaccardChart.destroy();
+
+    const points = scatterData.map(d => ({
+      x: d.avg_diff,
+      y: d.jaccard_index,
+      label: `U${d.user} × U${d.compared_with}`
+    }));
+
+    const colors = points.map(p =>
+      p.y === 1 && p.x < 3    ? 'rgba(220,53,69,0.85)' :
+      p.y >= 0.7 && p.x < 60  ? 'rgba(255,193,7,0.9)'  : 'rgba(40,167,69,0.7)'
+    );
+
+    this.scatterTimeDiffJaccardChart = new Chart(canvas, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'Par',
+            data: points,
+            backgroundColor: colors as any,
+            pointRadius: 5
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Diferença Média de Entrega × Jaccard',
+            font: { size: 15, weight: 'bold' }
+          },
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx: any) => {
+                const p = points[ctx.dataIndex];
+                return `${p.label} — diff: ${p.x}min | J: ${p.y.toFixed(4)}`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            title: { display: true, text: 'Diferença média de entrega (min)', font: { weight: 'bold' } },
+            beginAtZero: true
+          },
+          y: {
+            min: 0, max: 1,
+            title: { display: true, text: 'Índice de Jaccard', font: { weight: 'bold' } }
+          }
+        }
+      }
+    });
+  }
+
+  private generateDeliveryTimeChart(matrix: any[]) {
+    const canvas = document.getElementById('deliveryTimeChart') as HTMLCanvasElement;
+    if (!canvas || !matrix.length) return;
+    if (this.deliveryTimeChart) this.deliveryTimeChart.destroy();
+
+    const moduleColors: Record<string, string> = {
+      'COD': 'rgba(54,162,235,0.85)',
+      'MAT': 'rgba(255,99,132,0.85)',
+      'HUM': 'rgba(255,193,7,0.95)',
+      'CN':  'rgba(40,167,69,0.85)',
+    };
+
+    // collect all pairs and their diff per module
+    const pairDiffs: { pairLabel: string; jaccard: number; diffs: Record<string, number> }[] = [];
+
+    matrix.slice(0, 30).forEach(comp => {
+      const diffs: Record<string, number> = {};
+      comp.user_aplicacoes?.forEach((ua: any) => {
+        const ca = comp.compared_aplicacoes?.find((c: any) => c.tipoProva === ua.tipoProva);
+        if (!ca) return;
+        const diff = Math.abs(new Date(ua.dataHoraFim).getTime() - new Date(ca.dataHoraFim).getTime()) / 60000;
+        diffs[ua.tipoProva] = parseFloat(diff.toFixed(1));
+      });
+      if (Object.keys(diffs).length > 0) {
+        pairDiffs.push({ pairLabel: `U${comp.user} × U${comp.compared_with}`, jaccard: comp.jaccard_index, diffs });
+      }
+    });
+
+    const labels = pairDiffs.map(p => p.pairLabel);
+    const modules = [...new Set(pairDiffs.flatMap(p => Object.keys(p.diffs)))];
+
+    const datasets = modules.map(mod => ({
+      label: mod,
+      data: pairDiffs.map(p => p.diffs[mod] ?? null),
+      backgroundColor: moduleColors[mod] ?? 'rgba(150,150,150,0.85)',
+      borderRadius: 3,
+    }));
+
+    this.deliveryTimeChart = new Chart(canvas, {
+      type: 'bar',
+      data: { labels, datasets },
+      options: {
+        indexAxis: 'y' as const,
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Diferença de Horário de Entrega por Par — Top 30 Suspeitos (minutos)',
+            font: { size: 15, weight: 'bold' }
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx: any) => {
+                const pair = pairDiffs[ctx.dataIndex];
+                const val = ctx.parsed.x;
+                const diffStr = val < 1 ? `${Math.round(val * 60)}s` : `${val.toFixed(1)}min`;
+                return `${ctx.dataset.label}: ${diffStr} | J: ${pair?.jaccard?.toFixed(2)}`;
+              }
+            }
+          },
+          legend: { display: true }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            title: { display: true, text: 'Diferença (minutos)', font: { size: 14, weight: 'bold' } },
+            ticks: { font: { size: 13 } }
+          },
+          y: {
+            ticks: { font: { size: 13 } }
           }
         }
       }
@@ -289,7 +570,7 @@ export class JaccardChartComponent implements OnInit {
     userAnswers.forEach(answer => questionIds.add(answer.idQuestao));
     comparedAnswers.forEach(answer => questionIds.add(answer.idQuestao));
 
-    return Array.from(questionIds).sort((a, b) => a - b);
+    return Array.from(questionIds);
   }
 
   private normalizeAnswers(answers: any[], allQuestionIds: number[]): any[] {
@@ -369,6 +650,80 @@ export class JaccardChartComponent implements OnInit {
     const minutes = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
     return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  private generateScatterJaccardDL(matrix: any[]) {
+    const canvas = document.getElementById('scatterJaccardDLChart') as HTMLCanvasElement;
+    if (!canvas || !matrix.length) return;
+    if (this.scatterJaccardDLChart) this.scatterJaccardDLChart.destroy();
+
+    const points = matrix.map(item => ({ x: item.jaccard_index, y: item.dl_similarity }));
+    const labels = matrix.map(item => `${item.user} vs ${item.compared_with}`);
+    const colors = points.map(p =>
+      p.x >= 0.7 && p.y >= 0.7 ? 'rgba(220,53,69,0.8)' :
+      p.x >= 0.5 || p.y >= 0.5 ? 'rgba(255,193,7,0.9)' : 'rgba(40,167,69,0.7)'
+    );
+
+    this.scatterJaccardDLChart = new Chart(canvas, {
+      type: 'scatter',
+      data: { datasets: [{ label: 'Par', data: points, backgroundColor: colors as any, pointRadius: 6 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'Jaccard × Damerau-Levenshtein', font: { size: 15, weight: 'bold' } },
+          legend: { display: false },
+          tooltip: { callbacks: { label: (ctx) => `${labels[ctx.dataIndex]} — J: ${points[ctx.dataIndex].x.toFixed(3)}, DL: ${points[ctx.dataIndex].y.toFixed(3)}` } }
+        },
+        scales: {
+          x: { min: 0, max: 1, title: { display: true, text: 'Índice Jaccard', font: { weight: 'bold' } } },
+          y: { min: 0, max: 1, title: { display: true, text: 'Similaridade DL', font: { weight: 'bold' } } }
+        }
+      }
+    });
+  }
+
+  private generateRankingSuspeitos(matrix: any[]) {
+    const canvas = document.getElementById('rankingSuspeitosChart') as HTMLCanvasElement;
+    if (!canvas || !matrix.length) return;
+    if (this.rankingSuspeitosChart) this.rankingSuspeitosChart.destroy();
+
+    const maxSim = new Map<number, number>();
+    matrix.forEach(item => {
+      maxSim.set(item.user, Math.max(maxSim.get(item.user) ?? 0, item.jaccard_index));
+      maxSim.set(item.compared_with, Math.max(maxSim.get(item.compared_with) ?? 0, item.jaccard_index));
+    });
+
+    const sorted = Array.from(maxSim.entries()).sort((a, b) => b[1] - a[1]).slice(0, 30);
+    const colors = sorted.map(([, v]) => v >= 0.7 ? 'rgba(220,53,69,0.8)' : v >= 0.5 ? 'rgba(255,193,7,0.9)' : 'rgba(40,167,69,0.7)');
+
+    this.rankingSuspeitosChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: sorted.map(([id]) => `Usuário ${id}`),
+        datasets: [{ label: 'Maior Jaccard', data: sorted.map(([, v]) => parseFloat(v.toFixed(4))), backgroundColor: colors, borderWidth: 1 }]
+      },
+      options: {
+        indexAxis: 'y' as const, responsive: true, maintainAspectRatio: false,
+        plugins: {
+          title: { display: true, text: 'Ranking de Suspeitos — Maior Jaccard por Usuário', font: { size: 15, weight: 'bold' } },
+          legend: { display: false }
+        },
+        scales: { x: { min: 0, max: 1, title: { display: true, text: 'Índice Jaccard máximo', font: { weight: 'bold' } } } }
+      }
+    });
+  }
+
+  get hasTimeData(): boolean {
+    return this.comparisons?.comparison_matrix?.some((c: any) => c.user_1_avarage_time != null) ?? false;
+  }
+
+  formatAplicacoes(aplicacoes: any[]): string {
+    if (!aplicacoes?.length) return '-';
+    return aplicacoes.map(a => {
+      const date = new Date(a.dataHoraFim);
+      const formatted = date.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      return `${a.tipoProva}: ${formatted}`;
+    }).join(' | ');
   }
 
   formatDuration(seconds: number): string {

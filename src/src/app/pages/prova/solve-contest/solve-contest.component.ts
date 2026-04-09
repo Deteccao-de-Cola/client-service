@@ -129,38 +129,22 @@ export class SolveContestComponent implements OnInit, OnDestroy {
   }
 
   loadProvaData(): void {
-    this.loading = true;
-
-    this.provaService.getDataById(this.dataId).subscribe({
-      next: (response) => {
-        this.provaInfo = response.data;
-        
-
-        this.loadQuestions();
-      },
-      error: (error) => {
-        console.error('Erro ao carregar dados da prova:', error);
-        this.loading = false;
-        Swal.fire({
-          icon: 'error',
-          title: 'Erro',
-          text: 'Não foi possível carregar os dados da prova.',
-          confirmButtonText: 'OK'
-        }).then(() => {
-          //this.router.navigate(['/provas']);
-        });
-      }
-    });
+    this.loadQuestions();
   }
 
   loadQuestions(): void {
+    this.loading = true;
     this.provaService.getUserContest(this.dataId).subscribe({
       next: (resp) => {
-
         const data = resp?.data || resp;
+        this.provaInfo = {
+          tempoMaximo:     data.tempoMaximo,
+          dataHoraInicio:  data.dataHoraInicio,
+          salvarTempoResposta: data.salvarTempoResposta,
+        };
         this.questionList = data?.questionList || data?.questoes || [];
         this.totalQuestions = this.questionList.length;
-        this.inicioUsuario = data.dataHoraInicioUsuario
+        this.inicioUsuario = data.dataHoraInicioUsuario;
 
         if (this.questionList.length > 0) {
           this.loadQuestion(this.questionList[0].idQuestao || this.questionList[0].id);
@@ -209,7 +193,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         const data = resp?.data || resp;
         this.currentQuestion = data;
         
-        // Padroniza o ID da questão
         // if (!this.currentQuestion.idQuestao) {
         //   this.currentQuestion.idQuestao = this.currentQuestion.idQuestao;
         // }

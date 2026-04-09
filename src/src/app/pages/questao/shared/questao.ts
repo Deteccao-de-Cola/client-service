@@ -2,7 +2,6 @@ export interface Questao {
   id: number;
   nome: string;
   descricao: string;
-  opcaoCorreta: number;
   dificuldade?: 'FACIL' | 'MEDIA' | 'DIFICIL' | 'MUITO_DIFICIL' | null;
   idProva: number;
   prova?: any;

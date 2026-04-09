@@ -3,11 +3,20 @@ export interface Prova {
   id: number;
   titulo: string;
   tempoMaximo: number | null;
-  dataHoraAplicacao: string | null;
-  dataHoraInicio: string | null;
-  dataHoraFim: string | null;
   salvarTempoResposta: boolean;
+  aplicacoes?: AplicacaoProva[];
   questoes?: Questao[];
+}
+
+export interface AplicacaoProva {
+  id: number;
+  idProva: number;
+  tipo: 'CN' | 'COD' | 'HUM' | 'MAT' | 'GERAL';
+  dataHoraInicio: string;
+  dataHoraFim: string;
+  titulo?: string;
+  tempoMaximo?: number | null;
+  salvarTempoResposta?: boolean;
 }
 
 export interface Questao {
@@ -35,7 +44,7 @@ export interface RespostaUsuario {
 
 export interface RealizaProva {
   cpf: number;
-  idProva: number;
+  idAplicacao: number;
   dataHoraInicio: string | null;
   dataHoraFim: string | null;
   finalizada: boolean;
