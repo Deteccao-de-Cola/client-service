@@ -27,7 +27,7 @@ export class UpdateProvaComponent {
   disabled = false;
   prova: Prova;
   aplicacoes: AplicacaoProva[] = [];
-  tiposDisponiveis = ['CN', 'COD', 'HUM', 'MAT', 'GERAL'];
+  tiposDisponiveis = ['CN', 'COD', 'HUM', 'MAT'];
   editingAplicacao: AplicacaoProva | null = null;
   errorMessages: ValidationErrors;
   dataId: number;

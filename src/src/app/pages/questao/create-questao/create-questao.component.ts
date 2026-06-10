@@ -4,7 +4,7 @@ import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
 import * as Editor from 'ckeditor/build/ckeditor';
 import { Router } from '@angular/router';
-import { DIFICULDADE_OPTIONS } from '../shared/questao';
+import { DIFICULDADE_OPTIONS, AREA_CONHECIMENTO_OPTIONS } from '../shared/questao';
 
 @Component({
   selector: 'app-create-questao',
@@ -23,18 +23,21 @@ export class CreateQuestaoComponent {
   public Editor = Editor;
   public Editor2 = Editor;
   dificuldadeOptions = DIFICULDADE_OPTIONS;
+  areaConhecimentoOptions = AREA_CONHECIMENTO_OPTIONS;
 
   questaoForm = this.fb.group({
     nome: ['', Validators.required],
     descricao: ['', Validators.required],
     idProva: [null, Validators.required],
     dificuldade: [null],
+    areaConhecimento: [null],
   });
 
   get nome() { return this.questaoForm.get('nome'); }
   get descricao() { return this.questaoForm.get('descricao'); }
   get idProva() { return this.questaoForm.get('idProva'); }
   get dificuldade() { return this.questaoForm.get('dificuldade'); }
+  get areaConhecimento() { return this.questaoForm.get('areaConhecimento'); }
 
   toggleSubmit() {
     if (this.loading === true) {

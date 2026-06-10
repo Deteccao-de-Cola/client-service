@@ -11,7 +11,7 @@ export interface Prova {
 export interface AplicacaoProva {
   id: number;
   idProva: number;
-  tipo: 'CN' | 'COD' | 'HUM' | 'MAT' | 'GERAL';
+  tipo: 'CN' | 'COD' | 'HUM' | 'MAT';
   dataHoraInicio: string;
   dataHoraFim: string;
   titulo?: string;

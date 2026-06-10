@@ -113,13 +113,16 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'api/detection/damerau-levenshtein',{params: {examId: examId, jaccardIndex: jaccardIndex}});
   }
 
-  generateUnifiedReport(examId, jaccardIndex, metric: 'jaccard' | 'dl' | 'both' | 'kmeans' = 'both'): Observable<any> {
-    return this.http.get<any>(this.API_URL + 'api/detection/comparison', {
-      params: {
-        examId: examId,
-        jaccardIndex: jaccardIndex,
-        metric: metric
-      }
+  generateUnifiedReport(examId, jaccardIndex, metric: 'jaccard' | 'dl' | 'both' | 'kmeans' = 'both', force = false): Observable<any> {
+    const params: any = { examId, jaccardIndex, metric };
+    if (force) params.force = 1;
+    return this.http.get<any>(this.API_URL + 'api/detection/comparison', { params });
+  }
+
+  importarCSV(formData: FormData): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'api/detection/importar-csv', formData, {
+      reportProgress: true,
+      observe: 'events',
     });
   }
 }

@@ -21,8 +21,9 @@
         </div>
       </div>
       <div class="card-body">
-        <app-selectable-questao-list         
-          [itemSelectedList]="itemSelectedList" 
+        <app-selectable-questao-list
+          [itemSelectedList]="itemSelectedList"
+          [areaConhecimento]="areaConhecimento"
           (selectedListEmitter)="updateSelectedQuestions($event)">
         </app-selectable-questao-list>
       </div>

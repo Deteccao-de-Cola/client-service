@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ProvaService } from '../../prova/shared/prova.service';
 import { ActivatedRoute } from '@angular/router';
-import { DomSanitizer } from '@angular/platform-browser';
 import { environment } from 'src/environments/environment';
 import { Chart, registerables } from 'chart.js';
 Chart.register(...registerables);
@@ -17,7 +16,7 @@ export class JaccardChartComponent implements OnInit {
   expandedRow: any = null;
   jaccardChart: Chart | null = null;
   dlChart: Chart | null = null;
-  levChart: Chart | null = null;
+  hammingChart: Chart | null = null;
   scatterJaccardDLChart: Chart | null = null;
   rankingSuspeitosChart: Chart | null = null;
   deliveryTimeChart: Chart | null = null;
@@ -39,13 +38,12 @@ export class JaccardChartComponent implements OnInit {
 
   constructor(
     private provaService: ProvaService,
-    private route: ActivatedRoute,
-    private sanitizer: DomSanitizer
+    private route: ActivatedRoute
   ) {}
 
   chart: any;
   comparisons: any;
-  storage_url = environment.DETECTION_STORAGE_URL
+  storage_url = environment.PROXY_HEATMAP_URL
   heatmapImage: string | null = null;
 
   ngOnInit() {
@@ -62,10 +60,14 @@ export class JaccardChartComponent implements OnInit {
     })
   }
 
-  private loadDataUnified() {
+  recalculate() {
+    this.loadDataUnified(true);
+  }
+
+  private loadDataUnified(force = false) {
     this.loading = true;
     this.apiError = null;
-    this.provaService.generateUnifiedReport(this.dataId, 0.2, 'both').subscribe({
+    this.provaService.generateUnifiedReport(this.dataId, 0.2, 'both', force).subscribe({
       next: (data) => {
         if (!data) {
           this.apiError = 'Nenhum dado retornado pela API.';
@@ -95,7 +97,7 @@ export class JaccardChartComponent implements OnInit {
           try {
             this.generateJaccardChart();
             this.generateDLChart();
-            this.generateLevChart(data.comparison_matrix ?? []);
+            this.generateHammingChart(data.comparison_matrix ?? []);
             this.generateScatterJaccardDL(data.comparison_matrix ?? []);
             this.generateRankingSuspeitos(data.comparison_matrix ?? []);
             this.generateDeliveryTimeChart(data.comparison_matrix ?? []);
@@ -116,17 +118,17 @@ export class JaccardChartComponent implements OnInit {
     })
   }
 
-  private generateLevChart(matrix: any[]) {
-    const chartData = this.categorizeSimilarities(matrix, 'lev_similarity');
+  private generateHammingChart(matrix: any[]) {
+    const chartData = this.categorizeSimilarities(matrix, 'hamming_similarity');
 
-    const canvas = document.getElementById('levDistributionChart') as HTMLCanvasElement;
+    const canvas = document.getElementById('hammingDistributionChart') as HTMLCanvasElement;
     if (!canvas) return;
 
-    if (this.levChart) {
-      this.levChart.destroy();
+    if (this.hammingChart) {
+      this.hammingChart.destroy();
     }
 
-    this.levChart = new Chart(canvas, {
+    this.hammingChart = new Chart(canvas, {
       type: 'bar',
       data: {
         labels: chartData.labels,
@@ -144,7 +146,7 @@ export class JaccardChartComponent implements OnInit {
         plugins: {
           title: {
             display: true,
-            text: 'Distribuição da Similaridade Levenshtein (K-Means)',
+            text: 'Distribuição da Similaridade Hamming',
             font: { size: 16, weight: 'bold' }
           },
           legend: { display: false }
@@ -338,7 +340,7 @@ export class JaccardChartComponent implements OnInit {
     if (!canvas || !scatterData.length) return;
     if (this.scatterTimeDiffJaccardChart) this.scatterTimeDiffJaccardChart.destroy();
 
-    const points = scatterData.map(d => ({
+    const points = scatterData.filter((x) => { return x.avg_diff < 1000 && x.jaccard_index > 0.7 }).map(d => ({
       x: d.avg_diff,
       y: d.jaccard_index,
       label: `U${d.user} × U${d.compared_with}`
@@ -386,7 +388,7 @@ export class JaccardChartComponent implements OnInit {
             beginAtZero: true
           },
           y: {
-            min: 0, max: 1,
+            min: 0.7, max: 1,
             title: { display: true, text: 'Índice de Jaccard', font: { weight: 'bold' } }
           }
         }
@@ -409,7 +411,7 @@ export class JaccardChartComponent implements OnInit {
     // collect all pairs and their diff per module
     const pairDiffs: { pairLabel: string; jaccard: number; diffs: Record<string, number> }[] = [];
 
-    matrix.slice(0, 30).forEach(comp => {
+    matrix.slice(0, 7).forEach(comp => {
       const diffs: Record<string, number> = {};
       comp.user_aplicacoes?.forEach((ua: any) => {
         const ca = comp.compared_aplicacoes?.find((c: any) => c.tipoProva === ua.tipoProva);
@@ -442,7 +444,7 @@ export class JaccardChartComponent implements OnInit {
         plugins: {
           title: {
             display: true,
-            text: 'Diferença de Horário de Entrega por Par — Top 30 Suspeitos (minutos)',
+            text: 'Diferença de Horário de Entrega por Par — Top 7 Suspeitos (minutos)',
             font: { size: 15, weight: 'bold' }
           },
           tooltip: {

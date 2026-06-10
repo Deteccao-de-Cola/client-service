@@ -70,14 +70,6 @@
 </div>
 <br>
 
-<div class="text-center" *ngIf="prova">
-  <a
-    routerLink="/prova/select/questao/{{ prova.id }}"
-    class="btn btn-lg btn-outline btn-outline-success">
-    <span class="fa fa-pencil-alt"></span> Montar Prova
-  </a>
-</div>
-
 <div class="card bg-secondary shadow mt-4" *ngIf="prova">
   <div class="card-header bg-white border-0">
     <h3 class="mb-0">Aplicações</h3>
@@ -98,7 +90,13 @@
           <td><span class="badge badge-primary">{{ ap.tipo }}</span></td>
           <td>{{ ap.dataHoraInicio }}</td>
           <td>{{ ap.dataHoraFim }}</td>
-          <td>
+          <td class="text-right">
+            <a
+              [routerLink]="['/prova/select/questao', prova.id]"
+              [queryParams]="{ areaConhecimento: ap.tipo }"
+              class="btn btn-sm btn-outline-success mr-1">
+              <i class="fa fa-pencil-alt"></i> Montar Aplicação
+            </a>
             <button class="btn btn-sm btn-outline-primary mr-1" (click)="editAplicacao(ap)">
               <i class="fa fa-pencil-alt"></i>
             </button>

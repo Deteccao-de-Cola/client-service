@@ -69,6 +69,13 @@ export const ROUTES: RouteInfo[] = [
     permission: 'read prova'
   },
   {
+    path: '/prova/import',
+    title: 'Importar Provas',
+    icon: 'fas fa-file-upload text-grey',
+    class: '',
+    permission: 'create prova'
+  },
+  {
     path: '/prova/list-contests',
     title: 'Provas disponíveis',
     icon: 'fa fa-calendar text-grey',

@@ -18,7 +18,8 @@ export class GetSolvedByTrainComponent {
   state: boolean[] = [];
   correctAnswer: string[] = [];
   userChoices: string[] = [];
-  dataId: number;
+  idAplicacao: number;
+  idProva: number;
   totalQuestions: number;
   graphLoaded = false;
   contestResults: any;
@@ -31,12 +32,13 @@ export class GetSolvedByTrainComponent {
   ) {}
 
   ngOnInit() {
-    this.dataId = Number(this.route.snapshot.paramMap.get('idProva'));
-    
-    this.provaService.getQuestionIdsFromContest(this.dataId).subscribe((resp) => {
+    this.idAplicacao = Number(this.route.snapshot.paramMap.get('idAplicacao'));
+    this.idProva = Number(this.route.snapshot.queryParamMap.get('idProva'));
+
+    this.provaService.getQuestionIdsFromContest(this.idProva).subscribe((resp) => {
       const questionIds = resp['data'].map((x) => x.id);
 
-      this.questaoService.getQuestionListByUserResponse(questionIds, this.dataId).subscribe((subResp) => {
+      this.questaoService.getQuestionListByUserResponse(questionIds, this.idProva).subscribe((subResp) => {
 
         if (subResp['error'] && subResp['error'] !== "") {
           Swal.fire({
@@ -58,7 +60,7 @@ export class GetSolvedByTrainComponent {
       });
     });
 
-    this.provaService.getResults(this.dataId).subscribe((resp) => {
+    this.provaService.getResults(this.idAplicacao).subscribe((resp) => {
       this.contestResults = resp['data'];
       
       if (resp['data']) {

@@ -10,10 +10,11 @@ import { SolveContestComponent } from './solve-contest/solve-contest.component';
 import { SolvedContestsComponent } from './solved-contests/solved-contests.component';
 import { GetSolvedByTrainComponent } from './contest-user-status/get-solved-by-train.component';
 import { DashboardProvaComponent } from './dashboard-prova/dashboard-prova.component';
+import { ImportProvaComponent } from './import-prova/import-prova.component';
 
 const routes: Routes = [
   {
-    path : '',
+    path: '',
     component: ListProvaComponent
   },
   {
@@ -37,6 +38,11 @@ const routes: Routes = [
     data: {animtion: 'openClosePage'}
   },
   {
+    path: 'import',
+    component: ImportProvaComponent,
+    data: {animtion: 'openClosePage'}
+  },
+  {
     path : 'list-contests',
     component: ContestListComponent,
     data: {animtion: 'openClosePage'}
@@ -52,7 +58,7 @@ const routes: Routes = [
     data: {animtion: 'openClosePage'}
   },
   {
-    path : 'solved/:idProva',
+    path : 'solved/:idAplicacao',
     component: GetSolvedByTrainComponent,
     data: {animtion: 'openClosePage'}
   },

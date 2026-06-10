@@ -3,7 +3,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
 import { convertInitData } from 'src/app/shared/utils';
-import { Questao, DIFICULDADE_OPTIONS } from '../shared/questao';
+import { Questao, DIFICULDADE_OPTIONS, AREA_CONHECIMENTO_OPTIONS } from '../shared/questao';
 import { QuestaoService } from '../shared/questao.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as Editor from 'ckeditor/build/ckeditor';
@@ -35,18 +35,21 @@ export class UpdateQuestaoComponent {
   tCorrection: string | undefined;
   loadingCorrectionSelection = false;
   dificuldadeOptions = DIFICULDADE_OPTIONS;
+  areaConhecimentoOptions = AREA_CONHECIMENTO_OPTIONS;
 
   questaoForm = this.fb.group({
-    nome: ['', Validators.required],
-    descricao: [''],
-    idProva: [null, Validators.required],
+    nome: ['', [Validators.required, Validators.maxLength(255)]],
+    descricao: ['', Validators.required],
+    idProva: [null],
     dificuldade: [null],
+    areaConhecimento: [null],
   });
 
   get nome() { return this.questaoForm.get('nome'); }
   get descricao() { return this.questaoForm.get('descricao'); }
   get idProva() { return this.questaoForm.get('idProva'); }
   get dificuldade() { return this.questaoForm.get('dificuldade'); }
+  get areaConhecimento() { return this.questaoForm.get('areaConhecimento'); }
 
   selectedAlternativa(idAlternativa: number) {
     this.baseService.updateItem('alternativas', idAlternativa, { alternativaCorreta: true }).subscribe();

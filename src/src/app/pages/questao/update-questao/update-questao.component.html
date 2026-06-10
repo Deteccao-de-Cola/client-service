@@ -38,7 +38,20 @@
                 <small *ngIf="nome.errors?.required">Nome da questão é obrigatório.</small>
               </div>
             </div>
-            <div class="form-group col-md-4">
+            <div class="form-group col-md-2">
+              <label for="areaConhecimento">Área de Conhecimento</label>
+              <select
+                class="form-control"
+                id="areaConhecimento"
+                formControlName="areaConhecimento"
+              >
+                <option [ngValue]="null">Selecione</option>
+                <option *ngFor="let option of areaConhecimentoOptions" [value]="option.value">
+                  {{ option.value }}
+                </option>
+              </select>
+            </div>
+            <div class="form-group col-md-2">
               <label for="dificuldade">Dificuldade</label>
               <select
                 class="form-control"

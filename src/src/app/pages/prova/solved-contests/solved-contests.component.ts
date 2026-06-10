@@ -33,7 +33,7 @@ export class SolvedContestsComponent extends DynamicTableComponent {
   }
 
   
-  customId = "idProva";
+  customId = "idAplicacao";
   searchable = ["titulo"];
   tableName = "Provas";
   filter = [];

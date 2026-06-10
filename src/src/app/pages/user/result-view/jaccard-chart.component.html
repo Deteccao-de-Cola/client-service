@@ -3,13 +3,19 @@
   <!-- Dados da Prova -->
   <div *ngIf="loading" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; ">
     <h1 class="text-muted mr-4">
-      Realizando comparações 
+      Realizando comparações
     </h1>
     <app-loader></app-loader>
   </div>
-  
+
   <div *ngIf="apiError" class="alert alert-danger mt-3">
     {{ apiError }}
+  </div>
+
+  <div class="d-flex justify-content-end mb-3" *ngIf="dataLoaded && !loading">
+    <button class="btn btn-outline-secondary btn-sm" (click)="recalculate()" [disabled]="loading">
+      Recalcular análise
+    </button>
   </div>
 
   <div class="prova-info card mb-4" *ngIf="dataLoaded && ProvaData?.length">
@@ -81,9 +87,9 @@
     </div> -->
 
     <div *ngIf="dataLoaded">
-      <h2>Similaridade Levenshtein (K-Means)</h2>
+      <h2>Similaridade Hamming</h2>
       <div class="chart-container mb-4" style="position: relative; height: 80vh;">
-        <canvas id="levDistributionChart"></canvas>
+        <canvas id="hammingDistributionChart"></canvas>
       </div>
     </div>
 
@@ -196,7 +202,7 @@
           <ng-container *ngIf="!hasTimeData">
             <th ngbTooltip="Data de finalização de cada aplicação por tipo de prova (Usuário / Comparado)" container="body">Aplicações</th>
           </ng-container>
-          <th ngbTooltip="Similaridade de Levenshtein entre as sequências de respostas de pares no mesmo cluster K-Means (0 = totalmente diferente, 1 = idêntico)" container="body">Levenshtein (K-Means)</th>
+          <th ngbTooltip="Similaridade de Hamming entre as sequências de respostas (0 = totalmente diferente, 1 = idêntico)" container="body">Hamming</th>
           <th ngbTooltip="Barra visual do Índice de Jaccard em porcentagem" container="body">Similaridade</th>
         </tr>
       </thead>
@@ -220,7 +226,7 @@
                 <small><strong>C:</strong> {{ formatAplicacoes(comp.compared_aplicacoes) }}</small>
               </td>
             </ng-container>
-            <td>{{ comp.lev_similarity?.toFixed(4) ?? 'N/A' }}</td>
+            <td>{{ comp.hamming_similarity?.toFixed(4) ?? 'N/A' }}</td>
             <td>
               <div class="progress">
                 <div class="progress-bar"

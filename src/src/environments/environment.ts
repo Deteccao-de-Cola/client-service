@@ -7,7 +7,8 @@ export const environment = {
 
   API_URL: 'http://localhost:8090/',
   DETECTION_STORAGE_URL: 'http://localhost:8000/public/',
-  
+  PROXY_HEATMAP_URL: 'http://localhost:8090/proxy/heatmap/',
+
 };
 
 /*

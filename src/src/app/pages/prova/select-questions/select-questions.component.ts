@@ -18,6 +18,7 @@ export class SelectQuestionsComponent {
   ) {}
   
   dataId: number;
+  areaConhecimento: string | null = null;
   form!: FormGroup;
   loading = false;
   disabled = false;
@@ -41,8 +42,8 @@ export class SelectQuestionsComponent {
 
   ngOnInit() {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
-    console.log(this.dataId);
-    
+    this.areaConhecimento = this.route.snapshot.queryParamMap.get('areaConhecimento');
+
     this.provaService.getDataById(this.dataId).subscribe((resp) => {
       this.getData(resp['data']);
     });

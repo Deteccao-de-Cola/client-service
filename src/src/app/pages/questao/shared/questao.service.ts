@@ -14,10 +14,14 @@ export class QuestaoService {
   listAll(endpoint: string, page: number, query: string, fieldName: string, filters?: any): Observable<any> {
     let params = new HttpParams()
       .set('page', page.toString())
-      .set('nome', query || ''); 
-      
+      .set('nome', query || '');
+
     if (filters?.idProva) {
       params = params.set('idProva', filters.idProva);
+    }
+
+    if (filters?.areaConhecimento) {
+      params = params.set('areaConhecimento', filters.areaConhecimento);
     }
 
     return this.http.get<any>(this.API_URL + 'questoes', { params });
