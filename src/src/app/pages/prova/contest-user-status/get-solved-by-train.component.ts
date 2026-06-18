@@ -33,68 +33,59 @@ export class GetSolvedByTrainComponent {
 
   ngOnInit() {
     this.idAplicacao = Number(this.route.snapshot.paramMap.get('idAplicacao'));
-    this.idProva = Number(this.route.snapshot.queryParamMap.get('idProva'));
-
-    this.provaService.getQuestionIdsFromContest(this.idProva).subscribe((resp) => {
-      const questionIds = resp['data'].map((x) => x.id);
-
-      this.questaoService.getQuestionListByUserResponse(questionIds, this.idProva).subscribe((subResp) => {
-
-        if (subResp['error'] && subResp['error'] !== "") {
-          Swal.fire({
-            position: 'center',
-            icon: 'error',
-            title: subResp['error'],
-          }).then(() => {
-            this.router.navigate(['/all-provas']);
-          });
-          return;
-        }
-
-        this.questionList = subResp['data'];
-        this.totalQuestions = this.questionList.length;
-        this.finalResult(subResp);
-        this.generateCorrectAnswers(subResp);
-
-        localStorage.removeItem("train-questions");
-      });
-    });
 
     this.provaService.getResults(this.idAplicacao).subscribe((resp) => {
       this.contestResults = resp['data'];
-      
-      if (resp['data']) {
-        if (resp['data']['stats']) {
-          this.renderResultStats(resp['data']['stats']);
-        }
+      this.idProva = resp['data']['idProva'];
+
+      if (resp['data']?.['stats']) {
+        this.renderResultStats(resp['data']['stats']);
       }
+
+      this.provaService.getQuestionIdsFromContest(this.idProva).subscribe((qResp) => {
+        const questionIds = qResp['data'].map((x) => x.id);
+
+        this.questaoService.getQuestionListByUserResponse(questionIds, this.idAplicacao).subscribe((subResp) => {
+          if (subResp['error'] && subResp['error'] !== "") {
+            Swal.fire({
+              position: 'center',
+              icon: 'error',
+              title: subResp['error'],
+            }).then(() => {
+              this.router.navigate(['/all-provas']);
+            });
+            return;
+          }
+
+          this.questionList = subResp['data'];
+          this.totalQuestions = this.questionList.length;
+          this.finalResult(subResp);
+          this.generateCorrectAnswers(subResp);
+
+          localStorage.removeItem("train-questions");
+        });
+      });
     });
   }
 
   generateCorrectAnswers(resp) {
     for (const question of resp['data']) {
+      const qId = question['id'];
 
-      const correctAlt = question['alternativas']?.find(
-        (x) => x.idAlternativa === question['opcaoCorreta']
-      );
-      
+      const correctAlt = question['alternativas']?.find((x) => x.alternativaCorreta);
       if (correctAlt) {
-        this.correctAnswer[question['idQuestao']] = correctAlt['descricao'];
+        this.correctAnswer[qId] = correctAlt['descricao'];
       }
 
-      // Find user's chosen answer
-      if (question['responde'] && question['responde'][0]) {
+      if (question['responde']?.[0]) {
         const userAlt = question['alternativas']?.find(
-          (x) => x.idAlternativa === question['responde'][0]['resposta']
+          (x) => x.id === question['responde'][0]['resposta']
         );
-        
         if (userAlt) {
-          this.userChoices[question['idQuestao']] = userAlt['descricao'];
+          this.userChoices[qId] = userAlt['descricao'];
         }
       }
     }
-    console.log('Correct answers:', this.correctAnswer);
-    console.log('User choices:', this.userChoices);
   }
 
   calculateStudentMark(resp) {
@@ -151,6 +142,11 @@ export class GetSolvedByTrainComponent {
 
       console.log(`Statistics: ${correct}/${total} correct answers`);
     }
+  }
+
+  isAnswerCorrect(item: any): boolean {
+    const chosen = item.responde?.[0]?.resposta;
+    return item.alternativas?.find((a) => a.id === chosen)?.alternativaCorreta ?? false;
   }
 
   getPercentages(data) {

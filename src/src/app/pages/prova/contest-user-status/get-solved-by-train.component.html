@@ -24,48 +24,43 @@
                   <input
                     disabled
                     class="form-check-input"
-                    [attr.checked]="((item.responde && item.responde[0] !== undefined) && item.responde?.[0]?.resposta === itemAlternativa.id) ? true : null"   type="radio"
+                    [attr.checked]="item.responde?.[0]?.resposta === itemAlternativa.id ? true : null"
+                    type="radio"
                   />
-                  <label 
-                    [class.correctAnswer]="item.opcaoCorreta === itemAlternativa.id"
-                    [class.wrongAnswer]="item.responde && item.responde?.[0]?.resposta === itemAlternativa.id && item.opcaoCorreta !== itemAlternativa.id" 
+                  <label
+                    [class.correctAnswer]="itemAlternativa.alternativaCorreta"
+                    [class.wrongAnswer]="item.responde?.[0]?.resposta === itemAlternativa.id && !itemAlternativa.alternativaCorreta"
                     class="form-check-label">
-                    <span [innerHtml]="itemAlternativa.descricao"></span>
-                  </label>
-
-                  <label *ngIf="(!item.responde || item.responde[0]===undefined)"  class="form-check-label">
                     <span [innerHtml]="itemAlternativa.descricao"></span>
                   </label>
                 </div>
               </ng-container>
               <br>
               Respondido em:
-              
-              <span *ngIf="item.responde && item.responde[0]" class="badge badge-light">
+              <span *ngIf="item.responde?.[0]" class="badge badge-light">
                 {{ item.responde[0].dataHoraResposta | date:'dd/MM/yyyy H:mm:ss' }}
               </span>
-              <span *ngIf="!item.responde || !item.responde[0]" class="badge badge-light">Sem resposta</span>
-              <div class="correction" *ngIf="correctAnswer[item.idQuestao]">
+              <span *ngIf="!item.responde?.[0]" class="badge badge-light">Sem resposta</span>
+
+              <div class="correction" *ngIf="correctAnswer[item.id]">
                 <hr>
                 <strong>Alternativa correta:</strong>
                 <div class="mt-2">
                   <span class="badge badge-success">
-                    AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAaaaaa
-                    {{ item | json }}
-                    <span [innerHTML]="correctAnswer[item.opcaoCorreta]"></span>
+                    <span [innerHTML]="correctAnswer[item.id]"></span>
                   </span>
                 </div>
               </div>
-              
-              <div class="correction" *ngIf="userChoices[item.idQuestao]">
+
+              <div class="correction" *ngIf="userChoices[item.id]">
                 <hr>
                 <strong>Sua resposta:</strong>
                 <div class="mt-2">
-                  <span 
-                    class="badge" 
-                    [class.badge-success]="item.responde && item.responde[0]?.resposta === item.opcaoCorreta"
-                    [class.badge-danger]="item.responde && item.responde[0]?.resposta !== item.opcaoCorreta">
-                    <span [innerHTML]="userChoices[item.idQuestao]"></span>
+                  <span
+                    class="badge"
+                    [class.badge-success]="isAnswerCorrect(item)"
+                    [class.badge-danger]="!isAnswerCorrect(item)">
+                    <span [innerHTML]="userChoices[item.id]"></span>
                   </span>
                 </div>
               </div>
