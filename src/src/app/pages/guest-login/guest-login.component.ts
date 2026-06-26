@@ -15,12 +15,18 @@ export class GuestLoginComponent implements OnInit {
   disabled = false;
 
   guestForm = this.fb.group({
-    name: ['', Validators.compose([Validators.required, Validators.maxLength(255)])],
-    cpf:  [''],
+    name:        ['', Validators.compose([Validators.required, Validators.maxLength(255)])],
+    cpf:         [''],
+    consentimento: [false, Validators.requiredTrue],
   });
 
-  get name() { return this.guestForm.get('name'); }
-  get cpf()  { return this.guestForm.get('cpf'); }
+  get name()          { return this.guestForm.get('name'); }
+  get cpf()           { return this.guestForm.get('cpf'); }
+  get consentimento() { return this.guestForm.get('consentimento'); }
+
+  modalAberto = false;
+  abrirTermos(event: Event) { event.preventDefault(); this.modalAberto = true; }
+  fecharTermos()             { this.modalAberto = false; }
 
   constructor(
     private fb: FormBuilder,
