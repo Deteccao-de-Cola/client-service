@@ -50,30 +50,26 @@ export class RegisterComponent implements OnInit {
   }
 
   onSubmit(): void {
-    if(!this.registerForm.valid) return;
+    if(!this.registerForm.valid || this.loading) return;
     this.loading = true;
     this.disabled = true;
 
-    this.authService.register(this.registerForm.value).subscribe(
-      (resp) => {
+    this.authService.register(this.registerForm.value).subscribe({
+      next: (resp) => {
         Swal.fire({
           position: 'center',
           icon: 'info',
           title: '<h4>Conta não validada, por favor checar seu email para confirmação!</h4> ou <br><br> <div class="text-center"> <a class="btn btn-primary" href="/resend-account-confirm"> Enviar novo email ',
           showConfirmButton: true,
-        }).then(function(isConfirm){
-          if (isConfirm) {  
-            console.log(resp)
-            this.router.navigate(['resend-account-confirm']);
-          }
-        })
+        }).then(() => {
+          this.router.navigate(['resend-account-confirm']);
+        });
       },
-      (error) => {
-        console.log(error.message)
-
+      error: (error) => {
+        console.log(error.message);
         this.loading = false;
         this.disabled = false;
       }
-    )
+    })
   }
 }
