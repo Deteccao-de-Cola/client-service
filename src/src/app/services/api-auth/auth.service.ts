@@ -46,4 +46,10 @@ export class AuthService {
     );
   }
 
+  guestLogin(formData: any): Observable<any> {
+    return this.http.post<any>(this.API_URL + 'guest-login', formData, { observe: 'body' }).pipe(
+      catchError(this.httpErrorHandler.handleError)
+    );
+  }
+
 }

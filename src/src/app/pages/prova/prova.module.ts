@@ -31,6 +31,7 @@ import { GetSolvedByTrainComponent } from './contest-user-status/get-solved-by-t
 import { ContestUserStatusComponent } from './user-status/contest-user-status.component';
 import { DashboardProvaComponent } from './dashboard-prova/dashboard-prova.component';
 import { ImportProvaComponent } from './import-prova/import-prova.component';
+import { SurveyComponent } from './survey/survey.component';
 
 @NgModule({
   declarations: [
@@ -49,7 +50,8 @@ import { ImportProvaComponent } from './import-prova/import-prova.component';
     GetSolvedByTrainComponent,
     ContestUserStatusComponent,
     DashboardProvaComponent,
-    ImportProvaComponent
+    ImportProvaComponent,
+    SurveyComponent,
   ],
   imports: [
     ProvaRoutingModule,

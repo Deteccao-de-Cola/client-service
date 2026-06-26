@@ -11,6 +11,7 @@ import { SolvedContestsComponent } from './solved-contests/solved-contests.compo
 import { GetSolvedByTrainComponent } from './contest-user-status/get-solved-by-train.component';
 import { DashboardProvaComponent } from './dashboard-prova/dashboard-prova.component';
 import { ImportProvaComponent } from './import-prova/import-prova.component';
+import { SurveyComponent } from './survey/survey.component';
 
 const routes: Routes = [
   {
@@ -62,8 +63,11 @@ const routes: Routes = [
     component: GetSolvedByTrainComponent,
     data: {animtion: 'openClosePage'}
   },
-  
-  
+  {
+    path : 'survey/:idAplicacao',
+    component: SurveyComponent,
+    data: {animtion: 'openClosePage'}
+  },
 ];
 
 @NgModule({
