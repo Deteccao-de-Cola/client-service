@@ -89,7 +89,7 @@ export class DashboardProvaComponent implements OnInit {
     });
   }
 
-  private rolesChart: Chart;
+  private rolesChart: Chart<'doughnut', number[], string>;
 
   renderRolesChart(data: { role: string; total: number }[]) {
     if (this.rolesChart) {
