@@ -96,7 +96,7 @@ export class DashboardProvaComponent implements OnInit {
       this.rolesChart.destroy();
     }
     this.rolesChart = new Chart('rolesChart', {
-      type: 'bar',
+      type: 'doughnut',
       data: {
         labels: data.map(d => d.role),
         datasets: [{
@@ -109,10 +109,7 @@ export class DashboardProvaComponent implements OnInit {
       },
       options: {
         responsive: true,
-        plugins: { legend: { display: false } },
-        scales: {
-          y: { beginAtZero: true, ticks: { stepSize: 1 } }
-        }
+        plugins: { legend: { position: 'bottom' } },
       }
     });
   }
