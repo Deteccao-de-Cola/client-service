@@ -463,6 +463,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
   }
 
   getUnansweredCount(): number {
-    return this.questionList.filter(q => q.resposta === null).length;
+    return this.questionList.filter(q => q.resposta == null).length;
   }
 }

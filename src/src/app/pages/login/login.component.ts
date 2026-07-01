@@ -21,12 +21,14 @@ export class LoginComponent implements OnInit {
   loginForms = this.fb.group({
     email: ['', { validators: Validators.compose([Validators.required, Validators.email]), updateOn: 'blur' }],
     password: ['', Validators.compose([Validators.required, Validators.minLength(6)])],
+    remember: [false],
   }
     //IN near future implement password strnght metter (;
   );
 
   get email() { return this.loginForms.get('email'); }
   get password() { return this.loginForms.get('password'); }
+  get remember() { return this.loginForms.get('remember'); }
 
   headers = []
   ngOnInit() {

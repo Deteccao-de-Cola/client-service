@@ -167,15 +167,15 @@
               <span
                 class="badge badge-question p-2 m-1"
                 [ngClass]="{
-                  'badge-success': item['resposta'] !== null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao']),
-                  'badge-light': item['resposta'] === null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao']),
+                  'badge-success': item['resposta'] != null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao']),
+                  'badge-light': item['resposta'] == null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao']),
                   'badge-info': (item['idQuestao'] || item['id']) === (currentQuestion['id'] || currentQuestion['idQuestao'])
                 }"
               >
                 {{ item["idQuestao"] || item["id"] }}
-                <i 
-                  class="fas fa-check-circle ml-1" 
-                  *ngIf="item['resposta'] !== null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao'])"
+                <i
+                  class="fas fa-check-circle ml-1"
+                  *ngIf="item['resposta'] != null && (item['idQuestao'] || item['id']) !== (currentQuestion['id'] || currentQuestion['idQuestao'])"
                 ></i>
               </span>
             </a>
