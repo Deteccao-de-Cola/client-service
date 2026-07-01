@@ -91,12 +91,13 @@ export class GetSolvedByTrainComponent {
   calculateStudentMark(resp) {
     const totalCorretas = resp['data']
       .map((x) => {
-        const hasResponse = x['responde'] && x['responde'][0] !== undefined;
-        const isCorrect = hasResponse && x['opcaoCorreta'] === x['responde'][0]['resposta'];
+        const chosen = x['responde']?.[0]?.resposta;
+        const isCorrect = chosen != null &&
+          x['alternativas']?.find((a) => a.id === chosen)?.alternativaCorreta;
         return isCorrect ? 1 : 0;
       })
       .reduce((partialSum, a) => partialSum + a, 0);
-    
+
     const total = resp['data'].length;
     return [totalCorretas, total];
   }
