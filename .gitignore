@@ -32,6 +32,9 @@ front/.angular/config.json
 front/.env
 front/.env.*
 
+# Documentação gerada (compodoc)
+src/documentation/
+
 # IDEs e sistema operacional
 *.log
 *.swp

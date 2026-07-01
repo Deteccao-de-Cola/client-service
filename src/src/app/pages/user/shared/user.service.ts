@@ -86,4 +86,7 @@ export class UsersService {
   getUsersPerRole(): Observable<any> {
     return this.http.get<any>(this.API_URL + 'roles/users-per-role');
   }
+  getQuestionsPerArea(): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'questoes/stats/per-area');
+  }
 }

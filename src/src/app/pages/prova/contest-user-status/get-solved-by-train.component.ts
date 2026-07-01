@@ -89,33 +89,35 @@ export class GetSolvedByTrainComponent {
   }
 
   calculateStudentMark(resp) {
-    const totalCorretas = resp['data']
-      .map((x) => {
-        const chosen = x['responde']?.[0]?.resposta;
-        const isCorrect = chosen != null &&
-          x['alternativas']?.find((a) => a.id === chosen)?.alternativaCorreta;
-        return isCorrect ? 1 : 0;
-      })
-      .reduce((partialSum, a) => partialSum + a, 0);
-
+    let correct = 0, incorrect = 0, unanswered = 0;
+    for (const x of resp['data']) {
+      const chosen = x['responde']?.[0]?.resposta;
+      if (chosen == null) {
+        unanswered++;
+      } else if (x['alternativas']?.find((a) => a.id === chosen)?.alternativaCorreta) {
+        correct++;
+      } else {
+        incorrect++;
+      }
+    }
     const total = resp['data'].length;
-    return [totalCorretas, total];
+    return [correct, incorrect, unanswered, total];
   }
 
   finalResult(resp) {
-    const [correct, total] = this.calculateStudentMark(resp);
-    const incorrect = total - correct;
+    const [correct, incorrect, unanswered, total] = this.calculateStudentMark(resp);
 
     new Chart('resultChart', {
       type: 'doughnut',
       data: {
-        labels: ['Certas', 'Erradas'],
+        labels: ['Certas', 'Erradas', 'Não respondidas'],
         datasets: [{
           label: 'Resultado',
-          data: [correct, incorrect],
+          data: [correct, incorrect, unanswered],
           backgroundColor: [
             'rgb(75, 192, 192)',
             'rgb(255, 36, 0)',
+            'rgb(180, 180, 180)',
           ],
           borderWidth: 0,
         }]
@@ -123,9 +125,7 @@ export class GetSolvedByTrainComponent {
       options: {
         responsive: true,
         plugins: {
-          legend: {
-            position: 'top',
-          },
+          legend: { position: 'top' },
           title: {
             display: true,
             text: `Total: ${correct}/${total} questões corretas`

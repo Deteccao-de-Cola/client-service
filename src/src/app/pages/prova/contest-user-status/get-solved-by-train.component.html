@@ -1,8 +1,7 @@
-<div class="row mt--9 mb-3 g-3">
-
+<div class="row mt--9 mb-3 g-3 container mx-auto">
   <!-- Resultado Final: topo no mobile, coluna direita no desktop -->
   <div class="col-12 col-lg-3 order-lg-last">
-    <div class="sticky-lg-top" style="top: 1rem;">
+    <div class="sticky-lg-top" style="top: 1rem">
       <div class="card">
         <div class="card-body">
           <h4 class="text-center text-muted mb-3">Resultado Final:</h4>
@@ -25,8 +24,14 @@
     </div>
 
     <app-collapse-accordion [name]="'Correções'" *ngIf="questionList">
-      <ng-container *ngFor="let item of questionList; let i = index;">
-        <app-collapse-item [item]="item" [name]="'Questão #' + (i+1) + ' > ' + (item.nome || 'Sem título') | TrucanteString:[70, '...']">
+      <ng-container *ngFor="let item of questionList; let i = index">
+        <app-collapse-item
+          [item]="item"
+          [name]="
+            'Questão #' + (i + 1) + ' > ' + (item.nome || 'Sem título')
+              | TrucanteString: [70, '...']
+          "
+        >
           <strong><h4>Questão:</h4></strong>
           <div [innerHTML]="item.nome || item.descricao"></div>
           <div class="mt-4">
@@ -36,26 +41,38 @@
                 <input
                   disabled
                   class="form-check-input"
-                  [attr.checked]="item.responde?.[0]?.resposta === itemAlternativa.id ? true : null"
+                  [attr.checked]="
+                    item.responde?.[0]?.resposta === itemAlternativa.id
+                      ? true
+                      : null
+                  "
                   type="radio"
                 />
                 <label
                   [class.correctAnswer]="itemAlternativa.alternativaCorreta"
-                  [class.wrongAnswer]="item.responde?.[0]?.resposta === itemAlternativa.id && !itemAlternativa.alternativaCorreta"
-                  class="form-check-label">
+                  [class.wrongAnswer]="
+                    item.responde?.[0]?.resposta === itemAlternativa.id &&
+                    !itemAlternativa.alternativaCorreta
+                  "
+                  class="form-check-label"
+                >
                   <span [innerHtml]="itemAlternativa.descricao"></span>
                 </label>
               </div>
             </ng-container>
-            <br>
+            <br />
             Respondido em:
             <span *ngIf="item.responde?.[0]" class="badge badge-light">
-              {{ item.responde[0].dataHoraResposta | date:'dd/MM/yyyy H:mm:ss' }}
+              {{
+                item.responde[0].dataHoraResposta | date: "dd/MM/yyyy H:mm:ss"
+              }}
             </span>
-            <span *ngIf="!item.responde?.[0]" class="badge badge-light">Sem resposta</span>
+            <span *ngIf="!item.responde?.[0]" class="badge badge-light"
+              >Sem resposta</span
+            >
 
             <div class="correction" *ngIf="correctAnswer[item.id]">
-              <hr>
+              <hr />
               <strong>Alternativa correta:</strong>
               <div class="mt-2">
                 <span class="badge badge-success">
@@ -65,13 +82,14 @@
             </div>
 
             <div class="correction" *ngIf="userChoices[item.id]">
-              <hr>
+              <hr />
               <strong>Sua resposta:</strong>
               <div class="mt-2">
                 <span
                   class="badge"
                   [class.badge-success]="isAnswerCorrect(item)"
-                  [class.badge-danger]="!isAnswerCorrect(item)">
+                  [class.badge-danger]="!isAnswerCorrect(item)"
+                >
                   <span [innerHTML]="userChoices[item.id]"></span>
                 </span>
               </div>
@@ -87,5 +105,4 @@
       </div>
     </div>
   </div>
-
 </div>

@@ -1,5 +1,5 @@
 <div class="header pb-6 mt--9 ">
-  <div class="">
+  <div class="container-lg">
     <div class="header-body">
       <div class="row align-items-center">
         <div class="col-lg-6">
@@ -22,7 +22,7 @@
   </div>
 </div>
 
-<div class="row mt--6" *ngIf="currentQuestion">
+<div class="container-lg"><div class="row mt--6" *ngIf="currentQuestion">
   <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12">
     <div class="card bg-secondary shadow">
       <div class="card-header bg-white border-0">
@@ -81,11 +81,10 @@
               <div class="form-check mb-3 alternative-item" [class.selected]="opcao.id === idQuestao.value">
                 <input
                   class="form-check-input"
-                  [attr.checked]="opcao.id === idQuestao.value ? true : null"
                   formControlName="idQuestao"
                   type="radio"
                   id="alternativa{{ opcao.id }}"
-                  value="{{ opcao.id }}"
+                  [value]="opcao.id"
                 />
                 <label class="form-check-label w-100" for="alternativa{{ opcao.id }}">
                   <div class="alternative-content">
@@ -121,12 +120,21 @@
         <div class="d-flex justify-content-between align-items-center">
           
           <div>
-            <button 
+            <button
               class="btn btn-success"
               (click)="nextInQueue()"
-              *ngIf="currentQuestionCounter < totalQuestions"
+              *ngIf="currentQuestion?.id !== questionList[questionList.length - 1]?.idQuestao"
             >
               Próxima <i class="fas fa-arrow-right"></i>
+            </button>
+            <button
+              class="btn btn-success"
+              (click)="confirmEndAttempt()"
+              *ngIf="currentQuestion?.id === questionList[questionList.length - 1]?.idQuestao"
+              [disabled]="submittingProva"
+            >
+              <i class="fas" [ngClass]="submittingProva ? 'fa-spinner fa-spin' : 'fa-check'"></i>
+              {{ submittingProva ? 'Finalizando...' : 'Finalizar Prova' }}
             </button>
           </div>
         </div>
@@ -220,5 +228,6 @@
       </div>
     </div>
   </div>
+</div>
 </div>
 

@@ -1,16 +1,18 @@
-<div class="row mt--7 mb-3">
+<div class="row mt--7 mb-3 container mx-auto">
   <div class="col-12">
     <div class="card bg-secondary shadow">
       <div class="card-header bg-white border-0">
         <div class="row justify-content-between align-items-center">
           <div class="col-auto">
-            <h3 class="mb-0 d-inline text-capitalize">{{ nome.value || 'Nova Questão' }}</h3>
+            <h3 class="mb-0 d-inline text-capitalize">
+              {{ nome.value || "Nova Questão" }}
+            </h3>
           </div>
           <div class="col-auto ml-auto">
-            <button 
-              (click)="onSubmit()" 
-              [disabled]="!questaoForm.valid || disabled"  
-              class="btn btn-outline-success" 
+            <button
+              (click)="onSubmit()"
+              [disabled]="!questaoForm.valid || disabled"
+              class="btn btn-outline-success"
               type="submit"
             >
               Salvar <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
@@ -18,23 +20,31 @@
           </div>
         </div>
       </div>
-      
+
       <div class="card-body">
-        <form (ngSubmit)="onSubmit()" [formGroup]="questaoForm" id="questaoForm">
-          
+        <form
+          (ngSubmit)="onSubmit()"
+          [formGroup]="questaoForm"
+          id="questaoForm"
+        >
           <div class="form-row">
             <div class="form-group col-md-12">
               <label for="nome">Nome da Questão *</label>
-              <input 
-                type="text" 
-                class="form-control" 
-                id="nome" 
-                formControlName="nome" 
+              <input
+                type="text"
+                class="form-control"
+                id="nome"
+                formControlName="nome"
                 placeholder="Digite o nome/título da questão"
                 required
+              />
+              <div
+                *ngIf="nome.invalid && (nome.dirty || nome.touched)"
+                class="text-danger mt-1"
               >
-              <div *ngIf="nome.invalid && (nome.dirty || nome.touched)" class="text-danger mt-1">
-                <small *ngIf="nome.errors?.required">Nome da questão é obrigatório.</small>
+                <small *ngIf="nome.errors?.required"
+                  >Nome da questão é obrigatório.</small
+                >
               </div>
             </div>
           </div>
@@ -58,8 +68,13 @@
               <small class="form-text text-muted">
                 Cada questão deve pertencer a uma prova específica
               </small>
-              <div *ngIf="idProva.invalid && (idProva.dirty || idProva.touched)" class="text-danger mt-1">
-                <small *ngIf="idProva.errors?.required">A seleção de uma prova é obrigatória.</small>
+              <div
+                *ngIf="idProva.invalid && (idProva.dirty || idProva.touched)"
+                class="text-danger mt-1"
+              >
+                <small *ngIf="idProva.errors?.required"
+                  >A seleção de uma prova é obrigatória.</small
+                >
               </div>
             </div>
             <div class="form-group col-md-2">
@@ -70,7 +85,10 @@
                 formControlName="areaConhecimento"
               >
                 <option [ngValue]="null">Selecione</option>
-                <option *ngFor="let option of areaConhecimentoOptions" [value]="option.value">
+                <option
+                  *ngFor="let option of areaConhecimentoOptions"
+                  [value]="option.value"
+                >
                   {{ option.value }}
                 </option>
               </select>
@@ -83,34 +101,44 @@
                 formControlName="dificuldade"
               >
                 <option [ngValue]="null">Selecione a dificuldade</option>
-                <option *ngFor="let option of dificuldadeOptions" [value]="option.value">
+                <option
+                  *ngFor="let option of dificuldadeOptions"
+                  [value]="option.value"
+                >
                   {{ option.label }}
                 </option>
               </select>
             </div>
           </div>
 
-          <hr class="my-4">
+          <hr class="my-4" />
 
           <div class="form-row">
             <div class="form-group col-md-12">
               <label for="descricao">Descrição da Questão *</label>
-              <ckeditor 
-                id="editor" 
-                [editor]="Editor" 
-                formControlName="descricao" 
+              <ckeditor
+                id="editor"
+                [editor]="Editor"
+                formControlName="descricao"
                 required
               ></ckeditor>
-              <div *ngIf="descricao.invalid && (descricao.dirty || descricao.touched)" class="text-danger mt-1">
-                <small *ngIf="descricao.errors?.required">Descrição da questão é obrigatória.</small>
+              <div
+                *ngIf="
+                  descricao.invalid && (descricao.dirty || descricao.touched)
+                "
+                class="text-danger mt-1"
+              >
+                <small *ngIf="descricao.errors?.required"
+                  >Descrição da questão é obrigatória.</small
+                >
               </div>
             </div>
           </div>
 
           <div class="alert alert-info" role="alert">
-            <strong>Atenção:</strong> As alternativas e a resposta correta devem ser configuradas após criar a questão.
+            <strong>Atenção:</strong> As alternativas e a resposta correta devem
+            ser configuradas após criar a questão.
           </div>
-
         </form>
       </div>
     </div>

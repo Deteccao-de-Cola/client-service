@@ -87,14 +87,18 @@ export class DashboardProvaComponent implements OnInit {
       next: (resp) => this.renderRolesChart(resp.data),
       error: () => {}
     });
+
+    this.userService.getQuestionsPerArea().subscribe({
+      next: (resp) => this.renderAreaChart(resp.data),
+      error: () => {}
+    });
   }
 
   private rolesChart: Chart<'doughnut', number[], string>;
+  private areaChart: Chart<'doughnut', number[], string>;
 
   renderRolesChart(data: { role: string; total: number }[]) {
-    if (this.rolesChart) {
-      this.rolesChart.destroy();
-    }
+    if (this.rolesChart) this.rolesChart.destroy();
     this.rolesChart = new Chart('rolesChart', {
       type: 'doughnut',
       data: {
@@ -103,7 +107,26 @@ export class DashboardProvaComponent implements OnInit {
           label: 'Usuários',
           data: data.map(d => d.total),
           backgroundColor: ['#5e72e4', '#2dce89', '#fb6340', '#11cdef', '#f5365c'],
-          borderRadius: 6,
+          borderWidth: 0,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom' } },
+      }
+    });
+  }
+
+  renderAreaChart(data: { area: string; total: number }[]) {
+    if (this.areaChart) this.areaChart.destroy();
+    this.areaChart = new Chart('areaChart', {
+      type: 'doughnut',
+      data: {
+        labels: data.map(d => d.area),
+        datasets: [{
+          label: 'Questões',
+          data: data.map(d => d.total),
+          backgroundColor: ['#5e72e4', '#2dce89', '#fb6340', '#11cdef', '#f5365c', '#ffd600', '#8965e0'],
           borderWidth: 0,
         }]
       },

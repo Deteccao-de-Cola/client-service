@@ -197,10 +197,9 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         //   this.currentQuestion.idQuestao = this.currentQuestion.idQuestao;
         // }
         
-        const index = this.questionList.findIndex(x => 
-          (x.id === this.currentQuestion.idQuestao)
+        const index = this.questionList.findIndex(x =>
+          (x.idQuestao === this.currentQuestion.idQuestao)
         );
-        console.log("INDEXXX", index ,this.questionList)
         this.currentQuestionCounter = index + 1;
         this.idQuestao.setValue(data?.resposta || null);
         this.loading = false;
@@ -318,11 +317,10 @@ export class SolveContestComponent implements OnInit, OnDestroy {
    * Navega para a próxima questão
    */
   nextInQueue(): void {
-    const currentId = this.currentQuestion.id;
-    const index = this.questionList.findIndex(x => 
+    const currentId = this.currentQuestion.idQuestao;
+    const index = this.questionList.findIndex(x =>
       (x.idQuestao === currentId)
     );
-    console.log(index , this.totalQuestions, this.currentQuestion, 'questionList', this.questionList)
     if (index < this.totalQuestions - 1) {
       const nextQuestion = this.questionList[index + 1];
       this.callActualQuestion(nextQuestion.idQuestao || nextQuestion.id);
