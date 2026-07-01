@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
+import Chart from 'chart.js/auto';
 import { ProvaService } from '../shared/prova.service';
 import { QuestaoService } from '../../questao/shared/questao.service';
 import { UsersService } from '../../user/shared/user.service';
@@ -80,7 +81,40 @@ export class DashboardProvaComponent implements OnInit {
       (resp) => {
         this.stats.totalUsers = resp?.meta?.total;
         this.checkLoadingComplete();
-    })
+    });
+
+    this.userService.getUsersPerRole().subscribe({
+      next: (resp) => this.renderRolesChart(resp.data),
+      error: () => {}
+    });
+  }
+
+  private rolesChart: Chart;
+
+  renderRolesChart(data: { role: string; total: number }[]) {
+    if (this.rolesChart) {
+      this.rolesChart.destroy();
+    }
+    this.rolesChart = new Chart('rolesChart', {
+      type: 'bar',
+      data: {
+        labels: data.map(d => d.role),
+        datasets: [{
+          label: 'Usuários',
+          data: data.map(d => d.total),
+          backgroundColor: ['#5e72e4', '#2dce89', '#fb6340', '#11cdef', '#f5365c'],
+          borderRadius: 6,
+          borderWidth: 0,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { beginAtZero: true, ticks: { stepSize: 1 } }
+        }
+      }
+    });
   }
 
   private loadCounter = 0;

@@ -83,4 +83,7 @@ export class UsersService {
   getQuestionsStatsBySubject(idAssunto:number):Observable<any>{
     return this.http.get<any>(this.API_URL+'user-results-by-subject/'+idAssunto)
   }
+  getUsersPerRole(): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'roles/users-per-role');
+  }
 }

@@ -1,157 +1,180 @@
-<div class="row mt--9">
-    <div class="col-md-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="mb-0">
-                <i class="fa fa-tachometer me-2"></i>
-                Dashboard de Provas
-            </h4>
-            <button
-                class="btn btn-outline-dark d-flex align-items-center gap-2"
-                (click)="refreshStats()"
-                [disabled]="stats.loading">
-                <i class="fa fa-refresh"></i>
-                <span>Atualizar</span>
-            </button>
-        </div>
-
-
-        <!-- <div class="col-md-12 mb-3"> -->
-            <div class="border-0">
-                <div class="notification-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <i class="fa fa-th me-2"></i>
-                        <h5 class="mb-0 fw-bold">Acesso Rápido</h5>
-                    </div>
-                </div>
-                <div class="py-3">
-                    <div class="d-flex flex-wrap justify-content-start gap-3">
-                        <div class="mx-3">
-                            <a [routerLink]="['/prova/create']" class="text-decoration-none">
-                                <div class="quick-access-card">
-                                    <i class="fa fa-plus-circle text-primary" ></i>
-                                    <small class="fw-semibold text-dark">Criar Nova Prova</small>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="mx-3">
-                            <a [routerLink]="['/questao']" class="text-decoration-none">
-                                <div class="quick-access-card">
-                                    <i class="fa fa-question-circle text-primary" ></i>
-                                    <small class="fw-semibold text-dark">Ver Questões</small>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="mx-3">
-                            <a [routerLink]="['/prova']" class="text-decoration-none">
-                                <div class="quick-access-card">
-                                    <i class="fa fa-calendar text-primary" ></i>
-                                    <small class="fw-semibold text-dark">Minhas Provas</small>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="mx-3">
-                            <a [routerLink]="['/prova/list-contests']" class="text-decoration-none">
-                                <div class="quick-access-card">
-                                    <i class="fa fa-book-open text-primary" ></i>
-                                    <small class="fw-semibold text-dark">Provas Disponíveis</small>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        <!-- </div> -->
+<div class="row mt--9 container mx-auto">
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="mb-0">
+        <i class="fa fa-tachometer me-2"></i>
+        Dashboard de Provas
+      </h4>
+      <button
+        class="btn btn-outline-dark d-flex align-items-center gap-2"
+        (click)="refreshStats()"
+        [disabled]="stats.loading"
+      >
+        <i class="fa fa-refresh"></i>
+        <span>Atualizar</span>
+      </button>
     </div>
-    <div class="col-md-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="mb-0">
-                <i class="fa fa-tachometer me-2"></i>
-                Dashboard de Provas
-            </h4>
+
+    <!-- <div class="col-md-12 mb-3"> -->
+    <div class="border-0">
+      <div class="notification-header">
+        <div class="d-flex justify-content-between align-items-center">
+          <i class="fa fa-th me-2"></i>
+          <h5 class="mb-0 fw-bold">Acesso Rápido</h5>
         </div>
-
-        <div class="row mb-4">
-
-            <div class="col-md-4 mb-3">
-                <div class="card border-0 notification-card shadow-sm">
-                    <div class="card-body text-center">
-                        <div *ngIf="stats.loading; else provasContent">
-                            <div class="spinner-border text-primary" role="status">
-                                <span class="sr-only">Carregando...</span>
-                            </div>
-                        </div>
-                        <ng-template #provasContent>
-                            <i class="fa fa-book-open text-primary" style="font-size: 48px;"></i>
-                            <h2 class="mb-0">{{ stats.totalProvas }}</h2>
-                            <p class="text-muted mb-0 small">Provas Cadastradas</p>
-                        </ng-template>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-3">
-                <div class="card border-0 notification-card shadow-sm">
-                    <div class="card-body text-center">
-                        <div *ngIf="stats.loading; else questoesContent">
-                            <div class="spinner-border text-success" role="status">
-                                <span class="sr-only">Carregando...</span>
-                            </div>
-                        </div>
-                        <ng-template #questoesContent>
-                            <i class="fa fa-question-circle text-success mb-2" style="font-size: 48px;"></i>
-                            <h2 class="mb-0">{{ stats.totalQuestoes }}</h2>
-                            <p class="text-muted mb-0 small">Questões Cadastradas</p>
-                        </ng-template>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4 mb-3">
-                <div class="card border-0 notification-card shadow-sm">
-                    <div class="card-body text-center">
-                        <div *ngIf="stats.loading; else disponiveisContent">
-                            <div class="spinner-border text-warning" role="status">
-                                <span class="sr-only">Carregando...</span>
-                            </div>
-                        </div>
-                        <ng-template #disponiveisContent>
-                            <i class="fa fa-user text-warning mb-2" style="font-size: 48px;"></i>
-                            <h2 class="mb-0">{{ stats.totalUsers }}</h2>
-                            <p class="text-muted mb-0 small">Usuários cadastrados</p>
-                        </ng-template>
-                    </div>
-                </div>
-            </div>
+      </div>
+      <div class="py-3">
+        <div class="d-flex flex-wrap justify-content-start gap-3">
+          <div class="mx-3">
+            <a [routerLink]="['/prova/create']" class="text-decoration-none">
+              <div class="quick-access-card">
+                <i class="fa fa-plus-circle text-primary"></i>
+                <small class="fw-semibold text-dark">Criar Nova Prova</small>
+              </div>
+            </a>
+          </div>
+          <div class="mx-3">
+            <a [routerLink]="['/questao']" class="text-decoration-none">
+              <div class="quick-access-card">
+                <i class="fa fa-question-circle text-primary"></i>
+                <small class="fw-semibold text-dark">Ver Questões</small>
+              </div>
+            </a>
+          </div>
+          <div class="mx-3">
+            <a [routerLink]="['/prova']" class="text-decoration-none">
+              <div class="quick-access-card">
+                <i class="fa fa-calendar text-primary"></i>
+                <small class="fw-semibold text-dark">Minhas Provas</small>
+              </div>
+            </a>
+          </div>
+          <div class="mx-3">
+            <a
+              [routerLink]="['/prova/list-contests']"
+              class="text-decoration-none"
+            >
+              <div class="quick-access-card">
+                <i class="fa fa-book-open text-primary"></i>
+                <small class="fw-semibold text-dark">Provas Disponíveis</small>
+              </div>
+            </a>
+          </div>
         </div>
+      </div>
     </div>
-    <div class="col-md-12">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h4 class="mb-0">
-                <i class="fas fa-tachometer me-2"></i>
-                Algorítimos de detecção implementados
-            </h4>
-        </div>
+    <!-- </div> -->
+  </div>
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="mb-0">
+        <i class="fa fa-tachometer me-2"></i>
+        Dashboard de Provas
+      </h4>
+    </div>
 
-        <div class="row mb-4">
-
-            <div class="col-md-4 mb-3">
-                <div class="card border-0 notification-card shadow-sm">
-                    <div class="card-body text-center">
-                        <i class="fas fa-chart-pie text-info" style="font-size: 48px;"></i>
-                        <p class="text-muted mb-0 small">Jaccard</p>
-                    </div>
-                </div>
+    <div class="row mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 notification-card shadow-sm">
+          <div class="card-body text-center">
+            <div *ngIf="stats.loading; else provasContent">
+              <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Carregando...</span>
+              </div>
             </div>
-
-            <div class="col-md-4 mb-3">
-                <div class="card border-0 notification-card shadow-sm">
-                    <div class="card-body text-center">
-                        <i class="fas fa-exchange-alt text-success mb-2" style="font-size: 48px;"></i>
-                        <p class="text-muted mb-0 small">Damerau–Levenshtein distance</p>
-                    </div>
-                </div>
-            </div>
-
+            <ng-template #provasContent>
+              <i
+                class="fa fa-book-open text-primary"
+                style="font-size: 48px"
+              ></i>
+              <h2 class="mb-0">{{ stats.totalProvas }}</h2>
+              <p class="text-muted mb-0 small">Provas Cadastradas</p>
+            </ng-template>
+          </div>
         </div>
-    </div>              
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 notification-card shadow-sm">
+          <div class="card-body text-center">
+            <div *ngIf="stats.loading; else questoesContent">
+              <div class="spinner-border text-success" role="status">
+                <span class="sr-only">Carregando...</span>
+              </div>
+            </div>
+            <ng-template #questoesContent>
+              <i
+                class="fa fa-question-circle text-success mb-2"
+                style="font-size: 48px"
+              ></i>
+              <h2 class="mb-0">{{ stats.totalQuestoes }}</h2>
+              <p class="text-muted mb-0 small">Questões Cadastradas</p>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 notification-card shadow-sm">
+          <div class="card-body text-center">
+            <div *ngIf="stats.loading; else disponiveisContent">
+              <div class="spinner-border text-warning" role="status">
+                <span class="sr-only">Carregando...</span>
+              </div>
+            </div>
+            <ng-template #disponiveisContent>
+              <i
+                class="fa fa-user text-warning mb-2"
+                style="font-size: 48px"
+              ></i>
+              <h2 class="mb-0">{{ stats.totalUsers }}</h2>
+              <p class="text-muted mb-0 small">Usuários cadastrados</p>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-12 mb-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="text-muted mb-3">
+          <i class="fas fa-users mr-1"></i> Usuários por papel
+        </h5>
+        <canvas id="rolesChart" style="max-height: 220px;"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-12">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="mb-0">
+        <i class="fas fa-tachometer me-2"></i>
+        Algorítimos de detecção implementados
+      </h4>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 notification-card shadow-sm">
+          <div class="card-body text-center">
+            <i class="fas fa-chart-pie text-info" style="font-size: 48px"></i>
+            <p class="text-muted mb-0 small">Jaccard</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-3">
+        <div class="card border-0 notification-card shadow-sm">
+          <div class="card-body text-center">
+            <i
+              class="fas fa-exchange-alt text-success mb-2"
+              style="font-size: 48px"
+            ></i>
+            <p class="text-muted mb-0 small">Damerau–Levenshtein distance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
