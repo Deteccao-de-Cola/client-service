@@ -33,16 +33,25 @@ export class ContestListComponent extends DynamicTableComponent {
   
   customId = "id";
   searchable = ["titulo"];
-  tableName = "Provas";
+  tableName = "Provas Disponíveis";
   filter = [];
   urlFragment = "provas";
   isHtml = false;
   roleName = "prova";
   createUrl = "create-prova";
   isCollapsed = true;
+  viewMode: 'available' | 'past' = 'available';
+
+  setViewMode(mode: 'available' | 'past') {
+    this.viewMode = mode;
+    this.tableName = mode === 'available' ? 'Provas Disponíveis' : 'Provas Realizadas';
+    this.dataLoaded = Promise.resolve(false);
+    this.getData(1);
+  }
 
   getData(page: number, query = '') {
-    this.provaService.listAll('provas/available', page, query, 'titulo').subscribe(
+    const endpoint = this.viewMode === 'available' ? 'provas/available' : 'provas/past';
+    this.provaService.listAll(endpoint, page, query, 'titulo').subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;
