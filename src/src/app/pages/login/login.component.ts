@@ -109,8 +109,14 @@ export class LoginComponent implements OnInit {
   }
 
   redirectToUserSpace(){
+    const permissions: string[] = JSON.parse(localStorage.getItem('permissions') || '[]');
+    const isClient = permissions.includes('participate prova') && !permissions.includes('create prova');
 
-    this.router.navigate(['prova/dashboard']);
+    if (isClient) {
+      this.router.navigate(['prova/list-contests']);
+    } else {
+      this.router.navigate(['prova/dashboard']);
+    }
   }
 
   onSubmit(): void {

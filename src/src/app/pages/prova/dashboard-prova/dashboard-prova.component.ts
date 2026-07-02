@@ -26,6 +26,8 @@ export class DashboardProvaComponent implements OnInit {
     loading: true
   };
 
+  permissions: string[] = [];
+
   constructor(
     private provaService: ProvaService,
     private questaoService: QuestaoService,
@@ -33,65 +35,68 @@ export class DashboardProvaComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.permissions = JSON.parse(localStorage.getItem('permissions') || '[]');
     this.loadDashboardStats();
+  }
+
+  hasPermission(permission: string): boolean {
+    return this.permissions.includes(permission);
   }
 
   loadDashboardStats(): void {
     this.stats.loading = true;
 
-    this.provaService.getAll().subscribe({
-      next: (provas) => {
-        this.stats.totalProvas = provas['meta'].total || 0;
-        this.checkLoadingComplete();
-      },
-      error: (err) => {
-        console.error('Erro ao carregar provas:', err);
-        this.stats.totalProvas = 0;
-        this.checkLoadingComplete();
-      }
-    });
+    if (this.hasPermission('read prova')) {
+      this.provaService.getAll().subscribe({
+        next: (provas) => {
+          this.stats.totalProvas = provas['meta'].total || 0;
+          this.checkLoadingComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar provas:', err);
+          this.stats.totalProvas = 0;
+          this.checkLoadingComplete();
+        }
+      });
+    } else {
+      this.checkLoadingComplete();
+    }
 
-    this.questaoService.getAll().subscribe({
-      next: (questoes) => {
-        this.stats.totalQuestoes = questoes['meta'].total || 0;
-        this.checkLoadingComplete();
-      },
-      error: (err) => {
-        console.error('Erro ao carregar questões:', err);
-        this.stats.totalQuestoes = 0;
-        this.checkLoadingComplete();
-      }
-    });
+    if (this.hasPermission('read questao')) {
+      this.questaoService.getAll().subscribe({
+        next: (questoes) => {
+          this.stats.totalQuestoes = questoes['meta'].total || 0;
+          this.checkLoadingComplete();
+        },
+        error: (err) => {
+          console.error('Erro ao carregar questões:', err);
+          this.stats.totalQuestoes = 0;
+          this.checkLoadingComplete();
+        }
+      });
 
-    // this.provaService.listUserContests().subscribe({
-    //   next: (contests) => {
-    //     console.log(contests)
-    //     this.stats.provasDisponiveis = contests?.meta?.total || 0;
-    //     this.checkLoadingComplete();
-    //   },
-    //   error: (err) => {
-    //     console.error('Erro ao carregar provas disponíveis:', err);
-    //     this.stats.provasDisponiveis = 0;
-    //     this.checkLoadingComplete();
-    //   }
-    // });
+      this.userService.getQuestionsPerArea().subscribe({
+        next: (resp) => this.renderAreaChart(resp.data),
+        error: () => {}
+      });
+    } else {
+      this.checkLoadingComplete();
+    }
 
+    if (this.hasPermission('read usuario')) {
+      this.userService.listAll(1, '', 'name', '', '').subscribe(
+        (resp) => {
+          this.stats.totalUsers = resp?.meta?.total;
+          this.checkLoadingComplete();
+      });
 
-    this.userService.listAll(1, '', 'name', '', '').subscribe(
-      (resp) => {
-        this.stats.totalUsers = resp?.meta?.total;
-        this.checkLoadingComplete();
-    });
-
-    this.userService.getUsersPerRole().subscribe({
-      next: (resp) => this.renderRolesChart(resp.data),
-      error: () => {}
-    });
-
-    this.userService.getQuestionsPerArea().subscribe({
-      next: (resp) => this.renderAreaChart(resp.data),
-      error: () => {}
-    });
+      this.userService.getUsersPerRole().subscribe({
+        next: (resp) => this.renderRolesChart(resp.data),
+        error: () => {}
+      });
+    } else {
+      this.checkLoadingComplete();
+    }
   }
 
   private rolesChart: Chart<'doughnut', number[], string>;

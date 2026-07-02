@@ -75,7 +75,7 @@
     </div>
 
     <div class="row mb-4">
-      <div class="col-md-4 mb-3">
+      <div class="col-md-4 mb-3" *ngIf="hasPermission('read usuario')">
         <div class="card border-0 notification-card shadow-sm">
           <div class="card-body text-center">
             <p class="text-muted small mb-2">Usuários por perfil</p>
@@ -83,7 +83,7 @@
           </div>
         </div>
       </div>
-      <div class="col-md-4 mb-3">
+      <div class="col-md-4 mb-3" *ngIf="hasPermission('read questao')">
         <div class="card border-0 notification-card shadow-sm">
           <div class="card-body text-center">
             <p class="text-muted small mb-2">Questões por área de conhecimento</p>
@@ -103,7 +103,7 @@
     </div>
 
     <div class="row mb-4">
-      <div class="col-md-4 mb-3">
+      <div class="col-md-4 mb-3" *ngIf="hasPermission('read prova')">
         <div class="card border-0 notification-card shadow-sm">
           <div class="card-body text-center">
             <div *ngIf="stats.loading; else provasContent">
@@ -123,7 +123,7 @@
         </div>
       </div>
 
-      <div class="col-md-4 mb-3">
+      <div class="col-md-4 mb-3" *ngIf="hasPermission('read questao')">
         <div class="card border-0 notification-card shadow-sm">
           <div class="card-body text-center">
             <div *ngIf="stats.loading; else questoesContent">
@@ -143,7 +143,7 @@
         </div>
       </div>
 
-      <div class="col-md-4 mb-3">
+      <div class="col-md-4 mb-3" *ngIf="hasPermission('read usuario')">
         <div class="card border-0 notification-card shadow-sm">
           <div class="card-body text-center">
             <div *ngIf="stats.loading; else disponiveisContent">

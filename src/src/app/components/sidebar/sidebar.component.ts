@@ -9,6 +9,7 @@ declare interface RouteInfo {
   class: string;
   permission?:string;
   subRoute?:RouteInfo[];
+  hideForClient?: boolean;
 }
 
 export const ROUTES: RouteInfo[] = [
@@ -24,7 +25,8 @@ export const ROUTES: RouteInfo[] = [
     title: 'Dashboard',
     icon: 'fas fa-chart-pie text-grey',
     class: '',
-    permission: ''
+    permission: '',
+    hideForClient: true
   },
   {
     path: '/user/my-account',
@@ -112,7 +114,9 @@ export class SidebarComponent implements OnInit {
   @Output() emitSideBarCollapsed = new EventEmitter<boolean>();
 
   ngOnInit() {
-    this.menuItems = ROUTES.filter(menuItem => menuItem);
+    const permissions: string[] = JSON.parse(localStorage.getItem('permissions') || '[]');
+    const isClient = permissions.includes('participate prova') && !permissions.includes('create prova');
+    this.menuItems = ROUTES.filter(menuItem => !(menuItem.hideForClient && isClient));
     this.router.events.subscribe(() => {
       this.isCollapsed = true;
     });
