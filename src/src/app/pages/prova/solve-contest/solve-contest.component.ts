@@ -197,8 +197,9 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         //   this.currentQuestion.idQuestao = this.currentQuestion.idQuestao;
         // }
         
+        const currentId = this.currentQuestion['id'] || this.currentQuestion['idQuestao'];
         const index = this.questionList.findIndex(x =>
-          (x.idQuestao === this.currentQuestion.idQuestao)
+          ((x['idQuestao'] || x['id']) === currentId)
         );
         this.currentQuestionCounter = index + 1;
         this.idQuestao.setValue(data?.resposta || null);
@@ -303,13 +304,13 @@ export class SolveContestComponent implements OnInit, OnDestroy {
   }
 
   prevInQueue(): void {
-    const currentId = this.currentQuestion.idQuestao;
-    const index = this.questionList.findIndex(x => 
-      (x.idQuestao === currentId)
+    const currentId = this.currentQuestion['id'] || this.currentQuestion['idQuestao'];
+    const index = this.questionList.findIndex(x =>
+      ((x['idQuestao'] || x['id']) === currentId)
     );
     if (index > 0) {
       const nextQuestion = this.questionList[index - 1];
-      this.callActualQuestion(nextQuestion.idQuestao);
+      this.callActualQuestion(nextQuestion['idQuestao'] || nextQuestion['id']);
     }
   }
 
@@ -317,13 +318,13 @@ export class SolveContestComponent implements OnInit, OnDestroy {
    * Navega para a próxima questão
    */
   nextInQueue(): void {
-    const currentId = this.currentQuestion.idQuestao;
+    const currentId = this.currentQuestion['id'] || this.currentQuestion['idQuestao'];
     const index = this.questionList.findIndex(x =>
-      (x.idQuestao === currentId)
+      ((x['idQuestao'] || x['id']) === currentId)
     );
     if (index < this.totalQuestions - 1) {
       const nextQuestion = this.questionList[index + 1];
-      this.callActualQuestion(nextQuestion.idQuestao || nextQuestion.id);
+      this.callActualQuestion(nextQuestion['idQuestao'] || nextQuestion['id']);
     }
   }
 

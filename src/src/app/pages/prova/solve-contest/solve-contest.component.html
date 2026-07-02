@@ -123,14 +123,14 @@
             <button
               class="btn btn-success"
               (click)="nextInQueue()"
-              *ngIf="currentQuestion?.id !== questionList[questionList.length - 1]?.idQuestao"
+              *ngIf="(currentQuestion?.id || currentQuestion?.idQuestao) !== (questionList[questionList.length - 1]?.idQuestao || questionList[questionList.length - 1]?.id)"
             >
               Próxima <i class="fas fa-arrow-right"></i>
             </button>
             <button
               class="btn btn-success"
               (click)="confirmEndAttempt()"
-              *ngIf="currentQuestion?.id === questionList[questionList.length - 1]?.idQuestao"
+              *ngIf="(currentQuestion?.id || currentQuestion?.idQuestao) === (questionList[questionList.length - 1]?.idQuestao || questionList[questionList.length - 1]?.id)"
               [disabled]="submittingProva"
             >
               <i class="fas" [ngClass]="submittingProva ? 'fa-spinner fa-spin' : 'fa-check'"></i>

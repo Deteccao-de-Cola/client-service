@@ -23,6 +23,7 @@
                       <input type="text" id="input-name" [formControl]="name" class="form-control form-control-alternative" placeholder="Nome">
                       <div *ngIf="name.invalid && name.touched">
                         <div class="text-danger" *ngIf="name.errors.required">O campo nome é necessário.</div>
+                        <div class="text-danger" *ngIf="name.errors.minlength">O nome deve ter no mínimo 2 caracteres.</div>
                       </div>
                     </div>
                   </div>

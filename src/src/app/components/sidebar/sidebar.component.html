@@ -3,7 +3,7 @@
   class="text-white"
   class="navbar navbar-vertical navbar-expand-md navbar-light bg-white"
   id="sidenav-main"
-  >
+>
   <!-- (mouseenter) ="hideSideBar() "  (mouseleave) ="expandSideBar()" -->
   <div class="container">
     <!-- Toggler -->
@@ -25,10 +25,10 @@
             [routerLink]="['/dashboard']"
           >
             <img
-              [src]="'storage/'+userInfo.fotoPerfil | apiUrl"
+              src="assets/img/tcc_logo.png"
               class="navbar-brand-img"
-              alt="{{userInfo.nome}}"
-              style="color:#fff"
+              alt="Logo"
+              style="color: #fff"
             />
           </a>
         </div>
@@ -57,7 +57,6 @@
 
     <!-- User -->
     <ul class="nav align-items-center d-md-none">
-
       <li class="nav-item" ngbDropdown placement="bottom-right">
         <a class="nav-link" role="button" ngbDropdownToggle>
           <div class="media align-items-center">
@@ -66,14 +65,13 @@
                 alt="Image placeholder"
                 src="./assets/img/theme/team-1-800x800.jpg"
               /> -->
-              <i class="fas fa-user-cog text-muted "></i>
-
+              <i class="fas fa-user-cog text-muted"></i>
             </span>
           </div>
         </a>
         <div class="dropdown-menu-arrow dropdown-menu-right" ngbDropdownMenu>
           <div class="dropdown-header noti-title">
-            <h6 class="text-overflow m-0">Welcome!</h6>
+            <h6 class="text-overflow m-0">Bem vindo!</h6>
           </div>
           <a
             routerLinkActive="active"
@@ -81,12 +79,12 @@
             class="dropdown-item"
           >
             <i class="ni ni-single-02"></i>
-            <span>My profile</span>
+            <span>Meu Perfil</span>
           </a>
           <div class="dropdown-divider"></div>
           <a href="javascript:void(0)" (click)="logout()" class="dropdown-item">
             <i class="ni ni-user-run"></i>
-            <span>Logout</span>
+            <span>Sair</span>
           </a>
         </div>
       </li>
@@ -102,7 +100,7 @@
         <div class="row">
           <div class="col-6 collapse-brand">
             <a routerLinkActive="active" [routerLink]="['/dashboard']">
-              <img [src]="'storage/'+userInfo.fotoPerfil | apiUrl" />
+              <img src="assets/img/tcc_logo.png" />
             </a>
           </div>
           <div class="col-6 collapse-close">
@@ -136,35 +134,65 @@
       <!-- Navigation -->
       <ul class="navbar-nav">
         <ng-container *ngFor="let menuItem of menuItems">
-          <li *ngIf="menuItem.permission | guard" [attr.aria-expanded]="!subMenuColapsed" class="{{ menuItem.class }} nav-item"  >
-            <a routerLinkActive="active"
+          <li
+            *ngIf="menuItem.permission | guard"
+            [attr.aria-expanded]="!subMenuColapsed"
+            class="{{ menuItem.class }} nav-item"
+          >
+            <a
+              routerLinkActive="active"
               [routerLink]="[menuItem.path]"
               class="nav-link text-white"
               [ngClass]="{
-                'd-flex align-items-center justify-content-center': sideBarCollapsed
+                'd-flex align-items-center justify-content-center':
+                  sideBarCollapsed,
               }"
               (click)="menuItem.subRoute ? showSubMenu(menuItem.path) : ''"
+            >
+              <i
+                class="{{ menuItem.icon }} text-center"
+                tooltipClass="tooltip-custom-class"
+                ngbTooltip="{{ menuItem.title }}"
+              ></i>
+              <span
+                class="lateral-menu-title"
+                [ngClass]="sideBarCollapsed ? 'hidden' : ''"
               >
-              <i class="{{ menuItem.icon }} text-center" tooltipClass="tooltip-custom-class" ngbTooltip="{{ menuItem.title }}" ></i>
-              <span class="lateral-menu-title" [ngClass]="sideBarCollapsed ? 'hidden' : ''" > {{ menuItem.title }}
-                <span *ngIf="menuItem.subRoute" class="text-right" >
-                    <i class="fas" [class]="subMenuColapsed[menuItem.path] === true ?  'fa-chevron-left' : 'fa-chevron-down'">
-                    </i>
+                {{ menuItem.title }}
+                <span *ngIf="menuItem.subRoute" class="text-right">
+                  <i
+                    class="fas"
+                    [class]="
+                      subMenuColapsed[menuItem.path] === true
+                        ? 'fa-chevron-left'
+                        : 'fa-chevron-down'
+                    "
+                  >
+                  </i>
                 </span>
               </span>
             </a>
-            <ng-container *ngIf="menuItem.subRoute" [(ngbCollapse)]="subMenuColapsed[menuItem.path]">
-              <div class="collapse" [class.show]="subMenuColapsed[menuItem.path]" id="pagesExamples">
+            <ng-container
+              *ngIf="menuItem.subRoute"
+              [(ngbCollapse)]="subMenuColapsed[menuItem.path]"
+            >
+              <div
+                class="collapse"
+                [class.show]="subMenuColapsed[menuItem.path]"
+                id="pagesExamples"
+              >
                 <ul class="nav">
-                  <ng-container  *ngFor="let subItem of menuItem.subRoute">
+                  <ng-container *ngFor="let subItem of menuItem.subRoute">
                     <ng-container *ngIf="subItem.permission | guard">
-                    <li class="nav-item">
-                      <a class="nav-link" [routerLink]="[subItem.path]">
-                        <i class="ni {{ subItem.icon }} text-center"></i>
-                        <span class="sidebar-mini">  {{ subItem.title }} </span>
-                      </a>
-                    </li>
-                  </ng-container>
+                      <li class="nav-item">
+                        <a class="nav-link" [routerLink]="[subItem.path]">
+                          <i class="ni {{ subItem.icon }} text-center"></i>
+                          <span class="sidebar-mini">
+                            {{ subItem.title }}
+                          </span>
+                        </a>
+                      </li>
+                    </ng-container>
                   </ng-container>
                 </ul>
               </div>

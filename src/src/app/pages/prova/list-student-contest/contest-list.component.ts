@@ -55,6 +55,7 @@ export class ContestListComponent extends DynamicTableComponent {
       (resp) => {
         this.items = resp;
         this.showLoad = false;
+        this.convertData();
         this.dataLoaded = Promise.resolve(true);
       }
     );

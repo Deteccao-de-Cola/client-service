@@ -68,7 +68,8 @@ export const ROUTES: RouteInfo[] = [
     title: 'Lista de Provas',
     icon: 'fas fa-file text-grey',
     class: '',
-    permission: 'read prova'
+    permission: 'read prova',
+    hideForClient: true
   },
   {
     path: '/prova/import',
