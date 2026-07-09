@@ -172,6 +172,9 @@ export class DynamicTableComponent {
         if(typeof(this.itemValues[index]['deleted_at']) !== 'undefined'){
           this.itemValues[index]['deleted_at'] = formatDate(this.itemValues[index]['deleted_at'], 'medium ', this.locale)
         }
+        if(typeof(this.itemValues[index]['salvarTempoResposta']) === 'boolean'){
+          this.itemValues[index]['salvarTempoResposta'] = this.itemValues[index]['salvarTempoResposta'] ? 'Sim' : 'Não'
+        }
       }
     }
 

@@ -1,10 +1,19 @@
-<div class="mt--9">
-
+<div class="mt--9 container mx-auto">
   <!-- Dados da Prova -->
-  <div *ngIf="loading" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; ">
-    <h1 class="text-muted mr-4">
-      Realizando comparações
-    </h1>
+  <div
+    *ngIf="loading"
+    style="
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    "
+  >
+    <h1 class="text-muted mr-4">Realizando comparações</h1>
     <app-loader></app-loader>
   </div>
 
@@ -13,20 +22,30 @@
   </div>
 
   <div class="d-flex justify-content-end mb-3" *ngIf="dataLoaded && !loading">
-    <button class="btn btn-outline-secondary btn-sm" (click)="recalculate()" [disabled]="loading">
+    <button
+      class="btn btn-outline-secondary btn-sm"
+      (click)="recalculate()"
+      [disabled]="loading"
+    >
       Recalcular análise
     </button>
   </div>
 
   <div class="prova-info card mb-4" *ngIf="dataLoaded && ProvaData?.length">
     <div class="card-body">
-      <h3 class="card-title d-flex justify-content-between align-items-center" style="cursor: pointer;" (click)="questoesCollapsed = !questoesCollapsed">
+      <h3
+        class="card-title d-flex justify-content-between align-items-center"
+        style="cursor: pointer"
+        (click)="questoesCollapsed = !questoesCollapsed"
+      >
         Questões
-        <span class="text-muted" style="font-size: 0.9rem;">{{ questoesCollapsed ? '▶ Expandir' : '▼ Recolher' }}</span>
+        <span class="text-muted" style="font-size: 0.9rem">{{
+          questoesCollapsed ? "▶ Expandir" : "▼ Recolher"
+        }}</span>
       </h3>
 
       <ng-container *ngIf="!questoesCollapsed">
-        <hr>
+        <hr />
 
         <div class="table-responsive">
           <table class="table table-sm table-hover mb-0">
@@ -46,11 +65,16 @@
                 <td>{{ i + 1 }}</td>
                 <td>{{ questao.nome }}</td>
                 <td class="text-center">
-                  <span class="dificuldade-badge text-center" [ngClass]="getDificuldadeClass(questao.dificuldade)">
+                  <span
+                    class="dificuldade-badge text-center"
+                    [ngClass]="getDificuldadeClass(questao.dificuldade)"
+                  >
                     {{ getDificuldadeLabel(questao.dificuldade) }}
                   </span>
                 </td>
-                <td class="text-center">{{ questao.corretas + questao.erradas + questao.puladas}}</td>
+                <td class="text-center">
+                  {{ questao.corretas + questao.erradas + questao.puladas }}
+                </td>
                 <td class="text-center">{{ questao.corretas }}</td>
                 <td class="text-center">{{ questao.erradas }}</td>
                 <td class="text-center">{{ questao.puladas }}</td>
@@ -61,9 +85,12 @@
 
         <div class="mt-2">
           <div class="text-muted">
-            <div class="badge badge-info">Fácil >= 80% de acertos</div><br>
-            <div class="badge badge-info">Médio >= 60% de acertos</div><br>
-            <div class="badge badge-info">Difícil >= 25% de acertos</div><br>
+            <div class="badge badge-info">Fácil >= 80% de acertos</div>
+            <br />
+            <div class="badge badge-info">Médio >= 60% de acertos</div>
+            <br />
+            <div class="badge badge-info">Difícil >= 25% de acertos</div>
+            <br />
             <div class="badge badge-info">Muito Difícil < 10% de acertos</div>
           </div>
         </div>
@@ -74,7 +101,10 @@
   <ng-container *ngIf="dataLoaded">
     <div>
       <h2>Similaridade de Jaccard</h2>
-      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+      <div
+        class="chart-container mb-4"
+        style="position: relative; height: 80vh"
+      >
         <canvas id="jaccardDistributionChart"></canvas>
       </div>
     </div>
@@ -88,7 +118,10 @@
 
     <div *ngIf="dataLoaded">
       <h2>Similaridade Hamming</h2>
-      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+      <div
+        class="chart-container mb-4"
+        style="position: relative; height: 80vh"
+      >
         <canvas id="hammingDistributionChart"></canvas>
       </div>
     </div>
@@ -96,7 +129,10 @@
     <div class="row mt-2">
       <div class="col-md-12">
         <h4>Ranking de Suspeitos</h4>
-        <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 80vh"
+        >
           <canvas id="rankingSuspeitosChart"></canvas>
         </div>
       </div>
@@ -105,28 +141,40 @@
     <div *ngIf="heatmapImage">
       <h2>Heatmap de Similaridade (Top 25 Suspeitos)</h2>
       <div class="mb-4">
-        <img [src]="storage_url + heatmapImage" alt="Heatmap de Similaridade Jaccard" style="width: 100%; border-radius: 4px;">
+        <img
+          [src]="storage_url + heatmapImage"
+          alt="Heatmap de Similaridade Jaccard"
+          style="width: 100%; border-radius: 4px"
+        />
       </div>
     </div>
 
-
     <div>
       <h2>Horário de Entrega por Módulo</h2>
-      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+      <div
+        class="chart-container mb-4"
+        style="position: relative; height: 80vh"
+      >
         <canvas id="deliveryTimeChart"></canvas>
       </div>
     </div>
 
     <div>
       <h2>Distância Média de Entrega por Faixa de Jaccard</h2>
-      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+      <div
+        class="chart-container mb-4"
+        style="position: relative; height: 80vh"
+      >
         <canvas id="avgDeliveryByJaccardChart"></canvas>
       </div>
     </div>
 
     <div>
       <h2>Diferença Média de Entrega × Jaccard</h2>
-      <div class="chart-container mb-4" style="position: relative; height: 80vh;">
+      <div
+        class="chart-container mb-4"
+        style="position: relative; height: 80vh"
+      >
         <canvas id="scatterTimeDiffJaccardChart"></canvas>
       </div>
     </div>
@@ -134,7 +182,7 @@
     <div class="card mb-4">
       <div class="card-body">
         <h3 class="card-title">Tabela de Suspeição — Top 30</h3>
-        <hr>
+        <hr />
         <div class="table-responsive">
           <table class="table table-sm table-hover">
             <thead>
@@ -148,22 +196,33 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let row of suspicionTableData"
-                  [class.table-danger]="row.maxJaccard >= 0.9"
-                  [class.table-warning]="row.maxJaccard >= 0.7 && row.maxJaccard < 0.9">
-                <td><strong>U{{ row.userId }}</strong></td>
+              <tr
+                *ngFor="let row of suspicionTableData"
+                [class.table-danger]="row.maxJaccard >= 0.9"
+                [class.table-warning]="
+                  row.maxJaccard >= 0.7 && row.maxJaccard < 0.9
+                "
+              >
+                <td>
+                  <strong>U{{ row.userId }}</strong>
+                </td>
                 <td class="text-center">{{ row.maxJaccard.toFixed(4) }}</td>
                 <td class="text-center">{{ row.suspiciousPairs }}</td>
                 <td>
                   <small *ngFor="let p of row.suspiciousPairIds">
-                    U{{ p.id }} <span class="text-muted">({{ p.jaccard.toFixed(2) }})</span><br>
+                    U{{ p.id }}
+                    <span class="text-muted">({{ p.jaccard.toFixed(2) }})</span
+                    ><br />
                   </small>
-                  <span *ngIf="!row.suspiciousPairIds.length" class="text-muted">—</span>
+                  <span *ngIf="!row.suspiciousPairIds.length" class="text-muted"
+                    >—</span
+                  >
                 </td>
-                <td>{{ row.modules.join(', ') }}</td>
+                <td>{{ row.modules.join(", ") }}</td>
                 <td>
                   <small *ngFor="let mod of row.modules">
-                    <strong>{{ mod }}:</strong> {{ row.deliveryTimes[mod] ?? '-' }}<br>
+                    <strong>{{ mod }}:</strong>
+                    {{ row.deliveryTimes[mod] ?? "-" }}<br />
                   </small>
                 </td>
               </tr>
@@ -174,17 +233,23 @@
     </div>
 
     <div class="info mb-3">
-    <div class="row">
-      <div class="col-md-6">
-        <p><strong>Comparações totais:</strong> {{ comparisons?.total_collected || 0 }}</p>
-      </div>
-      <div class="col-md-6">
-        <p><strong>Top 15 similaridades:</strong> {{ comparisons?.comparison_matrix?.length || 0 }}</p>
+      <div class="row">
+        <div class="col-md-6">
+          <p>
+            <strong>Comparações totais:</strong>
+            {{ comparisons?.total_collected || 0 }}
+          </p>
+        </div>
+        <div class="col-md-6">
+          <p>
+            <strong>Top 15 similaridades:</strong>
+            {{ comparisons?.comparison_matrix?.length || 0 }}
+          </p>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- <div class="table-responsive">
+    <!-- <div class="table-responsive">
     <table class="table">
       <thead>
         <tr>
@@ -305,6 +370,5 @@
       </tbody>
     </table>
   </div> -->
-
   </ng-container>
 </div>

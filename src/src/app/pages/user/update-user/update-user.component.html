@@ -1,7 +1,6 @@
-<div class="mt--9">
-   <div class="row" *ngIf="user">
+<div class="mt--9 container mx-auto">
+  <div class="row" *ngIf="user">
     <div class="col-12">
-
       <div class="card bg-secondary shadow mt-4">
         <div class="card-header bg-white border-0">
           <div class="row justify-content-between align-items-center">
@@ -9,90 +8,151 @@
               <h3 *ngIf="user" class="mb-0 d-inline">{{ user.name }}</h3>
             </div>
             <div class="col-auto ml-auto">
-              <button (click)="onSubmit()" [disabled]="!userForm.valid || disabled || !userForm.touched"  class="btn btn-outline-success" type="submit">Salvar <i class="fa fa-spinner fa-spin" *ngIf="loading"></i></button>
+              <button
+                (click)="onSubmit()"
+                [disabled]="!userForm.valid || disabled || !userForm.touched"
+                class="btn btn-outline-success"
+                type="submit"
+              >
+                Salvar <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
+              </button>
             </div>
             <div class="col-auto ml-auto" *ngIf="user.status === -1">
-              <button (click)="deleteAccount()" class="btn btn-outline-danger" type="submit">Deletar Conta <i class="fa fa-spinner fa-spin" *ngIf="loading"></i></button>
+              <button
+                (click)="deleteAccount()"
+                class="btn btn-outline-danger"
+                type="submit"
+              >
+                Deletar Conta
+                <i class="fa fa-spinner fa-spin" *ngIf="loading"></i>
+              </button>
             </div>
           </div>
         </div>
         <div class="card-body">
-          <form (ngSubmit)="onSubmit()"  [formGroup]="userForm">
+          <form (ngSubmit)="onSubmit()" [formGroup]="userForm">
             <h6 class="heading-small text-muted mb-4">User information</h6>
             <div class="">
               <div class="row">
                 <div class="col-lg-12">
                   <div class="form-group">
-                    <label class="form-control-label" for="input-first-name">Nome</label>
-                    <input type="text" id="input-first-name" [formControl]="name" class="form-control form-control-alternative" placeholder="Nome">
+                    <label class="form-control-label" for="input-first-name"
+                      >Nome</label
+                    >
+                    <input
+                      type="text"
+                      id="input-first-name"
+                      [formControl]="name"
+                      class="form-control form-control-alternative"
+                      placeholder="Nome"
+                    />
                     <div *ngIf="name.invalid && name.touched">
-                      <div class="text-danger" *ngIf="name.errors.required">O campo nome é necessário.</div>
+                      <div class="text-danger" *ngIf="name.errors.required">
+                        O campo nome é necessário.
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="row">
-
                 <div class="col-lg-12">
                   <div class="form-group">
-                    <label class="form-control-label" for="input-first-name">Email</label>
-                    <input type="text" id="input-first-name" [formControl]="email" class="form-control form-control-alternative" placeholder="Ex: jhonDoe@gmail.com">
+                    <label class="form-control-label" for="input-first-name"
+                      >Email</label
+                    >
+                    <input
+                      type="text"
+                      id="input-first-name"
+                      [formControl]="email"
+                      class="form-control form-control-alternative"
+                      placeholder="Ex: jhonDoe@gmail.com"
+                    />
                     <div *ngIf="email.invalid && email.touched">
-                      <div class="text-danger" *ngIf="email.errors.required">O campo nome é necessário.</div>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="col-lg-12">
-                  <div class="form-group">
-                    <label class="form-control-label" for="input-password">Senha</label>
-                    <input type="password" id="input-password" [formControl]="password" class="form-control form-control-alternative" placeholder="Deixe em branco para manter a senha padrão">
-                    <div *ngIf="password.invalid && password.touched">
-                      <div *ngIf="password.errors.required">Senha é um campo obrigatório.</div>
-                      <div *ngIf="password.errors.minlength">A senha deve ter no mínimo 6 caracteres.</div>
+                      <div class="text-danger" *ngIf="email.errors.required">
+                        O campo nome é necessário.
+                      </div>
                     </div>
                   </div>
                 </div>
 
                 <div class="col-lg-12">
                   <div class="form-group">
-                    <label class="form-control-label" for="input-status">Status</label>
-                    <select id="input-status" [formControl]="status" class="form-control form-control-alternative">
+                    <label class="form-control-label" for="input-password"
+                      >Senha</label
+                    >
+                    <input
+                      type="password"
+                      id="input-password"
+                      [formControl]="password"
+                      class="form-control form-control-alternative"
+                      placeholder="Deixe em branco para manter a senha padrão"
+                    />
+                    <div *ngIf="password.invalid && password.touched">
+                      <div *ngIf="password.errors.required">
+                        Senha é um campo obrigatório.
+                      </div>
+                      <div *ngIf="password.errors.minlength">
+                        A senha deve ter no mínimo 8 caracteres.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-12">
+                  <div class="form-group">
+                    <label class="form-control-label" for="input-status"
+                      >Status</label
+                    >
+                    <select
+                      id="input-status"
+                      [formControl]="status"
+                      class="form-control form-control-alternative"
+                    >
                       <option value="" disabled>Select status</option>
-                      <option [selected]="status.value === '1'" value="1">Ativo</option>
-                      <option [selected]="status.value === '0'" value="0">Inativo</option>
+                      <option [selected]="status.value === '1'" value="1">
+                        Ativo
+                      </option>
+                      <option [selected]="status.value === '0'" value="0">
+                        Inativo
+                      </option>
                     </select>
                     <div *ngIf="status.invalid && status.touched">
-                      <div *ngIf="status.errors.required">Status is required.</div>
+                      <div *ngIf="status.errors.required">
+                        Status is required.
+                      </div>
                     </div>
                   </div>
                 </div>
                 <div class="col-12">
-                  <app-image-input [preview]="preview" [progress]="progress" formControlName="fotoPerfil"></app-image-input >
+                  <app-image-input
+                    [preview]="preview"
+                    [progress]="progress"
+                    formControlName="fotoPerfil"
+                  ></app-image-input>
                 </div>
               </div>
             </div>
           </form>
-          <hr>
+          <hr />
           <ng-container *ngIf="user">
             <div class="row">
               <div class="col-12" [formGroup]="userForm">
                 <div class="form-group">
                   <label class="" for="">Roles:</label>
                   <app-dyamic-select
-                      *ngIf="rolesList"
-                      [defaultItens]="rolesList"
-                      [closeOnSelect]="false"
-                      [multiple]="true"
-                      [bindLabel]="'name'"
-                      bindValue="id"
-                      [loading]="loading"
-                      [urlFragment]="'role'"
-                      [urlGetDataById]="'role'"
-                      [fieldName]="'name'"
-                      ngDefaultControl
-                      formControlName="roles"
-                      placeholder="Selecionar Role"
+                    *ngIf="rolesList"
+                    [defaultItens]="rolesList"
+                    [closeOnSelect]="false"
+                    [multiple]="true"
+                    [bindLabel]="'name'"
+                    bindValue="id"
+                    [loading]="loading"
+                    [urlFragment]="'role'"
+                    [urlGetDataById]="'role'"
+                    [fieldName]="'name'"
+                    ngDefaultControl
+                    formControlName="roles"
+                    placeholder="Selecionar Role"
                   ></app-dyamic-select>
                 </div>
               </div>
@@ -103,5 +163,4 @@
     </div>
   </div>
 </div>
-<div class="row">
-</div>
+<div class="row"></div>

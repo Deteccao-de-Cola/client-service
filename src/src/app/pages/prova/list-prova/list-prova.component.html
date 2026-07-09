@@ -77,7 +77,7 @@
                     class="text-center" 
                     *ngFor="let value of objectValues(itemValue)">
                     <p *ngIf="!isHtml">{{ value | TrucanteString:[30, '...'] }}</p>
-                    <p *ngIf="isHtml">{{ value | TrucanteString:[90, '...'] }}</p>
+                    <p *ngIf="isHtml">{{ value | TrucanteString:[30, '...'] }}</p>
                     <span></span>
                   </td>
                 </tr>
