@@ -77,9 +77,9 @@ export class GetSolvedByTrainComponent {
         this.correctAnswer[qId] = correctAlt['descricao'];
       }
 
-      if (question['responde']?.[0]) {
+      if (question['respostas']?.[0]) {
         const userAlt = question['alternativas']?.find(
-          (x) => x.id === question['responde'][0]['resposta']
+          (x) => x.id === question['respostas'][0]['resposta']
         );
         if (userAlt) {
           this.userChoices[qId] = userAlt['descricao'];
@@ -91,7 +91,7 @@ export class GetSolvedByTrainComponent {
   calculateStudentMark(resp) {
     let correct = 0, incorrect = 0, unanswered = 0;
     for (const x of resp['data']) {
-      const chosen = x['responde']?.[0]?.resposta;
+      const chosen = x['respostas']?.[0]?.resposta;
       if (chosen == null) {
         unanswered++;
       } else if (x['alternativas']?.find((a) => a.id === chosen)?.alternativaCorreta) {
@@ -146,7 +146,7 @@ export class GetSolvedByTrainComponent {
   }
 
   isAnswerCorrect(item: any): boolean {
-    const chosen = item.responde?.[0]?.resposta;
+    const chosen = item.respostas?.[0]?.resposta;
     return item.alternativas?.find((a) => a.id === chosen)?.alternativaCorreta ?? false;
   }
 

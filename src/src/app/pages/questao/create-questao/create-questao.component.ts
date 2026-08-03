@@ -1,36 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
 import * as Editor from 'ckeditor/build/ckeditor';
 import { Router } from '@angular/router';
-import { DIFICULDADE_OPTIONS, AREA_CONHECIMENTO_OPTIONS } from '../shared/questao';
+import { DIFICULDADE_OPTIONS } from '../shared/questao';
+import { AreaConhecimento } from 'src/app/shared/area-conhecimento/area-conhecimento';
+import { AreaConhecimentoService } from 'src/app/shared/area-conhecimento/area-conhecimento.service';
 
 @Component({
   selector: 'app-create-questao',
   templateUrl: './create-questao.component.html',
   styleUrls: ['./create-questao.component.scss']
 })
-export class CreateQuestaoComponent {
+export class CreateQuestaoComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private baseService: BaseService,
-    private router: Router
+    private router: Router,
+    private areaConhecimentoService: AreaConhecimentoService
   ) { }
-  
+
   loading = false;
   disabled = false;
   public Editor = Editor;
   public Editor2 = Editor;
   dificuldadeOptions = DIFICULDADE_OPTIONS;
-  areaConhecimentoOptions = AREA_CONHECIMENTO_OPTIONS;
+  areaConhecimentoOptions: AreaConhecimento[] = [];
+
+  ngOnInit() {
+    this.areaConhecimentoService.getAll().subscribe(resp => {
+      this.areaConhecimentoOptions = resp['data'];
+    });
+  }
 
   questaoForm = this.fb.group({
     nome: ['', Validators.required],
     descricao: ['', Validators.required],
     idProva: [null, Validators.required],
     dificuldade: [null],
-    areaConhecimento: [null],
+    areaConhecimento: [null, Validators.required],
   });
 
   get nome() { return this.questaoForm.get('nome'); }

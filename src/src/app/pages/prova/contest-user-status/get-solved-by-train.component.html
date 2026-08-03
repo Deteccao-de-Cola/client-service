@@ -42,7 +42,7 @@
                   disabled
                   class="form-check-input"
                   [attr.checked]="
-                    item.responde?.[0]?.resposta === itemAlternativa.id
+                    item.respostas?.[0]?.resposta === itemAlternativa.id
                       ? true
                       : null
                   "
@@ -51,7 +51,7 @@
                 <label
                   [class.correctAnswer]="itemAlternativa.alternativaCorreta"
                   [class.wrongAnswer]="
-                    item.responde?.[0]?.resposta === itemAlternativa.id &&
+                    item.respostas?.[0]?.resposta === itemAlternativa.id &&
                     !itemAlternativa.alternativaCorreta
                   "
                   class="form-check-label"
@@ -62,12 +62,12 @@
             </ng-container>
             <br />
             Respondido em:
-            <span *ngIf="item.responde?.[0]" class="badge badge-light">
+            <span *ngIf="item.respostas?.[0]" class="badge badge-light">
               {{
-                item.responde[0].dataHoraResposta | date: "dd/MM/yyyy H:mm:ss"
+                item.respostas[0].dataHoraResposta | date: "dd/MM/yyyy H:mm:ss"
               }}
             </span>
-            <span *ngIf="!item.responde?.[0]" class="badge badge-light"
+            <span *ngIf="!item.respostas?.[0]" class="badge badge-light"
               >Sem resposta</span
             >
 
