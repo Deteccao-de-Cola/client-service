@@ -99,13 +99,21 @@
   </div>
 
   <ng-container *ngIf="dataLoaded">
-    <div>
-      <h2>Similaridade de Jaccard</h2>
-      <div
-        class="chart-container mb-4"
-        style="position: relative; height: 80vh"
-      >
-        <canvas id="jaccardDistributionChart"></canvas>
+    <h1 *ngIf="provaTitulo" id="provaTitulo" class="mb-3">{{ provaTitulo }}</h1>
+
+    <div id="examStatsCard" class="card mb-4">
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <h4 class="mb-0">Total de Alunos que Responderam</h4>
+        <span class="badge badge-info" style="font-size: 1.1rem">{{
+          totalAlunosResponderam
+        }}</span>
+      </div>
+      <hr class="my-0" />
+      <div class="card-body d-flex align-items-center justify-content-between">
+        <h4 class="mb-0">Total de Questões</h4>
+        <span class="badge badge-info" style="font-size: 1.1rem">{{
+          ProvaData?.length || 0
+        }}</span>
       </div>
     </div>
 
@@ -116,66 +124,125 @@
       </div>
     </div> -->
 
-    <div *ngIf="dataLoaded">
-      <h2>Similaridade Hamming</h2>
-      <div
-        class="chart-container mb-4"
-        style="position: relative; height: 80vh"
-      >
-        <canvas id="hammingDistributionChart"></canvas>
+    <div class="row">
+      <div class="col-md-6">
+        <h2>Estudantes com Indícios de Cola</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="suspicionSummaryChart"></canvas>
+        </div>
       </div>
-    </div>
 
-    <div class="row mt-2">
-      <div class="col-md-12">
+      <div class="col-md-6">
+        <h2>Similaridade de Jaccard</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="jaccardDistributionChart"></canvas>
+        </div>
+      </div>
+
+      <!-- <div class="col-md-6">
+        <h2>Similaridade Hamming</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="hammingDistributionChart"></canvas>
+        </div>
+      </div> -->
+
+      <div class="col-md-6">
         <h4>Ranking de Suspeitos</h4>
         <div
           class="chart-container mb-4"
-          style="position: relative; height: 80vh"
+          style="position: relative; height: 300px"
         >
           <canvas id="rankingSuspeitosChart"></canvas>
         </div>
       </div>
-    </div>
 
-    <div *ngIf="heatmapImage">
-      <h2>Heatmap de Similaridade (Top 25 Suspeitos)</h2>
-      <div class="mb-4">
-        <img
-          [src]="storage_url + heatmapImage"
-          alt="Heatmap de Similaridade Jaccard"
-          style="width: 100%; border-radius: 4px"
-        />
+      <div class="col-md-6" *ngIf="heatmapImage">
+        <h2>Heatmap de Similaridade (Top 25 Suspeitos)</h2>
+        <div class="mb-4 text-center">
+          <img
+            [src]="storage_url + heatmapImage"
+            alt="Heatmap de Similaridade Jaccard"
+            style="max-width: 100%; max-height: 300px; border-radius: 4px"
+          />
+        </div>
       </div>
-    </div>
 
-    <div>
-      <h2>Horário de Entrega por Módulo</h2>
-      <div
-        class="chart-container mb-4"
-        style="position: relative; height: 80vh"
-      >
-        <canvas id="deliveryTimeChart"></canvas>
+      <div class="col-md-6">
+        <h2>Distribuição das Distâncias de Hamming</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="hammingDistanceChart"></canvas>
+        </div>
       </div>
-    </div>
 
-    <div>
-      <h2>Distância Média de Entrega por Faixa de Jaccard</h2>
-      <div
-        class="chart-container mb-4"
-        style="position: relative; height: 80vh"
-      >
-        <canvas id="avgDeliveryByJaccardChart"></canvas>
+      <div class="col-md-6" *ngIf="kmeansChartImage">
+        <h2>Agrupamento por K-means (Distância de Hamming)</h2>
+        <div class="mb-2 text-center">
+          <img
+            [src]="storage_url + kmeansChartImage"
+            alt="Distribuição de clusters K-means"
+            style="max-width: 100%; max-height: 300px; border-radius: 4px"
+          />
+        </div>
+        <div class="table-responsive" *ngIf="kmeansClusterStats.length">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Alunos</th>
+                <th>Distância média intra-cluster</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let stat of kmeansClusterStats">
+                <td>{{ stat.cluster }}</td>
+                <td>{{ stat.size }}</td>
+                <td>{{ stat.avgIntraDistance | number: "1.2-2" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
 
-    <div>
-      <h2>Diferença Média de Entrega × Jaccard</h2>
-      <div
-        class="chart-container mb-4"
-        style="position: relative; height: 80vh"
-      >
-        <canvas id="scatterTimeDiffJaccardChart"></canvas>
+      <div class="col-md-6">
+        <h2>Horário de Entrega por Módulo</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="deliveryTimeChart"></canvas>
+        </div>
+      </div>
+
+      <!-- <div class="col-md-6">
+        <h2>Distância Média de Entrega por Faixa de Jaccard</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="avgDeliveryByJaccardChart"></canvas>
+        </div>
+      </div> -->
+
+      <div class="col-md-6">
+        <h2>Diferença Média de Entrega × Jaccard</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="scatterTimeDiffJaccardChart"></canvas>
+        </div>
       </div>
     </div>
 
@@ -184,7 +251,7 @@
         <h3 class="card-title">Tabela de Suspeição — Top 30</h3>
         <hr />
         <div class="table-responsive">
-          <table class="table table-sm table-hover">
+          <table id="suspicionTable" class="table table-sm table-hover">
             <thead>
               <tr>
                 <th>Usuário</th>
