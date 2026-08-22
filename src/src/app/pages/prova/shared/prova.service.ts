@@ -119,6 +119,12 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'api/detection/comparison', { params });
   }
 
+  getEntregaJaccardAnalytics(force = false): Observable<any> {
+    const params: any = {};
+    if (force) params.force = 1;
+    return this.http.get<any>(this.API_URL + 'api/detection/entrega-jaccard', { params });
+  }
+
   importarCSV(formData: FormData): Observable<any> {
     return this.http.post<any>(this.API_URL + 'api/detection/importar-csv', formData, {
       reportProgress: true,

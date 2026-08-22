@@ -1,5 +1,6 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import Chart from 'chart.js/auto';
+import Swal from 'sweetalert2';
 import { ProvaService } from '../shared/prova.service';
 import { QuestaoService } from '../../questao/shared/questao.service';
 import { UsersService } from '../../user/shared/user.service';
@@ -8,7 +9,7 @@ interface DashboardStats {
   totalProvas: number;
   totalQuestoes: number;
   provasDisponiveis: number;
-  totalUsers: number; 
+  totalUsers: number;
   loading: boolean;
 }
 
@@ -27,6 +28,16 @@ export class DashboardProvaComponent implements OnInit {
   };
 
   permissions: string[] = [];
+  entregaJaccardLoading = true;
+  entregaJaccardRecalculando = false;
+  entregaJaccardCalculadoEm: string | null = null;
+  entregaJaccardTabela: {
+    faixaTempo: string;
+    limiar: number;
+    totalPares: number;
+    paresAcimaDoLimiar: number;
+    percentual: number;
+  }[] = [];
 
   constructor(
     private provaService: ProvaService,
@@ -37,6 +48,10 @@ export class DashboardProvaComponent implements OnInit {
   ngOnInit(): void {
     this.permissions = JSON.parse(localStorage.getItem('permissions') || '[]');
     this.loadDashboardStats();
+
+    if (this.hasPermission('read prova')) {
+      this.loadEntregaJaccardAnalytics();
+    }
   }
 
   hasPermission(permission: string): boolean {
@@ -101,6 +116,124 @@ export class DashboardProvaComponent implements OnInit {
 
   private rolesChart: Chart<'doughnut', number[], string>;
   private areaChart: Chart<'doughnut', number[], string>;
+  private entregaJaccardChart: Chart;
+
+  loadEntregaJaccardAnalytics(force = false): void {
+    this.entregaJaccardLoading = !force;
+    this.entregaJaccardRecalculando = force;
+
+    this.provaService.getEntregaJaccardAnalytics(force).subscribe({
+      next: (data) => {
+        this.entregaJaccardCalculadoEm = data.calculadoEm || null;
+        this.entregaJaccardTabela = data.tabela || [];
+        this.renderEntregaJaccardChart(data);
+        this.entregaJaccardLoading = false;
+        this.entregaJaccardRecalculando = false;
+      },
+      error: () => {
+        this.entregaJaccardLoading = false;
+        this.entregaJaccardRecalculando = false;
+        Swal.fire({
+          icon: 'error',
+          title: 'Erro ao carregar dados',
+          text: 'Não foi possível obter a relação entre tempo de entrega e Índice de Jaccard.',
+        });
+      }
+    });
+  }
+
+  recalcularEntregaJaccard(): void {
+    this.loadEntregaJaccardAnalytics(true);
+  }
+
+  // uma cor categórica por limiar (só 2 séries, fácil de manter distintas)
+  private static readonly CORES_LIMIAR: { [key: string]: string } = {
+    '0.9': '#2a78d6',   // azul
+    '0.98': '#e74c3c',  // vermelho
+  };
+
+  renderEntregaJaccardChart(data: {
+    faixasTempo: string[];
+    totaisPorFaixa: number[];
+    series: {
+      limiar: number;
+      label: string;
+      percentuais: number[];
+      acimaDoLimiar: number[];
+      taxaGeral: number;
+    }[];
+  }) {
+    if (this.entregaJaccardChart) this.entregaJaccardChart.destroy();
+
+    const totaisPorFaixa = data.totaisPorFaixa;
+    const datasets: any[] = [];
+
+    data.series.forEach((serie) => {
+      const cor = DashboardProvaComponent.CORES_LIMIAR[String(serie.limiar)] || '#5e72e4';
+
+      datasets.push({
+        type: 'bar',
+        label: serie.label,
+        data: serie.percentuais,
+        acimaDoLimiar: serie.acimaDoLimiar, // usado só no tooltip, não é um campo padrão do Chart.js
+        backgroundColor: cor,
+        borderColor: 'rgba(0, 0, 0, 0.15)',
+        borderWidth: 1,
+        borderRadius: { topLeft: 4, topRight: 4, bottomLeft: 0, bottomRight: 0 },
+        maxBarThickness: 32,
+        order: 2,
+      });
+
+      datasets.push({
+        type: 'line',
+        label: `${serie.label} — média geral (${serie.taxaGeral}%)`,
+        data: data.faixasTempo.map(() => serie.taxaGeral),
+        borderColor: cor,
+        borderDash: [6, 4],
+        borderWidth: 2,
+        pointRadius: 0,
+        fill: false,
+        order: 1,
+      });
+    });
+
+    this.entregaJaccardChart = new Chart('entregaJaccardChart', {
+      type: 'bar',
+      data: {
+        labels: data.faixasTempo,
+        datasets,
+      },
+      options: {
+        responsive: true,
+        scales: {
+          y: {
+            beginAtZero: true,
+            ticks: { callback: (value) => value + '%' },
+            grid: { color: '#e1e0d9' },
+          },
+          x: {
+            grid: { display: false },
+          },
+        },
+        plugins: {
+          legend: { position: 'top' },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const dataset = ctx.dataset as any;
+                if (dataset.type === 'line') {
+                  return dataset.label;
+                }
+                const acima = dataset.acimaDoLimiar?.[ctx.dataIndex];
+                const total = totaisPorFaixa[ctx.dataIndex];
+                return `${dataset.label}: ${acima}/${total} (${ctx.parsed.y}%)`;
+              },
+            },
+          },
+        },
+      },
+    });
+  }
 
   renderRolesChart(data: { role: string; total: number }[]) {
     if (this.rolesChart) this.rolesChart.destroy();
