@@ -125,6 +125,12 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'api/detection/entrega-jaccard', { params });
   }
 
+  getTestePermutacaoEntregaJaccard(force = false, permutacoes = 2000): Observable<any> {
+    const params: any = { permutacoes };
+    if (force) params.force = 1;
+    return this.http.get<any>(this.API_URL + 'api/detection/entrega-jaccard/permutacao', { params });
+  }
+
   importarCSV(formData: FormData): Observable<any> {
     return this.http.post<any>(this.API_URL + 'api/detection/importar-csv', formData, {
       reportProgress: true,
