@@ -15,14 +15,11 @@ export class JaccardChartComponent implements OnInit {
   usersAnswersArray: any;
   expandedRow: any = null;
   jaccardChart: Chart | null = null;
-  dlChart: Chart | null = null;
-  hammingChart: Chart | null = null;
   scatterJaccardDLChart: Chart | null = null;
   rankingSuspeitosChart: Chart | null = null;
   suspicionSummaryChart: Chart | null = null;
   deliveryTimeChart: Chart | null = null;
   scatterTimeDiffJaccardChart: Chart | null = null;
-  avgDeliveryByJaccardChart: Chart | null = null;
   suspicionTableData: Array<{
     userId: number;
     maxJaccard: number;
@@ -119,14 +116,11 @@ export class JaccardChartComponent implements OnInit {
           try {
             this.generateSuspicionSummaryChart(data.comparison_matrix ?? []);
             this.generateJaccardChart();
-            this.generateDLChart();
-            this.generateHammingChart(data.comparison_matrix ?? []);
             this.generateHammingDistanceChart(data.comparison_matrix ?? []);
             this.generateScatterJaccardDL(data.comparison_matrix ?? []);
             this.generateRankingSuspeitos(data.comparison_matrix ?? []);
             this.generateDeliveryTimeChart(data.comparison_matrix ?? []);
             this.generateScatterTimeDiffJaccard(data.scatter_delivery_jaccard ?? []);
-            this.generateAvgDeliveryByJaccardChart(data.delivery_by_jaccard_range ?? []);
 
           } catch (e) {
             console.error(e);
@@ -140,61 +134,6 @@ export class JaccardChartComponent implements OnInit {
         this.dataLoaded = true;
       }
     })
-  }
-
-  private generateHammingChart(matrix: any[]) {
-    const chartData = this.categorizeSimilarities(matrix, 'hamming_similarity');
-
-    const canvas = document.getElementById('hammingDistributionChart') as HTMLCanvasElement;
-    if (!canvas) return;
-
-    if (this.hammingChart) {
-      this.hammingChart.destroy();
-    }
-
-    this.hammingChart = new Chart(canvas, {
-      type: 'bar',
-      data: {
-        labels: chartData.labels,
-        datasets: [{
-          label: 'Número de Comparações',
-          data: chartData.counts,
-          backgroundColor: ['#ff9999', '#ffcc99', '#ffff99', '#99ff99', '#99ccff'],
-          borderColor: '#000',
-          borderWidth: 1
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          title: {
-            display: true,
-            text: 'Distribuição da Similaridade Hamming',
-            font: { size: 16, weight: 'bold' }
-          },
-          legend: { display: false }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: {
-              display: true,
-              text: 'Número de Comparações',
-              font: { weight: 'bold' }
-            },
-            grid: { color: 'rgba(0, 0, 0, 0.1)' }
-          },
-          x: {
-            title: {
-              display: true,
-              text: 'Faixa de Similaridade',
-              font: { weight: 'bold' }
-            }
-          }
-        }
-      }
-    });
   }
 
   private generateHammingDistanceChart(matrix: any[]) {
@@ -387,108 +326,6 @@ export class JaccardChartComponent implements OnInit {
               font: { weight: 'bold' }
             }
           }
-        }
-      }
-    });
-  }
-
-  private generateDLChart() {
-    if (!this.comparisons?.comparison_matrix) return;
-
-    const chartData = this.categorizeSimilarities(
-      this.comparisons.comparison_matrix,
-      'dl_similarity'
-    );
-
-    const canvas = document.getElementById('dlDistributionChart') as HTMLCanvasElement;
-    if (!canvas) return;
-
-    if (this.dlChart) {
-      this.dlChart.destroy();
-    }
-
-    this.dlChart = new Chart(canvas, {
-      type: 'bar',
-      data: {
-        labels: chartData.labels,
-        datasets: [{
-          label: 'Número de Comparações',
-          data: chartData.counts,
-          backgroundColor: ['#ff9999', '#ffcc99', '#ffff99', '#99ff99', '#99ccff'],
-          borderColor: '#000',
-          borderWidth: 1
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          title: {
-            display: true,
-            text: 'Distribuição da Similaridade Damerau-Levenshtein',
-            font: { size: 16, weight: 'bold' }
-          },
-          legend: { display: false }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: {
-              display: true,
-              text: 'Número de Comparações',
-              font: { weight: 'bold' }
-            },
-            grid: { color: 'rgba(0, 0, 0, 0.1)' }
-          },
-          x: {
-            title: {
-              display: true,
-              text: 'Faixa de Similaridade',
-              font: { weight: 'bold' }
-            }
-          }
-        }
-      }
-    });
-  }
-
-
-  private generateAvgDeliveryByJaccardChart(ranges: any[]) {
-    const canvas = document.getElementById('avgDeliveryByJaccardChart') as HTMLCanvasElement;
-    if (!canvas || !ranges.length) return;
-    if (this.avgDeliveryByJaccardChart) this.avgDeliveryByJaccardChart.destroy();
-
-    this.avgDeliveryByJaccardChart = new Chart(canvas, {
-      type: 'bar',
-      data: {
-        labels: ranges.map(r => r.label),
-        datasets: [{
-          label: 'Diferença média de entrega (min)',
-          data: ranges.map(r => r.avg_diff),
-          backgroundColor: ['rgba(40,167,69,0.8)', 'rgba(40,167,69,0.7)', 'rgba(255,193,7,0.9)', 'rgba(255,99,132,0.8)', 'rgba(220,53,69,0.9)'],
-          borderWidth: 1,
-          borderRadius: 4
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          title: {
-            display: true,
-            text: 'Distância Média de Entrega por Faixa de Jaccard',
-            font: { size: 15, weight: 'bold' }
-          },
-          legend: { display: false },
-          tooltip: {
-            callbacks: {
-              label: (ctx: any) => `Média: ${ranges[ctx.dataIndex].avg_diff}min | ${ranges[ctx.dataIndex].count} pares`
-            }
-          }
-        },
-        scales: {
-          y: { beginAtZero: true, title: { display: true, text: 'Diferença média de entrega (min)', font: { weight: 'bold' } } },
-          x: { title: { display: true, text: 'Faixa de Jaccard', font: { weight: 'bold' } } }
         }
       }
     });
