@@ -1,0 +1,149 @@
+<div class="header py-8 py-lg-8 bg-gradient-success" style="background-color:#80C141;">
+  <div class="separator separator-bottom separator-skew zindex-100">
+    <svg x="0" y="0" viewBox="0 0 2560 100" preserveAspectRatio="none" version="1.1" xmlns="http://www.w3.org/2000/svg">
+      <polygon class="fill-default" points="2560 0 2560 100 0 100"></polygon>
+    </svg>
+  </div>
+</div>
+
+<div class="container mt--6 pb-5">
+  <div class="row justify-content-center align-items-center">
+    <div class="col-lg-5 col-md-7">
+
+      <div class="card bg-secondary shadow border-0">
+        <div class="card-header bg-transparent pb-4">
+          <div class="text-muted text-center mt-2 mb-2"><small>Acesso à Prova</small></div>
+          <div class="btn-wrapper text-center">
+            <h2>TCC-UNB</h2>
+            <p class="text-muted mb-0" style="font-size:0.85rem;">
+              Pesquisa sobre Detecção de Cola em Provas Online
+            </p>
+          </div>
+        </div>
+
+        <div class="card-body px-lg-5 py-lg-5">
+          <div class="alert alert-info text-sm mb-4" role="alert">
+            <strong>Participação voluntária.</strong> Seus dados serão usados exclusivamente para fins acadêmicos.
+            O CPF é opcional — se não quiser informar, deixe o campo em branco.
+          </div>
+
+          <form [formGroup]="guestForm" (ngSubmit)="submitGuest()" role="form">
+
+            <div class="form-group mb-3">
+              <label for="nameInput">Nome completo <span class="text-danger">*</span></label>
+              <div class="input-group input-group-alternative">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="ni ni-single-02"></i></span>
+                </div>
+                <input
+                  formControlName="name"
+                  id="nameInput"
+                  class="form-control"
+                  placeholder="Seu nome completo"
+                  type="text"
+                  autocomplete="name"
+                  (keydown.enter)="submitGuest()"
+                >
+              </div>
+              <div *ngIf="name?.invalid && name?.touched" class="text-danger small mt-1">
+                Nome é obrigatório.
+              </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <label for="cpfInput">CPF <span class="text-muted">(opcional)</span></label>
+              <div class="input-group input-group-alternative">
+                <div class="input-group-prepend">
+                  <span class="input-group-text"><i class="ni ni-badge"></i></span>
+                </div>
+                <input
+                  formControlName="cpf"
+                  id="cpfInput"
+                  class="form-control"
+                  placeholder="000.000.000-00 (opcional)"
+                  type="text"
+                  mask="000.000.000-00"
+                  (keydown.enter)="submitGuest()"
+                >
+              </div>
+              <small class="text-muted">
+                Se informado, permite recuperar o acesso caso a sessão expire.
+              </small>
+            </div>
+
+            <!-- Consentimento -->
+            <div class="form-group mb-4">
+              <div class="custom-control custom-checkbox">
+                <input
+                  class="custom-control-input"
+                  type="checkbox"
+                  id="consentimentoCheck"
+                  formControlName="consentimento"
+                >
+                <label class="custom-control-label text-sm" for="consentimentoCheck">
+                  Li e concordo com os
+                  <a href="#" (click)="abrirTermos($event)">Termos de Consentimento</a>
+                  para participação nesta pesquisa acadêmica. <span class="text-danger">*</span>
+                </label>
+              </div>
+              <div *ngIf="consentimento?.invalid && consentimento?.touched" class="text-danger small mt-1">
+                É necessário aceitar os termos para continuar.
+              </div>
+            </div>
+
+            <div class="text-center mt-3">
+              <app-progress-button
+                class="my-4"
+                [disabled]="guestForm.invalid || disabled || loading"
+                [loading]="loading"
+                (click)="submitGuest()"
+                [message]="'Acessar a Prova'"
+              ></app-progress-button>
+            </div>
+
+          </form>
+
+          <!-- Modal de Termos -->
+          <div *ngIf="modalAberto" class="modal-overlay" (click)="fecharTermos()">
+            <div class="modal-box" (click)="$event.stopPropagation()">
+              <h5 class="font-weight-bold mb-3">Termo de Consentimento Livre e Esclarecido (TCLE)</h5>
+              <div class="modal-body-text">
+                <p><strong>Pesquisa:</strong> Sistema de Detecção de Cola em Provas Online</p>
+                <p><strong>Instituição:</strong> Universidade de Brasília (UnB)</p>
+                <p><strong>Responsável:</strong> Aluno do Curso de Engenharia de Software – TCC</p>
+
+                <p>Você está sendo convidado(a) a participar voluntariamente desta pesquisa acadêmica. Antes de decidir, leia atentamente as informações abaixo:</p>
+
+                <p><strong>1. Objetivo:</strong> Avaliar a usabilidade de uma plataforma para aplicação de provas online com detecção automática de cola.</p>
+
+                <p><strong>2. Procedimento:</strong> Você irá realizar uma prova de múltipla escolha e responder uma breve pesquisa de satisfação sobre a plataforma.</p>
+
+                <p><strong>3. Dados coletados:</strong> Nome (ou apelido), CPF opcional (para re-identificação), respostas da prova e avaliação da experiência na plataforma.</p>
+
+                <p><strong>4. Uso dos dados:</strong> Os dados serão utilizados exclusivamente para fins acadêmicos do TCC. Os resultados poderão ser publicados de forma anonimizada, sem identificação pessoal.</p>
+
+                <p><strong>5. Confidencialidade:</strong> Seus dados pessoais não serão divulgados a terceiros. O CPF, se fornecido, será armazenado de forma segura e usado apenas para vincular sessões do mesmo participante.</p>
+
+                <p><strong>6. Voluntariedade:</strong> Sua participação é totalmente voluntária. Você pode desistir a qualquer momento sem qualquer prejuízo.</p>
+
+                <p><strong>7. Contato:</strong> Em caso de dúvidas, entre em contato com o pesquisador responsável pelo e-mail institucional.</p>
+
+                <p class="mb-0"><em>Ao marcar a caixa de consentimento, você declara ter lido e compreendido este termo e concorda em participar da pesquisa nas condições descritas acima.</em></p>
+              </div>
+              <div class="text-right mt-3">
+                <button class="btn btn-primary btn-sm" (click)="fecharTermos()">Entendi e Fechar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-12 text-center">
+          <a routerLink="/login" class="text-light"><small>Login com conta cadastrada</small></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

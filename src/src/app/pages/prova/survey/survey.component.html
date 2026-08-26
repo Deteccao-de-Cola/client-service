@@ -1,0 +1,78 @@
+<div class="container-fluid mt-4 mb-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex align-items-center">
+            <i class="ni ni-bullet-list-67 mr-3" style="font-size:1.4rem;"></i>
+            <div>
+              <h4 class="mb-0 text-white">Pesquisa de Experiência</h4>
+              <small class="opacity-75">Sua opinião é muito importante para o TCC!</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body px-4 py-4">
+          <p class="text-muted mb-4">
+            Responda às perguntas abaixo sobre sua experiência com a plataforma.
+            Leva menos de 2 minutos.
+          </p>
+
+          <form [formGroup]="surveyForm" (ngSubmit)="submit()">
+
+            <div *ngFor="let pergunta of perguntas; let i = index" class="mb-4">
+              <p class="font-weight-bold mb-2">
+                {{ i + 1 }}. {{ pergunta.texto }}
+              </p>
+
+              <div *ngFor="let opcao of pergunta.opcoes; let j = index" class="custom-control custom-radio mb-1">
+                <input
+                  class="custom-control-input"
+                  type="radio"
+                  [id]="pergunta.id + '_' + i + '_' + j"
+                  [name]="pergunta.id"
+                  [value]="opcao"
+                  [formControlName]="pergunta.id"
+                >
+                <label class="custom-control-label" [for]="pergunta.id + '_' + i + '_' + j">
+                  {{ opcao }}
+                </label>
+              </div>
+
+              <div
+                *ngIf="surveyForm.get(pergunta.id)?.invalid && surveyForm.get(pergunta.id)?.touched"
+                class="text-danger small mt-1"
+              >
+                Por favor, selecione uma opção.
+              </div>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-between align-items-center">
+              <button
+                type="button"
+                class="btn btn-outline-secondary btn-sm"
+                (click)="skipSurvey()"
+              >
+                Pular pesquisa
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-success"
+                [disabled]="surveyForm.invalid || loading"
+              >
+                <span *ngIf="loading" class="spinner-border spinner-border-sm mr-2"></span>
+                Enviar respostas e ver resultado
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

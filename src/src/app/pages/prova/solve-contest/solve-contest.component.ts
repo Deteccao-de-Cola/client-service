@@ -416,13 +416,20 @@ export class SolveContestComponent implements OnInit, OnDestroy {
       
       await this.provaService.saveProvaEndTime(this.dataId).toPromise();
 
+      const isGuest = localStorage.getItem('isGuest') === 'true';
       Swal.fire({
         icon: 'success',
         title: 'Prova Finalizada!',
-        text: 'Sua prova foi finalizada com sucesso.',
-        confirmButtonText: 'Ver Resultado'
+        text: isGuest
+          ? 'Sua prova foi finalizada. Responda uma rápida pesquisa antes de ver o resultado!'
+          : 'Sua prova foi finalizada com sucesso.',
+        confirmButtonText: isGuest ? 'Responder Pesquisa' : 'Ver Resultado',
       }).then(() => {
-        this.router.navigate(['/prova/solved/', this.dataId]);
+        if (isGuest) {
+          this.router.navigate(['/prova/survey', this.dataId]);
+        } else {
+          this.router.navigate(['/prova/solved/', this.dataId]);
+        }
       });
     } catch (error) {
       console.error('Erro ao finalizar prova:', error);
