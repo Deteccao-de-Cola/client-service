@@ -19,6 +19,7 @@ export class JaccardChartComponent implements OnInit {
   hammingChart: Chart | null = null;
   scatterJaccardDLChart: Chart | null = null;
   rankingSuspeitosChart: Chart | null = null;
+  suspicionSummaryChart: Chart | null = null;
   deliveryTimeChart: Chart | null = null;
   scatterTimeDiffJaccardChart: Chart | null = null;
   avgDeliveryByJaccardChart: Chart | null = null;
@@ -31,10 +32,14 @@ export class JaccardChartComponent implements OnInit {
     deliveryTimes: Record<string, string>;
   }> = [];
   ProvaData: any;
+  provaTitulo: string;
   loading = false;
   dataLoaded = false;
   apiError: string | null = null;
   questoesCollapsed = true;
+  kmeansChartImage: string | null = null;
+  kmeansClusterStats: { cluster: string; size: number; avgIntraDistance: number }[] = [];
+  hammingDistanceChart: Chart | null = null;
 
   constructor(
     private provaService: ProvaService,
@@ -49,6 +54,15 @@ export class JaccardChartComponent implements OnInit {
   ngOnInit() {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
     this.loadDataUnified();
+
+    this.provaService.getDataById(this.dataId).subscribe({
+      next: (resp) => {
+        this.provaTitulo = resp['data']?.titulo;
+      },
+      error: (err) => {
+        console.log(err);
+      }
+    });
 
     this.provaService.collectUsersResponses(this.dataId).subscribe({
       next: (res) => {
@@ -77,6 +91,14 @@ export class JaccardChartComponent implements OnInit {
         }
         this.ProvaData = data['contest_info'];
         this.heatmapImage = data.heatmap_image ?? null;
+        this.kmeansChartImage = data.kmeans_chart_image ?? null;
+        this.kmeansClusterStats = Object.entries(data.kmeans_cluster_stats ?? {}).map(
+          ([cluster, stats]: [string, any]) => ({
+            cluster,
+            size: stats.size,
+            avgIntraDistance: stats.avg_intra_distance,
+          })
+        );
         this.comparisons = {
           comparison_matrix: data.comparison_matrix ?? [],
           total_collected: data.total_collected ?? 0
@@ -95,9 +117,11 @@ export class JaccardChartComponent implements OnInit {
 
         setTimeout(() => {
           try {
+            this.generateSuspicionSummaryChart(data.comparison_matrix ?? []);
             this.generateJaccardChart();
             this.generateDLChart();
             this.generateHammingChart(data.comparison_matrix ?? []);
+            this.generateHammingDistanceChart(data.comparison_matrix ?? []);
             this.generateScatterJaccardDL(data.comparison_matrix ?? []);
             this.generateRankingSuspeitos(data.comparison_matrix ?? []);
             this.generateDeliveryTimeChart(data.comparison_matrix ?? []);
@@ -167,6 +191,141 @@ export class JaccardChartComponent implements OnInit {
               text: 'Faixa de Similaridade',
               font: { weight: 'bold' }
             }
+          }
+        }
+      }
+    });
+  }
+
+  private generateHammingDistanceChart(matrix: any[]) {
+    const canvas = document.getElementById('hammingDistanceChart') as HTMLCanvasElement;
+    if (!canvas) return;
+
+    if (this.hammingDistanceChart) {
+      this.hammingDistanceChart.destroy();
+    }
+
+    const distances = matrix
+      .map(item => item.hamming_distance)
+      .filter((d: any) => d !== null && d !== undefined);
+
+    if (!distances.length) return;
+
+    const maxDist = Math.max(...distances);
+    const counts = new Array(maxDist + 1).fill(0);
+    distances.forEach((d: number) => counts[d]++);
+
+    this.hammingDistanceChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: counts.map((_, i) => String(i)),
+        datasets: [{
+          label: 'Quantidade de Pares',
+          data: counts,
+          backgroundColor: '#1f77b4',
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Distribuição das Distâncias de Hamming',
+            font: { size: 16, weight: 'bold' }
+          },
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Quantidade de Pares', font: { weight: 'bold' } },
+            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+          },
+          x: {
+            title: { display: true, text: 'Distância (número de questões diferentes)', font: { weight: 'bold' } },
+            ticks: {
+              autoSkip: false,
+              callback: (_value, index) => {
+                const step = Math.max(1, Math.ceil((maxDist + 1) / 30));
+                return index % step === 0 || index === maxDist ? index : '';
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  private generateSuspicionSummaryChart(matrix: any[]) {
+    const canvas = document.getElementById('suspicionSummaryChart') as HTMLCanvasElement;
+    if (!canvas || !matrix.length) return;
+    if (this.suspicionSummaryChart) this.suspicionSummaryChart.destroy();
+
+    const maxJaccardByUser = new Map<number, number>();
+    matrix.forEach(item => {
+      const jaccard = item.jaccard_index ?? 0;
+      maxJaccardByUser.set(item.user, Math.max(maxJaccardByUser.get(item.user) ?? 0, jaccard));
+      maxJaccardByUser.set(item.compared_with, Math.max(maxJaccardByUser.get(item.compared_with) ?? 0, jaccard));
+    });
+
+    const counts = { 'Não suspeitos': 0, 'Alta': 0, 'Muito alta': 0 };
+    maxJaccardByUser.forEach(maxJaccard => {
+      if (maxJaccard >= 0.9) counts['Muito alta']++;
+      else if (maxJaccard >= 0.7) counts['Alta']++;
+      else counts['Não suspeitos']++;
+    });
+
+    const dataLabelsPlugin = {
+      id: 'barValueLabels',
+      afterDatasetsDraw: (chart: Chart) => {
+        const { ctx } = chart;
+        chart.getDatasetMeta(0).data.forEach((bar: any, i: number) => {
+          const value = chart.data.datasets[0].data[i] as number;
+          ctx.save();
+          ctx.fillStyle = '#212529';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(String(value), bar.x, bar.y - 6);
+          ctx.restore();
+        });
+      }
+    };
+
+    this.suspicionSummaryChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: Object.keys(counts),
+        datasets: [{
+          label: 'Quantidade de Alunos',
+          data: Object.values(counts),
+          backgroundColor: ['#0ca30c', '#fab219', '#d03b3b'],
+          borderWidth: 0,
+          borderRadius: 4
+        }]
+      },
+      plugins: [dataLabelsPlugin],
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Estudantes com Indícios de Cola',
+            font: { size: 16, weight: 'bold' }
+          },
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: { display: true, text: 'Quantidade de Alunos', font: { weight: 'bold' } },
+            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+          },
+          x: {
+            title: { display: true, text: 'Nível de Suspeita', font: { weight: 'bold' } }
           }
         }
       }
@@ -340,7 +499,7 @@ export class JaccardChartComponent implements OnInit {
     if (!canvas || !scatterData.length) return;
     if (this.scatterTimeDiffJaccardChart) this.scatterTimeDiffJaccardChart.destroy();
 
-    const points = scatterData.filter((x) => { return x.avg_diff < 1000 && x.jaccard_index > 0.7 }).map(d => ({
+    const points = scatterData.filter((x) => { return x.avg_diff < 800 && x.jaccard_index > 0.7 }).map(d => ({
       x: d.avg_diff,
       y: d.jaccard_index,
       label: `U${d.user} × U${d.compared_with}`
@@ -385,7 +544,8 @@ export class JaccardChartComponent implements OnInit {
         scales: {
           x: {
             title: { display: true, text: 'Diferença média de entrega (min)', font: { weight: 'bold' } },
-            beginAtZero: true
+            beginAtZero: true,
+            max: 60
           },
           y: {
             min: 0.7, max: 1,
@@ -713,6 +873,10 @@ export class JaccardChartComponent implements OnInit {
         scales: { x: { min: 0, max: 1, title: { display: true, text: 'Índice Jaccard máximo', font: { weight: 'bold' } } } }
       }
     });
+  }
+
+  get totalAlunosResponderam(): number {
+    return this.usersAnswersArray ? Object.keys(this.usersAnswersArray).length : 0;
   }
 
   get hasTimeData(): boolean {
