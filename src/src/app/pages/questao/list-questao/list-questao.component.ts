@@ -33,7 +33,7 @@ export class ListQuestaoComponent extends DynamicTableComponent {
     'opcaoCorreta', 
     'idProva',
     'alternativas',
-    'responde'
+    'respostas'
   ];
   
   urlFragment = "questoes"; 

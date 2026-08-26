@@ -3,10 +3,12 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { BaseService } from 'src/app/shared/base.service';
 import Swal from 'sweetalert2';
 import { convertInitData } from 'src/app/shared/utils';
-import { Questao, DIFICULDADE_OPTIONS, AREA_CONHECIMENTO_OPTIONS } from '../shared/questao';
+import { Questao, DIFICULDADE_OPTIONS } from '../shared/questao';
 import { QuestaoService } from '../shared/questao.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import * as Editor from 'ckeditor/build/ckeditor';
+import { AreaConhecimento } from 'src/app/shared/area-conhecimento/area-conhecimento';
+import { AreaConhecimentoService } from 'src/app/shared/area-conhecimento/area-conhecimento.service';
 
 @Component({
   selector: 'app-update-questao',
@@ -19,7 +21,8 @@ export class UpdateQuestaoComponent {
     private baseService: BaseService,
     private questaoService: QuestaoService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private areaConhecimentoService: AreaConhecimentoService
   ) { }
 
   active: number;
@@ -35,14 +38,14 @@ export class UpdateQuestaoComponent {
   tCorrection: string | undefined;
   loadingCorrectionSelection = false;
   dificuldadeOptions = DIFICULDADE_OPTIONS;
-  areaConhecimentoOptions = AREA_CONHECIMENTO_OPTIONS;
+  areaConhecimentoOptions: AreaConhecimento[] = [];
 
   questaoForm = this.fb.group({
     nome: ['', [Validators.required, Validators.maxLength(255)]],
     descricao: ['', Validators.required],
     idProva: [null],
     dificuldade: [null],
-    areaConhecimento: [null],
+    areaConhecimento: [null, Validators.required],
   });
 
   get nome() { return this.questaoForm.get('nome'); }
@@ -57,11 +60,12 @@ export class UpdateQuestaoComponent {
 
   getData(resp) {
     this.questao = resp;
-    
+
     convertInitData(resp, this.questaoForm);
-    
-    if (resp.idProva) {
-      this.idProva.setValue(resp.idProva);
+
+    const idProva = resp.provas?.[0]?.id;
+    if (idProva) {
+      this.idProva.setValue(idProva);
     }
   }
 
@@ -89,6 +93,9 @@ export class UpdateQuestaoComponent {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
     this.questaoService.getDataById(this.dataId).subscribe((resp) => {
       this.getData(resp['data']);
+    });
+    this.areaConhecimentoService.getAll().subscribe(resp => {
+      this.areaConhecimentoOptions = resp['data'];
     });
     /*
     this.questaoService.getCorrection(this.dataId).subscribe(

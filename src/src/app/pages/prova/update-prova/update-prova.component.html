@@ -157,8 +157,8 @@
               <label>Tipo</label>
               <select class="form-control" formControlName="tipo">
                 <option value="">Selecione</option>
-                <option *ngFor="let t of tiposDisponiveis" [value]="t">
-                  {{ t }}
+                <option *ngFor="let t of tiposDisponiveis" [value]="t.sigla">
+                  {{ t.sigla }}
                 </option>
               </select>
             </div>

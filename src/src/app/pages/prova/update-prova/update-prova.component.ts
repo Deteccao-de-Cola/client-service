@@ -7,6 +7,8 @@ import { ProvaService } from '../shared/prova.service';
 import { AplicacaoProva, Prova } from '../shared/prova';
 import { Observable, Subject } from 'rxjs';
 import { List } from 'src/app/shared/models/list';
+import { AreaConhecimento } from 'src/app/shared/area-conhecimento/area-conhecimento';
+import { AreaConhecimentoService } from 'src/app/shared/area-conhecimento/area-conhecimento.service';
 
 @Component({
   selector: 'app-update-prova',
@@ -15,19 +17,20 @@ import { List } from 'src/app/shared/models/list';
 })
 export class UpdateProvaComponent {
   constructor(
-    private fb: FormBuilder, 
-    private baseService: BaseService, 
-    private provaService: ProvaService, 
-    private route: ActivatedRoute
+    private fb: FormBuilder,
+    private baseService: BaseService,
+    private provaService: ProvaService,
+    private route: ActivatedRoute,
+    private areaConhecimentoService: AreaConhecimentoService
   ) {}
-  
+
   @Input() cursoId: number;
   form!: FormGroup;
   loading = false;
   disabled = false;
   prova: Prova;
   aplicacoes: AplicacaoProva[] = [];
-  tiposDisponiveis = ['CN', 'COD', 'HUM', 'MAT'];
+  tiposDisponiveis: AreaConhecimento[] = [];
   editingAplicacao: AplicacaoProva | null = null;
   errorMessages: ValidationErrors;
   dataId: number;
@@ -107,6 +110,9 @@ export class UpdateProvaComponent {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
     this.provaService.getDataById(this.dataId).subscribe((resp) => {
       this.getData(resp['data']);
+    });
+    this.areaConhecimentoService.getAll().subscribe(resp => {
+      this.tiposDisponiveis = resp['data'];
     });
   }
 
