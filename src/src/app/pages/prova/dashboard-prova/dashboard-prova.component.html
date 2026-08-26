@@ -86,7 +86,9 @@
       <div class="col-md-4 mb-3" *ngIf="hasPermission('read questao')">
         <div class="card border-0 notification-card shadow-sm">
           <div class="card-body text-center">
-            <p class="text-muted small mb-2">Questões por área de conhecimento</p>
+            <p class="text-muted small mb-2">
+              Questões por área de conhecimento
+            </p>
             <canvas id="areaChart" style="max-height: 220px"></canvas>
           </div>
         </div>
@@ -164,6 +166,86 @@
       </div>
     </div>
   </div>
+  <div class="col-md-12" *ngIf="hasPermission('read prova')">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="mb-0">
+        <i class="fas fa-user-clock me-2"></i>
+        Tempo de entrega x Índice de Jaccard
+      </h4>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-12 mb-3">
+        <div class="card border-0 notification-card shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div>
+                <p class="text-muted small mb-0">
+                  Percentual de pares com Jaccard ≥ 0.90 e ≥ 0.98 por faixa de
+                  diferença no horário de entrega (todas as provas)
+                </p>
+                <p
+                  class="text-muted small mb-0"
+                  *ngIf="entregaJaccardCalculadoEm"
+                >
+                  Calculado em
+                  {{ entregaJaccardCalculadoEm | date: "dd/MM/yyyy HH:mm" }}
+                </p>
+              </div>
+              <button
+                class="btn btn-outline-dark d-flex align-items-center gap-2"
+                (click)="recalcularEntregaJaccard()"
+                [disabled]="entregaJaccardLoading || entregaJaccardRecalculando"
+              >
+                <i
+                  class="fa fa-refresh"
+                  [class.fa-spin]="entregaJaccardRecalculando"
+                ></i>
+                <span>Recalcular</span>
+              </button>
+            </div>
+            <div *ngIf="entregaJaccardLoading" class="text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Carregando...</span>
+              </div>
+            </div>
+            <canvas
+              id="entregaJaccardChart"
+              style="max-height: 320px"
+              [hidden]="entregaJaccardLoading"
+            ></canvas>
+
+            <div
+              class="table-responsive mt-4"
+              *ngIf="!entregaJaccardLoading && entregaJaccardTabela.length"
+            >
+              <table class="table table-sm table-borderless mb-0">
+                <thead>
+                  <tr class="text-muted small">
+                    <th>Faixa de tempo</th>
+                    <th>Limiar</th>
+                    <th class="text-end">Total de pares (N)</th>
+                    <th class="text-end">Acima do limiar (N)</th>
+                    <th class="text-end">Percentual</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let linha of entregaJaccardTabela">
+                    <td>{{ linha.faixaTempo }}</td>
+                    <td>≥ {{ linha.limiar }}</td>
+                    <td class="text-end">{{ linha.totalPares }}</td>
+                    <td class="text-end">{{ linha.paresAcimaDoLimiar }}</td>
+                    <td class="text-end">{{ linha.percentual }}%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="col-md-12">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h4 class="mb-0">
