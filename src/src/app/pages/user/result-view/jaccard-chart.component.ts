@@ -15,6 +15,7 @@ export class JaccardChartComponent implements OnInit {
   usersAnswersArray: any;
   expandedRow: any = null;
   jaccardChart: Chart | null = null;
+  dlChart: Chart | null = null;
   scatterJaccardDLChart: Chart | null = null;
   rankingSuspeitosChart: Chart | null = null;
   suspicionSummaryChart: Chart | null = null;
@@ -32,6 +33,7 @@ export class JaccardChartComponent implements OnInit {
   provaTitulo: string;
   loading = false;
   dataLoaded = false;
+  rebootingCalcs = false;
   apiError: string | null = null;
   questoesCollapsed = true;
   kmeansChartImage: string | null = null;
@@ -72,7 +74,29 @@ export class JaccardChartComponent implements OnInit {
   }
 
   recalculate() {
+    this.reset();
     this.loadDataUnified(true);
+  }
+
+  private reset() {
+    this.rebootingCalcs = true;
+    this.apiError = null;
+    this.expandedRow = null;
+    this.ProvaData = null;
+    this.heatmapImage = null;
+    this.kmeansChartImage = null;
+    this.kmeansClusterStats = [];
+    this.comparisons = null;
+    this.suspicionTableData = [];
+
+    if (this.jaccardChart) { this.jaccardChart.destroy(); this.jaccardChart = null; }
+    if (this.dlChart) { this.dlChart.destroy(); this.dlChart = null; }
+    if (this.scatterJaccardDLChart) { this.scatterJaccardDLChart.destroy(); this.scatterJaccardDLChart = null; }
+    if (this.rankingSuspeitosChart) { this.rankingSuspeitosChart.destroy(); this.rankingSuspeitosChart = null; }
+    if (this.suspicionSummaryChart) { this.suspicionSummaryChart.destroy(); this.suspicionSummaryChart = null; }
+    if (this.deliveryTimeChart) { this.deliveryTimeChart.destroy(); this.deliveryTimeChart = null; }
+    if (this.scatterTimeDiffJaccardChart) { this.scatterTimeDiffJaccardChart.destroy(); this.scatterTimeDiffJaccardChart = null; }
+    if (this.hammingDistanceChart) { this.hammingDistanceChart.destroy(); this.hammingDistanceChart = null; }
   }
 
   private loadDataUnified(force = false) {
@@ -84,6 +108,7 @@ export class JaccardChartComponent implements OnInit {
           this.apiError = 'Nenhum dado retornado pela API.';
           this.loading = false;
           this.dataLoaded = true;
+          this.rebootingCalcs = false;
           return;
         }
         this.ProvaData = data['contest_info'];
@@ -111,11 +136,13 @@ export class JaccardChartComponent implements OnInit {
         }));
         this.loading = false;
         this.dataLoaded = true;
+        this.rebootingCalcs = false;
 
         setTimeout(() => {
           try {
             this.generateSuspicionSummaryChart(data.comparison_matrix ?? []);
             this.generateJaccardChart();
+            this.generateDLChart();
             this.generateHammingDistanceChart(data.comparison_matrix ?? []);
             this.generateScatterJaccardDL(data.comparison_matrix ?? []);
             this.generateRankingSuspeitos(data.comparison_matrix ?? []);
@@ -132,6 +159,7 @@ export class JaccardChartComponent implements OnInit {
         this.apiError = 'Erro ao carregar os dados de comparação.';
         this.loading = false;
         this.dataLoaded = true;
+        this.rebootingCalcs = false;
       }
     })
   }
@@ -305,6 +333,66 @@ export class JaccardChartComponent implements OnInit {
           title: {
             display: true,
             text: 'Distribuição da Similaridade Jaccard',
+            font: { size: 16, weight: 'bold' }
+          },
+          legend: { display: false }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            title: {
+              display: true,
+              text: 'Número de Comparações',
+              font: { weight: 'bold' }
+            },
+            grid: { color: 'rgba(0, 0, 0, 0.1)' }
+          },
+          x: {
+            title: {
+              display: true,
+              text: 'Faixa de Similaridade',
+              font: { weight: 'bold' }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  private generateDLChart() {
+    if (!this.comparisons?.comparison_matrix) return;
+
+    const chartData = this.categorizeSimilarities(
+      this.comparisons.comparison_matrix,
+      'dl_similarity'
+    );
+
+    const canvas = document.getElementById('dlDistributionChart') as HTMLCanvasElement;
+    if (!canvas) return;
+
+    if (this.dlChart) {
+      this.dlChart.destroy();
+    }
+
+    this.dlChart = new Chart(canvas, {
+      type: 'bar',
+      data: {
+        labels: chartData.labels,
+        datasets: [{
+          label: 'Número de Comparações',
+          data: chartData.counts,
+          backgroundColor: ['#ff9999', '#ffcc99', '#ffff99', '#99ff99', '#99ccff'],
+          borderColor: '#000',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          title: {
+            display: true,
+            text: 'Distribuição da Similaridade Damerau-Levenshtein',
             font: { size: 16, weight: 'bold' }
           },
           legend: { display: false }

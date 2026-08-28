@@ -31,7 +31,7 @@
     </button>
   </div>
 
-  <div class="prova-info card mb-4" *ngIf="dataLoaded && ProvaData?.length">
+  <div class="prova-info card mb-4" *ngIf="dataLoaded && !rebootingCalcs && ProvaData?.length">
     <div class="card-body">
       <h3
         class="card-title d-flex justify-content-between align-items-center"
@@ -98,7 +98,7 @@
     </div>
   </div>
 
-  <ng-container *ngIf="dataLoaded">
+  <ng-container *ngIf="dataLoaded && !rebootingCalcs">
     <h1 *ngIf="provaTitulo" id="provaTitulo" class="mb-3">{{ provaTitulo }}</h1>
 
     <div id="examStatsCard" class="card mb-4">
@@ -135,6 +135,16 @@
           style="position: relative; height: 300px"
         >
           <canvas id="jaccardDistributionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <h2>Similaridade de Damerau-Levenshtein</h2>
+        <div
+          class="chart-container mb-4"
+          style="position: relative; height: 300px"
+        >
+          <canvas id="dlDistributionChart"></canvas>
         </div>
       </div>
 
