@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Subscription, switchMap, takeWhile, timer } from 'rxjs';
 import { ProvaService } from '../../prova/shared/prova.service';
 import { ActivatedRoute } from '@angular/router';
 import { environment } from 'src/environments/environment';
@@ -10,7 +11,7 @@ Chart.register(...registerables);
   templateUrl: './jaccard-chart.component.html',
   styleUrls: ['./jaccard-chart.component.scss']
 })
-export class JaccardChartComponent implements OnInit {
+export class JaccardChartComponent implements OnInit, OnDestroy {
   dataId: number;
   usersAnswersArray: any;
   expandedRow: any = null;
@@ -39,6 +40,8 @@ export class JaccardChartComponent implements OnInit {
   kmeansChartImage: string | null = null;
   kmeansClusterStats: { cluster: string; size: number; avgIntraDistance: number }[] = [];
   hammingDistanceChart: Chart | null = null;
+  statusFila: string | null = null;
+  private acompanhamento?: Subscription;
 
   constructor(
     private provaService: ProvaService,
@@ -73,6 +76,10 @@ export class JaccardChartComponent implements OnInit {
     })
   }
 
+  ngOnDestroy() {
+    this.acompanhamento?.unsubscribe();
+  }
+
   recalculate() {
     this.reset();
     this.loadDataUnified(true);
@@ -102,66 +109,101 @@ export class JaccardChartComponent implements OnInit {
   private loadDataUnified(force = false) {
     this.loading = true;
     this.apiError = null;
+    this.statusFila = null;
     this.provaService.generateUnifiedReport(this.dataId, 0.2, 'both', force).subscribe({
       next: (data) => {
-        if (!data) {
-          this.apiError = 'Nenhum dado retornado pela API.';
-          this.loading = false;
-          this.dataLoaded = true;
-          this.rebootingCalcs = false;
+        // 202: a análise entrou na fila, então acompanha pelo status até terminar
+        if (data?.processamentoId) {
+          this.acompanharProcessamento(data.processamentoId);
           return;
         }
-        this.ProvaData = data['contest_info'];
-        this.heatmapImage = data.heatmap_image ?? null;
-        this.kmeansChartImage = data.kmeans_chart_image ?? null;
-        this.kmeansClusterStats = Object.entries(data.kmeans_cluster_stats ?? {}).map(
-          ([cluster, stats]: [string, any]) => ({
-            cluster,
-            size: stats.size,
-            avgIntraDistance: stats.avg_intra_distance,
-          })
-        );
-        this.comparisons = {
-          comparison_matrix: data.comparison_matrix ?? [],
-          total_collected: data.total_collected ?? 0
-        };
-
-        this.suspicionTableData = (data.suspicion_table ?? []).slice(0, 30).map((d: any) => ({
-          userId: d.user_id,
-          maxJaccard: d.max_jaccard,
-          suspiciousPairs: d.suspicious_pairs,
-          suspiciousPairIds: d.suspicious_pair_ids ?? [],
-          modules: d.modules,
-          deliveryTimes: d.delivery_times
-        }));
-        this.loading = false;
-        this.dataLoaded = true;
-        this.rebootingCalcs = false;
-
-        setTimeout(() => {
-          try {
-            this.generateSuspicionSummaryChart(data.comparison_matrix ?? []);
-            this.generateJaccardChart();
-            this.generateDLChart();
-            this.generateHammingDistanceChart(data.comparison_matrix ?? []);
-            this.generateScatterJaccardDL(data.comparison_matrix ?? []);
-            this.generateRankingSuspeitos(data.comparison_matrix ?? []);
-            this.generateDeliveryTimeChart(data.comparison_matrix ?? []);
-            this.generateScatterTimeDiffJaccard(data.scatter_delivery_jaccard ?? []);
-
-          } catch (e) {
-            console.error(e);
-          }
-        }, 50);
+        this.exibirAnalise(data);
       },
       error: (err) => {
         console.log(err);
-        this.apiError = 'Erro ao carregar os dados de comparação.';
-        this.loading = false;
-        this.dataLoaded = true;
-        this.rebootingCalcs = false;
+        this.exibirErro('Erro ao carregar os dados de comparação.');
       }
     })
+  }
+
+  private acompanharProcessamento(processamentoId: number) {
+    this.acompanhamento?.unsubscribe();
+    this.acompanhamento = timer(0, 5000).pipe(
+      switchMap(() => this.provaService.getStatusProcessamento(processamentoId)),
+      takeWhile((res) => res.status === 'pendente' || res.status === 'processando', true)
+    ).subscribe({
+      next: (res) => {
+        if (res.status === 'pendente') {
+          this.statusFila = `Na fila (posição ${res.posicao})`;
+        } else if (res.status === 'processando') {
+          this.statusFila = 'Processando a análise';
+        } else if (res.status === 'concluido') {
+          this.exibirAnalise(res.resultado);
+        } else {
+          this.exibirErro(res.erro ?? 'Falha ao processar a análise.');
+        }
+      },
+      error: (err) => {
+        console.log(err);
+        this.exibirErro('Erro ao consultar o andamento da análise.');
+      }
+    });
+  }
+
+  private exibirErro(mensagem: string) {
+    this.apiError = mensagem;
+    this.loading = false;
+    this.dataLoaded = true;
+    this.rebootingCalcs = false;
+  }
+
+  private exibirAnalise(data: any) {
+    if (!data) {
+      this.exibirErro('Nenhum dado retornado pela API.');
+      return;
+    }
+    this.ProvaData = data['contest_info'];
+    this.heatmapImage = data.heatmap_image ?? null;
+    this.kmeansChartImage = data.kmeans_chart_image ?? null;
+    this.kmeansClusterStats = Object.entries(data.kmeans_cluster_stats ?? {}).map(
+      ([cluster, stats]: [string, any]) => ({
+        cluster,
+        size: stats.size,
+        avgIntraDistance: stats.avg_intra_distance,
+      })
+    );
+    this.comparisons = {
+      comparison_matrix: data.comparison_matrix ?? [],
+      total_collected: data.total_collected ?? 0
+    };
+
+    this.suspicionTableData = (data.suspicion_table ?? []).slice(0, 30).map((d: any) => ({
+      userId: d.user_id,
+      maxJaccard: d.max_jaccard,
+      suspiciousPairs: d.suspicious_pairs,
+      suspiciousPairIds: d.suspicious_pair_ids ?? [],
+      modules: d.modules,
+      deliveryTimes: d.delivery_times
+    }));
+    this.loading = false;
+    this.dataLoaded = true;
+    this.rebootingCalcs = false;
+
+    setTimeout(() => {
+      try {
+        this.generateSuspicionSummaryChart(data.comparison_matrix ?? []);
+        this.generateJaccardChart();
+        this.generateDLChart();
+        this.generateHammingDistanceChart(data.comparison_matrix ?? []);
+        this.generateScatterJaccardDL(data.comparison_matrix ?? []);
+        this.generateRankingSuspeitos(data.comparison_matrix ?? []);
+        this.generateDeliveryTimeChart(data.comparison_matrix ?? []);
+        this.generateScatterTimeDiffJaccard(data.scatter_delivery_jaccard ?? []);
+
+      } catch (e) {
+        console.error(e);
+      }
+    }, 50);
   }
 
   private generateHammingDistanceChart(matrix: any[]) {

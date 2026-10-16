@@ -119,6 +119,10 @@ export class ProvaService {
     return this.http.get<any>(this.API_URL + 'api/detection/comparison', { params });
   }
 
+  getStatusProcessamento(processamentoId: number): Observable<any> {
+    return this.http.get<any>(this.API_URL + `api/detection/status/${processamentoId}`);
+  }
+
   getEntregaJaccardAnalytics(force = false): Observable<any> {
     const params: any = {};
     if (force) params.force = 1;
