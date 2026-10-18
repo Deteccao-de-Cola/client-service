@@ -35,15 +35,15 @@ export class CreateQuestaoComponent implements OnInit {
   }
 
   questaoForm = this.fb.group({
-    nome: ['', Validators.required],
     descricao: ['', Validators.required],
+    observacao: ['', Validators.required],
     idProva: [null, Validators.required],
     dificuldade: [null],
     areaConhecimento: [null, Validators.required],
   });
 
-  get nome() { return this.questaoForm.get('nome'); }
   get descricao() { return this.questaoForm.get('descricao'); }
+  get observacao() { return this.questaoForm.get('observacao'); }
   get idProva() { return this.questaoForm.get('idProva'); }
   get dificuldade() { return this.questaoForm.get('dificuldade'); }
   get areaConhecimento() { return this.questaoForm.get('areaConhecimento'); }

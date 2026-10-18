@@ -22,8 +22,8 @@ export interface AplicacaoProva {
 export interface Questao {
   id?: number;
   idQuestao: number;
-  nome: string;
   descricao: string;
+  observacao: string;
   opcaoCorreta: number;
   idProva: number;
   alternativas?: Alternativa[];

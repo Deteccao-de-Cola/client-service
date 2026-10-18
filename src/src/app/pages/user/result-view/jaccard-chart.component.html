@@ -66,7 +66,7 @@
             <tbody>
               <tr *ngFor="let questao of ProvaData; let i = index">
                 <td>{{ i + 1 }}</td>
-                <td>{{ questao.nome }}</td>
+                <td [innerHTML]="questao.descricao"></td>
                 <td class="text-center">
                   <span
                     class="dificuldade-badge text-center"

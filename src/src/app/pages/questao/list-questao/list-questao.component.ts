@@ -6,6 +6,8 @@ import { DynamicTableComponent } from 'src/app/shared/dynamic-table/dynamic-tabl
 import { LOCALE_ID } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ListTableService } from 'src/app/services/list-table/list-table.service';
+import { AreaConhecimento } from 'src/app/shared/area-conhecimento/area-conhecimento';
+import { AreaConhecimentoService } from 'src/app/shared/area-conhecimento/area-conhecimento.service';
 
 @Component({
   selector: 'app-list-questoes',
@@ -19,13 +21,14 @@ export class ListQuestaoComponent extends DynamicTableComponent {
     public baseService: BaseService,
     public router: ActivatedRoute,
     private fb: FormBuilder,
-    private questaoService: QuestaoService
+    private questaoService: QuestaoService,
+    private areaConhecimentoService: AreaConhecimentoService
   ) {
     super(locale, listTableService, baseService, router);
   }
 
   customId = "idQuestao";
-  searchable = ["nome"]; 
+  searchable = ["descricao"]; 
   tableName = "Questões";
   
   filter = [
@@ -40,16 +43,27 @@ export class ListQuestaoComponent extends DynamicTableComponent {
   isHtml = true;
   roleName = "questao";
 
+  areaConhecimentoOptions: AreaConhecimento[] = [];
+
   questaoForm = this.fb.group({
-    nome: [''], 
-    idProva: [null] 
+    descricao: [''],
+    idProva: [null],
+    areaConhecimento: [null as string | null]
   });
 
-  get nome() { return this.questaoForm.get('nome'); }
+  get descricao() { return this.questaoForm.get('descricao'); }
   get idProva() { return this.questaoForm.get('idProva'); }
-  
+  get areaConhecimento() { return this.questaoForm.get('areaConhecimento'); }
+
   public isCollapsed = true;
   showLoad = true;
+
+  ngOnInit() {
+    super.ngOnInit();
+    this.areaConhecimentoService.getAll().subscribe(resp => {
+      this.areaConhecimentoOptions = resp['data'];
+    });
+  }
 
   remapFilterParams($ev) {
     if ($ev?.prova) {
@@ -59,7 +73,7 @@ export class ListQuestaoComponent extends DynamicTableComponent {
   }
 
   getData(page: number, query: string) {
-    this.questaoService.listAll('questoes', page, query, 'nome', this.questaoForm.value).subscribe(
+    this.questaoService.listAll('questoes', page, query, 'descricao', this.questaoForm.value).subscribe(
       (resp) => {
         this.items = resp;
         this.showLoad = false;

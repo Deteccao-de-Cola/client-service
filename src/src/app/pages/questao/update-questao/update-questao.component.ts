@@ -41,15 +41,15 @@ export class UpdateQuestaoComponent {
   areaConhecimentoOptions: AreaConhecimento[] = [];
 
   questaoForm = this.fb.group({
-    nome: ['', [Validators.required, Validators.maxLength(255)]],
     descricao: ['', Validators.required],
+    observacao: ['', Validators.required],
     idProva: [null],
     dificuldade: [null],
     areaConhecimento: [null, Validators.required],
   });
 
-  get nome() { return this.questaoForm.get('nome'); }
   get descricao() { return this.questaoForm.get('descricao'); }
+  get observacao() { return this.questaoForm.get('observacao'); }
   get idProva() { return this.questaoForm.get('idProva'); }
   get dificuldade() { return this.questaoForm.get('dificuldade'); }
   get areaConhecimento() { return this.questaoForm.get('areaConhecimento'); }
@@ -119,7 +119,7 @@ export class UpdateQuestaoComponent {
   }
 
   get isValid() {
-    return this.questaoForm.controls['nome'].valid;
+    return this.questaoForm.controls['descricao'].valid;
   }
 
   onSubmit() {

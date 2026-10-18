@@ -19,7 +19,7 @@ export class SelectableQuestaoListComponent extends BaseListComponent {
   @Input() areaConhecimento: string | null = null;
   @Output() selectedQuestionsEvent = new EventEmitter<number[]>;
 
-  itemName = 'nome';
+  itemName = 'descricao';
   namedRoute = 'questao';
   isCollapsed = true;
   questaosData: List;
@@ -30,7 +30,7 @@ export class SelectableQuestaoListComponent extends BaseListComponent {
   questaoForm = this.fb.group({
     page: 0,
     per_page: 15,
-    nome: [''],
+    descricao: [''],
     areaConhecimento: [null as string | null]
   });
 
@@ -38,7 +38,7 @@ export class SelectableQuestaoListComponent extends BaseListComponent {
     this.getData(this.page, this.query);
   }
 
-  get nome() { return this.questaoForm.get('nome'); }
+  get descricao() { return this.questaoForm.get('descricao'); }
   get pageForms() { return this.questaoForm.get('page'); }
   get per_page() { return this.questaoForm.get('per_page'); }
 
@@ -53,7 +53,7 @@ export class SelectableQuestaoListComponent extends BaseListComponent {
   }
 
   getData(page: number, query: string) {
-    this.nome.setValue(this.query);
+    this.descricao.setValue(this.query);
     this.pageForms.setValue(this.page);
     this.per_page.setValue(15);
     this.questaoForm.get('areaConhecimento').setValue(this.areaConhecimento);

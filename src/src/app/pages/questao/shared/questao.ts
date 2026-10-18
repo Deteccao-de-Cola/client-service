@@ -1,7 +1,7 @@
 export interface Questao {
   id: number;
-  nome: string;
   descricao: string;
+  observacao: string;
   dificuldade?: 'FACIL' | 'MEDIA' | 'DIFICIL' | 'MUITO_DIFICIL' | null;
   areaConhecimento?: string | null;
   provas?: any[];
