@@ -5,7 +5,7 @@
       <div class="card-header bg-white border-0">
         <div class="row justify-content-between align-items-center">
           <div class="col-auto">
-            <h3 class="mb-0">{{ titulo.value || "Importar Prova via CSV" }}</h3>
+            <h3 class="mb-0">Importar Prova via CSV</h3>
           </div>
           <div class="ml-auto">
             <button
@@ -24,44 +24,50 @@
       <div class="card-body">
         <form [formGroup]="importForm">
           <div class="pl-lg-4">
-            <!-- Título + Metadados comuns -->
+            <!-- Identificação da prova: o título é montado no backend a partir destes campos -->
             <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="titulo"
-                  >Título da Prova <span class="text-danger">*</span></label
+              <div class="form-group col-md-3">
+                <label for="anoAplicacao"
+                  >Ano de Aplicação <span class="text-danger">*</span></label
                 >
                 <input
-                  type="text"
-                  id="titulo"
+                  type="number"
+                  id="anoAplicacao"
                   class="form-control"
-                  formControlName="titulo"
-                  (input)="onTituloChange()"
-                  placeholder="Ex: 3 ano - matutino - 2B - ABCD"
+                  formControlName="anoAplicacao"
+                  placeholder="Ex: 2025"
                 />
-                <small class="form-text text-muted">
-                  Preenchido automaticamente a partir dos campos abaixo. Pode
-                  ser editado.
-                </small>
                 <div
-                  *ngIf="titulo.invalid && titulo.touched"
+                  *ngIf="anoAplicacao.invalid && anoAplicacao.touched"
+                  class="text-danger"
+                >
+                  <small>Informe um ano entre 2000 e 2100.</small>
+                </div>
+              </div>
+
+              <div class="form-group col-md-3">
+                <label for="serie"
+                  >Série <span class="text-danger">*</span></label
+                >
+                <select
+                  id="serie"
+                  class="form-control"
+                  formControlName="serie"
+                >
+                  <option [ngValue]="null">Selecione...</option>
+                  <option [ngValue]="1">1º Ano</option>
+                  <option [ngValue]="2">2º Ano</option>
+                  <option [ngValue]="3">3º Ano</option>
+                </select>
+                <div
+                  *ngIf="serie.invalid && serie.touched"
                   class="text-danger"
                 >
                   <small>Campo obrigatório.</small>
                 </div>
               </div>
 
-              <div class="form-group col-md-6">
-                <label for="grupo">Grupo da Turma</label>
-                <input
-                  type="text"
-                  id="grupo"
-                  class="form-control text-uppercase"
-                  formControlName="grupo"
-                  placeholder="Ex: ABCD (inferido do arquivo COD se vazio)"
-                />
-              </div>
-
-              <div class="form-group col-md-4">
+              <div class="form-group col-md-3">
                 <label for="periodo"
                   >Período <span class="text-danger">*</span></label
                 >
@@ -82,48 +88,48 @@
                 </div>
               </div>
 
-              <div class="form-group col-md-4">
-                <label for="semestre"
-                  >Semestre <span class="text-danger">*</span></label
+              <div class="form-group col-md-3">
+                <label for="bimestre"
+                  >Bimestre <span class="text-danger">*</span></label
                 >
                 <select
-                  id="semestre"
+                  id="bimestre"
                   class="form-control"
-                  formControlName="semestre"
+                  formControlName="bimestre"
                 >
                   <option value="">Selecione...</option>
                   <option value="1B">1º Bimestre</option>
                   <option value="2B">2º Bimestre</option>
                 </select>
                 <div
-                  *ngIf="semestre.invalid && semestre.touched"
+                  *ngIf="bimestre.invalid && bimestre.touched"
                   class="text-danger"
                 >
                   <small>Campo obrigatório.</small>
                 </div>
               </div>
+            </div>
 
-              <div class="form-group col-md-4">
-                <label for="turma_ano"
-                  >Ano da Turma <span class="text-danger">*</span></label
-                >
-                <select
-                  id="turma_ano"
-                  class="form-control"
-                  formControlName="turma_ano"
-                >
-                  <option [ngValue]="null">Selecione...</option>
-                  <option [ngValue]="1">1º Ano</option>
-                  <option [ngValue]="2">2º Ano</option>
-                  <option [ngValue]="3">3º Ano</option>
-                </select>
+            <div class="form-group">
+              <label>Turmas <span class="text-danger">*</span></label>
+              <div class="turmas-grade">
                 <div
-                  *ngIf="turma_ano.invalid && turma_ano.touched"
-                  class="text-danger"
+                  *ngFor="let letra of letrasTurma"
+                  class="custom-control custom-checkbox"
                 >
-                  <small>Campo obrigatório.</small>
+                  <input
+                    type="checkbox"
+                    class="custom-control-input"
+                    [id]="'turma_' + letra"
+                    [checked]="turmasSelecionadas.has(letra)"
+                    (change)="toggleTurma(letra)"
+                  />
+                  <label class="custom-control-label" [for]="'turma_' + letra">{{ letra }}</label>
                 </div>
               </div>
+              <small class="form-text text-muted">
+                Marque as turmas em que esta prova foi aplicada (ao menos uma).
+              </small>
             </div>
           </div>
         </form>
@@ -135,7 +141,8 @@
       <div class="card-header bg-white border-0">
         <h3 class="mb-0">Áreas de Conhecimento</h3>
         <small class="text-muted"
-          >Selecione ao menos um arquivo CSV para importar.</small
+          >Selecione ao menos um arquivo CSV para importar. O gabarito é
+          opcional e só vale para a área que tiver arquivo de respostas.</small
         >
       </div>
 
@@ -147,6 +154,7 @@
                 <tr>
                   <th>Área</th>
                   <th>Arquivo CSV</th>
+                  <th>Gabarito (opcional)</th>
                 </tr>
               </thead>
               <tbody>
@@ -167,6 +175,20 @@
                       />
                       <label class="custom-file-label" [for]="area.campo">
                         {{ area.nomeArquivo || "Selecionar arquivo .csv..." }}
+                      </label>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="custom-file">
+                      <input
+                        type="file"
+                        [id]="area.campoGabarito"
+                        class="custom-file-input"
+                        accept=".csv"
+                        (change)="onArquivoChange($event, area, 'gabarito')"
+                      />
+                      <label class="custom-file-label" [for]="area.campoGabarito">
+                        {{ area.nomeGabarito || "Selecionar gabarito .csv..." }}
                       </label>
                     </div>
                   </td>

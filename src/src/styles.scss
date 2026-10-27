@@ -3,3 +3,22 @@
 /* Importing Bootstrap SCSS file. */
 @import 'bootstrap/scss/bootstrap';
 @import "~@ng-select/ng-select/themes/default.theme.css";
+
+// Turmas (A a X) nas telas de prova: grade de células fixas, no máximo 12 por linha.
+// O checkbox do tema reserva 3rem antes do texto (feito para rótulos longos);
+// aqui a caixa fica a 0,5rem da letra, para cada letra ficar junto da sua caixa
+.turmas-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 3.5rem);
+  max-width: 42rem;
+  row-gap: 0.5rem;
+
+  .custom-control {
+    padding-left: 1.75rem;
+  }
+
+  .custom-control-label::before,
+  .custom-control-label::after {
+    left: -1.75rem;
+  }
+}

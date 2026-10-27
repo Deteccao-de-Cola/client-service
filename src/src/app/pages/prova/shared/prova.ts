@@ -2,6 +2,11 @@ export interface Prova {
   idProva: number;
   id: number;
   titulo: string;
+  anoAplicacao: number;
+  serie: '1' | '2' | '3';
+  periodo: 'matutino' | 'vespertino';
+  bimestre: '1B' | '2B';
+  turmas?: string[];
   tempoMaximo: number | null;
   salvarTempoResposta: boolean;
   aplicacoes?: AplicacaoProva[];

@@ -9,7 +9,7 @@
           <div class="col-auto ml-auto">
             <button
               (click)="onSubmit()"
-              [disabled]="!provaForm.valid || disabled"
+              [disabled]="!formValido || disabled"
               class="btn btn-outline-success"
               type="submit"
             >
@@ -23,26 +23,71 @@
         <form (ngSubmit)="onSubmit()" [formGroup]="provaForm" id="provaForms">
           <div class="pl-lg-4">
             <div class="form-row">
-              <div class="form-group col-md-6">
-                <label for="titulo">Título da Prova</label>
+              <div class="form-group col-md-3">
+                <label for="anoAplicacao">Ano de Aplicação</label>
                 <input
-                  type="text"
-                  id="titulo"
+                  type="number"
+                  id="anoAplicacao"
                   class="form-control"
-                  formControlName="titulo"
-                  placeholder="Digite o título da prova"
+                  formControlName="anoAplicacao"
+                  placeholder="Ex: 2025"
                 />
                 <div
-                  *ngIf="titulo.invalid && (titulo.dirty || titulo.touched)"
+                  *ngIf="anoAplicacao.invalid && (anoAplicacao.dirty || anoAplicacao.touched)"
                   class="text-danger"
                 >
-                  <div *ngIf="titulo.hasError('required')">
-                    Título da prova é obrigatório.
-                  </div>
-                  <div *ngIf="titulo.hasError('unique')">
-                    Título da prova já está em uso.
+                  <small>Informe um ano entre 2000 e 2100.</small>
+                </div>
+              </div>
+
+              <div class="form-group col-md-3">
+                <label for="serie">Série</label>
+                <select id="serie" class="form-control" formControlName="serie">
+                  <option value="">Selecione...</option>
+                  <option value="1">1º Ano</option>
+                  <option value="2">2º Ano</option>
+                  <option value="3">3º Ano</option>
+                </select>
+              </div>
+
+              <div class="form-group col-md-3">
+                <label for="periodo">Período</label>
+                <select id="periodo" class="form-control" formControlName="periodo">
+                  <option value="">Selecione...</option>
+                  <option value="matutino">Matutino</option>
+                  <option value="vespertino">Vespertino</option>
+                </select>
+              </div>
+
+              <div class="form-group col-md-3">
+                <label for="bimestre">Bimestre</label>
+                <select id="bimestre" class="form-control" formControlName="bimestre">
+                  <option value="">Selecione...</option>
+                  <option value="1B">1º Bimestre</option>
+                  <option value="2B">2º Bimestre</option>
+                </select>
+              </div>
+
+              <div class="form-group col-md-12">
+                <label>Turmas</label>
+                <div class="turmas-grade">
+                  <div
+                    *ngFor="let letra of letrasTurma"
+                    class="custom-control custom-checkbox"
+                  >
+                    <input
+                      type="checkbox"
+                      class="custom-control-input"
+                      [id]="'turma_' + letra"
+                      [checked]="turmasSelecionadas.has(letra)"
+                      (change)="toggleTurma(letra)"
+                    />
+                    <label class="custom-control-label" [for]="'turma_' + letra">{{ letra }}</label>
                   </div>
                 </div>
+                <small class="form-text text-muted">
+                  Marque as turmas em que esta prova foi aplicada (ao menos uma).
+                </small>
               </div>
 
               <div class="form-group col-md-6">
