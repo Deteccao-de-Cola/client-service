@@ -31,12 +31,10 @@ export class CreateProvaComponent {
     serie: ['', { validators: [Validators.required] }],
     periodo: ['', { validators: [Validators.required] }],
     bimestre: ['', { validators: [Validators.required] }],
-    tempoMaximo: [null],
     salvarTempoResposta: [false]
   });
 
   get anoAplicacao() { return this.provaForms.get('anoAplicacao'); }
-  get tempoMaximo() { return this.provaForms.get('tempoMaximo'); }
   get salvarTempoResposta() { return this.provaForms.get('salvarTempoResposta'); }
 
   get formValido(): boolean {

@@ -35,22 +35,6 @@ describe('SolveContestComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should initialize timer if tempoMaximo is set', () => {
-    component.provaInfo = { tempoMaximo: 60 };
-    spyOn(component, 'initializeTimer');
-    
-    component.loadProvaData();
-    
-    // Would be called after successful API response
-    // expect(component.initializeTimer).toHaveBeenCalled();
-  });
-
-  it('should format time correctly', () => {
-    expect(component.formatTime(125)).toBe('02:05');
-    expect(component.formatTime(3600)).toBe('60:00');
-    expect(component.formatTime(59)).toBe('00:59');
-  });
-
   it('should get alternative letter correctly', () => {
     expect(component.getAlternativeLetter(0)).toBe('A');
     expect(component.getAlternativeLetter(1)).toBe('B');
@@ -69,16 +53,4 @@ describe('SolveContestComponent', () => {
     expect(component.getUnansweredCount()).toBe(2);
   });
 
-  it('should calculate time percentage correctly', () => {
-    component.totalTime = 3600; // 60 minutes
-    component.timeRemaining = 1800; // 30 minutes
-    
-    expect(component.getTimePercentage()).toBe(50);
-  });
-
-  it('should stop timer on destroy', () => {
-    spyOn(component, 'stopTimer');
-    component.ngOnDestroy();
-    expect(component.stopTimer).toHaveBeenCalled();
-  });
 });
