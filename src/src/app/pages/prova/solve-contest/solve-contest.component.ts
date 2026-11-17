@@ -1,9 +1,8 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProvaService } from '../shared/prova.service';
 import Swal from 'sweetalert2';
-import { interval, Subscription } from 'rxjs';
 import { Questao } from '../shared/prova';
 import { QuestaoService } from '../../questao/shared/questao.service';
 
@@ -12,7 +11,7 @@ import { QuestaoService } from '../../questao/shared/questao.service';
   templateUrl: './solve-contest.component.html',
   styleUrls: ['./solve-contest.component.scss']
 })
-export class SolveContestComponent implements OnInit, OnDestroy {
+export class SolveContestComponent implements OnInit {
   questionList: any[] = [];
   currentQuestion: Questao | null = null;
   totalQuestions = 0;
@@ -21,11 +20,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
   isCollapsed = true;
   submittingProva = false;
 
-  
-  timeRemaining = 0; 
-  totalTime = 0;
-  timerSubscription: Subscription | null = null;
-  timerStarted = false;
 
   provaInfo: any = null;
   dataId: number = null;
@@ -33,7 +27,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
   questionForm = this.fb.group({
     idQuestao: [null]
   });
-  inicioUsuario: any;
 
   constructor(
     public questaoService: QuestaoService,
@@ -124,10 +117,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
     });
   }
 
-  ngOnDestroy(): void {
-    this.stopTimer();
-  }
-
   loadProvaData(): void {
     this.loadQuestions();
   }
@@ -138,19 +127,13 @@ export class SolveContestComponent implements OnInit, OnDestroy {
       next: (resp) => {
         const data = resp?.data || resp;
         this.provaInfo = {
-          tempoMaximo:     data.tempoMaximo,
-          dataHoraInicio:  data.dataHoraInicio,
           salvarTempoResposta: data.salvarTempoResposta,
         };
         this.questionList = data?.questionList || data?.questoes || [];
         this.totalQuestions = this.questionList.length;
-        this.inicioUsuario = data.dataHoraInicioUsuario;
 
         if (this.questionList.length > 0) {
           this.loadQuestion(this.questionList[0].idQuestao || this.questionList[0].id);
-          if (this.provaInfo.tempoMaximo) {
-            this.initializeTimer();
-          }
         } else {
           this.loading = false;
           Swal.fire({
@@ -210,97 +193,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
         this.loading = false;
       }
     });
-  }
-
-  initializeTimer(): void {
-    const tempoMaximoMinutos = this.provaInfo.tempoMaximo;
-    this.totalTime = tempoMaximoMinutos * 60; // converte para segundos
-
-
-    if (this.provaInfo.dataHoraInicio) {
-      // dataHoraInicioUsuario
-
-      const dataInicio = new Date(this.inicioUsuario);
-      const agora = new Date();
-      const tempoDecorrido = Math.floor((agora.getTime() - dataInicio.getTime()) / 1000);
-      this.timeRemaining = Math.max(0, this.totalTime - tempoDecorrido);
-      console.log({"Time remaining": this.timeRemaining, "Tempo decorrido:": tempoDecorrido, "Agora:": agora, "DatahoraInicio:": dataInicio, "AgoraT:":  agora.getTime(), "DataInicioTimeT":  dataInicio.getTime()})
-    } else {
-      this.timeRemaining = this.totalTime;
-    }
-
-    this.startTimer();
-  }
-
-  startTimer(): void {
-    if (this.timerSubscription) {
-      return; 
-    }
-
-    this.timerStarted = true;
-    this.timerSubscription = interval(1000).subscribe(() => {
-      if (this.timeRemaining > 0) {
-        this.timeRemaining--;
-        
-        if (this.timeRemaining === 300 && this.timeRemaining > 0) {
-          Swal.fire({
-            icon: 'warning',
-            title: 'Atenção!',
-            text: 'Faltam apenas 5 minutos para o fim da prova!',
-            timer: 3000,
-            showConfirmButton: false,
-            toast: true,
-            position: 'top-end'
-          });
-        }
-
-        if (this.timeRemaining === 60) {
-          Swal.fire({
-            icon: 'warning',
-            title: 'Atenção!',
-            text: 'Falta apenas 1 minuto para o fim da prova!',
-            timer: 3000,
-            showConfirmButton: false,
-            toast: true,
-            position: 'top-end'
-          });
-        }
-      } else {
-        this.stopTimer();
-        this.timeExpired();
-      }
-    });
-  }
-
-  stopTimer(): void {
-    if (this.timerSubscription) {
-      this.timerSubscription.unsubscribe();
-      this.timerSubscription = null;
-    }
-  }
-
-  timeExpired(): void {
-    Swal.fire({
-      icon: 'warning',
-      title: 'Tempo Esgotado!',
-      text: 'O tempo da prova acabou. Sua prova será finalizada automaticamente.',
-      confirmButtonText: 'OK',
-      allowOutsideClick: false,
-      allowEscapeKey: false
-    }).then(() => {
-      this.endAttempt();
-    });
-  }
-
-  formatTime(seconds: number): string {
-    const minutes = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  }
-
-  getTimePercentage(): number {
-    if (this.totalTime === 0) return 100;
-    return (this.timeRemaining / this.totalTime) * 100;
   }
 
   prevInQueue(): void {
@@ -409,7 +301,6 @@ export class SolveContestComponent implements OnInit, OnDestroy {
 
   async endAttempt(): Promise<void> {
     this.submittingProva = true;
-    this.stopTimer();
 
     try {
       await this.sendAnswerToServer();

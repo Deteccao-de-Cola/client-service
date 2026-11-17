@@ -25,11 +25,6 @@
                       </strong>
                       
                       <p class="mb-1">
-                        <small class="text-muted">Tempo Máximo:</small><br>
-                        <strong>{{ item.tempoMaximo }} min</strong>
-                      </p>
-
-                      <p class="mb-1">
                         <small class="text-muted">Aplicação:</small><br>
                         <small>
                           {{ item.dataHoraAplicacao | date:'dd/MM/yyyy':'':'pt-BR' }}
@@ -96,10 +91,6 @@
                   <div class="mb-2">
                     <strong class="d-block">Título:</strong>
                     <span>{{ item.titulo | TrucanteString:[30, '...'] }}</span>
-                  </div>
-                  <div class="mb-2">
-                    <strong class="d-block">Tempo Máximo:</strong>
-                    <span>{{ item.tempoMaximo }} min</span>
                   </div>
                   <div class="mb-2">
                     <strong class="d-block">Aplicação:</strong>

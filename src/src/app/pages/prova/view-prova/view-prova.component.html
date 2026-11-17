@@ -5,11 +5,6 @@
       <h5>{{ ProvaData.titulo }}</h5>
     </div>
 
-    <div class="mb-3" *ngIf="ProvaData.tempoMaximo">
-      <strong>Tempo Máximo:</strong> <br>
-      <span class="badge badge-info">{{ ProvaData.tempoMaximo }} minutos</span>
-    </div>
-
     <div class="mb-3" *ngIf="ProvaData.dataHoraAplicacao">
       <strong>Data de Aplicação:</strong> <br>
       <span class="badge badge-primary">{{ ProvaData.dataHoraAplicacao | date:'dd/MM/yyyy HH:mm' }}</span>

@@ -7,7 +7,6 @@ export interface Prova {
   periodo: 'matutino' | 'vespertino';
   bimestre: '1B' | '2B';
   turmas?: string[];
-  tempoMaximo: number | null;
   salvarTempoResposta: boolean;
   aplicacoes?: AplicacaoProva[];
   questoes?: Questao[];
@@ -20,7 +19,6 @@ export interface AplicacaoProva {
   dataHoraInicio: string;
   dataHoraFim: string;
   titulo?: string;
-  tempoMaximo?: number | null;
   salvarTempoResposta?: boolean;
 }
 

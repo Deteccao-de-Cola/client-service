@@ -51,7 +51,6 @@ export class UpdateProvaComponent {
     serie: ['', { validators: [Validators.required] }],
     periodo: ['', { validators: [Validators.required] }],
     bimestre: ['', { validators: [Validators.required] }],
-    tempoMaximo: [null as number | null],
     salvarTempoResposta: [false]
   });
 
@@ -65,7 +64,6 @@ export class UpdateProvaComponent {
   get serie() { return this.provaForm.get('serie'); }
   get periodo() { return this.provaForm.get('periodo'); }
   get bimestre() { return this.provaForm.get('bimestre'); }
-  get tempoMaximo() { return this.provaForm.get('tempoMaximo'); }
   get salvarTempoResposta() { return this.provaForm.get('salvarTempoResposta'); }
 
   get formValido(): boolean {
@@ -80,7 +78,6 @@ export class UpdateProvaComponent {
       serie: this.prova.serie,
       periodo: this.prova.periodo,
       bimestre: this.prova.bimestre,
-      tempoMaximo: this.prova.tempoMaximo,
       salvarTempoResposta: this.prova.salvarTempoResposta,
     });
     this.turmasSelecionadas = new Set(this.prova.turmas || []);
