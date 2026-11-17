@@ -23,6 +23,8 @@ import { AssignMultipleRolesComponent } from './role-assignment/assign-role.comp
 import { DynamicVideoListModule } from 'src/app/shared/dynamic-video-list/dynamic-video-list.module';
 import { JaccardChartComponent } from './result-view/jaccard-chart.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { DynamicPaginatorModule } from 'src/app/shared/dynamic-paginator/dynamic-paginator.module';
+import { SearchTableModule } from 'src/app/shared/search-table/search-table.module';
 
 
 @NgModule({
@@ -54,7 +56,9 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
     LoaderModule,
     DynamicVideoListModule,
     FormsModule,
-    NgbTooltipModule
+    NgbTooltipModule,
+    DynamicPaginatorModule,
+    SearchTableModule
   ],
   exports:[
     UpdateUserComponent,

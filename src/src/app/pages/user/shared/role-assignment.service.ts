@@ -1,6 +1,6 @@
 // src/app/services/role-assignment.service.ts
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
 
@@ -38,8 +38,12 @@ export class RoleAssignmentService {
     });
   }
 
-  getUsers(): Observable<any[]> {
-    return this.http.get<User[]>(`${this.API_URL}users`);
+  getUsers(page: number = 1, query: string = ''): Observable<any> {
+    let queryParams = new HttpParams();
+    queryParams = queryParams.append("page", page);
+    queryParams = queryParams.append("search", query);
+
+    return this.http.get<any>(`${this.API_URL}users`, {params: queryParams});
   }
 
   getRoles(): Observable<Role[]> {

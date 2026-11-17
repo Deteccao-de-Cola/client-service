@@ -13,7 +13,10 @@
       justify-content: center;
     "
   >
-    <h1 class="text-muted mr-4">Realizando comparações</h1>
+    <div class="mr-4">
+      <h1 class="text-muted">Realizando comparações</h1>
+      <p *ngIf="statusFila" class="text-muted mb-0">{{ statusFila }}</p>
+    </div>
     <app-loader></app-loader>
   </div>
 
@@ -63,7 +66,7 @@
             <tbody>
               <tr *ngFor="let questao of ProvaData; let i = index">
                 <td>{{ i + 1 }}</td>
-                <td>{{ questao.nome }}</td>
+                <td [innerHTML]="questao.descricao"></td>
                 <td class="text-center">
                   <span
                     class="dificuldade-badge text-center"

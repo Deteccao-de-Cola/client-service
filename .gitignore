@@ -1,3 +1,6 @@
+# node_modules (qualquer nível, ex: src/ckeditor/node_modules)
+**/node_modules/
+
 # Laravel (back)
 back/vendor/
 back/node_modules/
@@ -55,3 +58,6 @@ $RECYCLE.BIN/
 
 # Build artifacts
 dist-front.zip
+
+# Secrets
+.env

@@ -79,11 +79,11 @@ export class ContestUserStatusComponent implements OnInit {
     return questionResults.map((question, index) => {
       const isCorrect = question.correct === 1;
       return new TreeviewItem({
-        text: `Questão ${index + 1} - ${question.nome || 'Sem título'}`,
+        text: `Questão ${index + 1} - ${(question.descricao || 'Sem título').replace(/<[^>]*>/g, '')}`,
         value: {
           data: question.idQuestao,
           root: false,
-          name: question.nome,
+          name: question.descricao,
           total: 1,
           hits: isCorrect ? 1 : 0,
           mistakes: isCorrect ? 0 : 1

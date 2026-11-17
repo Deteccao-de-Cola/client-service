@@ -41,10 +41,17 @@ export class UpdateProvaComponent {
   totalItemsInDatabase = 0;
   selectedItems = [];
   peopleInput = new Subject<string>();
-  
+
+  // Turmas possíveis (A a X) e as marcadas para a prova
+  readonly letrasTurma = 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('');
+  turmasSelecionadas = new Set<string>();
+
   provaForm = this.fb.group({
-    titulo: ['', { validators: [Validators.required] }],
-    tempoMaximo: [null],
+    anoAplicacao: [null as number | null, [Validators.required, Validators.min(2000), Validators.max(2100)]],
+    serie: ['', { validators: [Validators.required] }],
+    periodo: ['', { validators: [Validators.required] }],
+    bimestre: ['', { validators: [Validators.required] }],
+    tempoMaximo: [null as number | null],
     salvarTempoResposta: [false]
   });
 
@@ -54,16 +61,37 @@ export class UpdateProvaComponent {
     dataHoraFim:    ['', { validators: [Validators.required] }],
   });
 
-  get titulo() { return this.provaForm.get('titulo'); }
+  get anoAplicacao() { return this.provaForm.get('anoAplicacao'); }
+  get serie() { return this.provaForm.get('serie'); }
+  get periodo() { return this.provaForm.get('periodo'); }
+  get bimestre() { return this.provaForm.get('bimestre'); }
   get tempoMaximo() { return this.provaForm.get('tempoMaximo'); }
   get salvarTempoResposta() { return this.provaForm.get('salvarTempoResposta'); }
+
+  get formValido(): boolean {
+    return this.provaForm.valid && this.turmasSelecionadas.size > 0;
+  }
 
   getData(resp) {
     this.prova = resp;
     this.aplicacoes = resp.aplicacoes || [];
-    this.titulo.setValue(this.prova.titulo);
-    this.tempoMaximo.setValue(this.prova.tempoMaximo);
-    this.salvarTempoResposta.setValue(this.prova.salvarTempoResposta);
+    this.provaForm.patchValue({
+      anoAplicacao: this.prova.anoAplicacao,
+      serie: this.prova.serie,
+      periodo: this.prova.periodo,
+      bimestre: this.prova.bimestre,
+      tempoMaximo: this.prova.tempoMaximo,
+      salvarTempoResposta: this.prova.salvarTempoResposta,
+    });
+    this.turmasSelecionadas = new Set(this.prova.turmas || []);
+  }
+
+  toggleTurma(letra: string) {
+    if (this.turmasSelecionadas.has(letra)) {
+      this.turmasSelecionadas.delete(letra);
+    } else {
+      this.turmasSelecionadas.add(letra);
+    }
   }
 
   saveAplicacao() {
@@ -129,7 +157,9 @@ export class UpdateProvaComponent {
   onSubmit() {
     this.toggleSubmit();
     
-    this.provaService.updateDataInputs(this.dataId, this.provaForm.value).subscribe(() => {
+    const dados = { ...this.provaForm.value, turmas: [...this.turmasSelecionadas].sort() };
+
+    this.provaService.updateDataInputs(this.dataId, dados).subscribe(() => {
       this.provaService.getDataById(this.dataId).subscribe((resp) => {
         this.getData(resp['data']);
       });
@@ -150,7 +180,7 @@ export class UpdateProvaComponent {
         position: 'top-end',
         icon: 'error',
         title: 'Erro ao atualizar prova',
-        text: error.error?.message || 'Ocorreu um erro',
+        text: error.error?.errors?.turmas?.[0] || error.error?.message || 'Ocorreu um erro',
         showConfirmButton: true
       });
     });

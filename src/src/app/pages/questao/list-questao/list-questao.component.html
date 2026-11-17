@@ -18,19 +18,19 @@
           <div class="card-body">
             <form [formGroup]="questaoForm">
               <div class="row">
-                <div class="col-md-6">
+                <div class="col-md-5">
                   <div class="form-group">
-                    <label for="nome">Nome da Questão</label>
+                    <label for="descricao">Descrição da Questão</label>
                     <input
                       type="text"
                       class="form-control"
-                      id="nome"
-                      formControlName="nome"
-                      placeholder="Buscar por nome..."
+                      id="descricao"
+                      formControlName="descricao"
+                      placeholder="Buscar por descrição..."
                     />
                   </div>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                   <div class="form-group">
                     <label for="idProva">Filtrar por Prova</label>
                     <app-dyamic-select
@@ -47,13 +47,31 @@
                     ></app-dyamic-select>
                   </div>
                 </div>
+                <div class="col-md-3">
+                  <div class="form-group">
+                    <label for="areaConhecimento">Área de Conhecimento</label>
+                    <select
+                      class="form-control"
+                      id="areaConhecimento"
+                      formControlName="areaConhecimento"
+                    >
+                      <option [ngValue]="null">Todas</option>
+                      <option
+                        *ngFor="let option of areaConhecimentoOptions"
+                        [value]="option.sigla"
+                      >
+                        {{ option.sigla }}
+                      </option>
+                    </select>
+                  </div>
+                </div>
               </div>
               <div class="row">
                 <div class="col-12 text-right">
                   <button
                     type="button"
                     class="btn btn-primary"
-                    (click)="getData(1, nome.value)"
+                    (click)="getData(1, descricao.value)"
                   >
                     <i class="fa fa-search"></i> Buscar
                   </button>

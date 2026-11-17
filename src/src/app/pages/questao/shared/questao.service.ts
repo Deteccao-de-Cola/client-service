@@ -14,7 +14,7 @@ export class QuestaoService {
   listAll(endpoint: string, page: number, query: string, fieldName: string, filters?: any): Observable<any> {
     let params = new HttpParams()
       .set('page', page.toString())
-      .set('nome', query || '');
+      .set('descricao', query || '');
 
     if (filters?.idProva) {
       params = params.set('idProva', filters.idProva);
@@ -47,14 +47,14 @@ export class QuestaoService {
     return this.http.delete(this.API_URL + 'questoes/' + id);
   }
 
-  verifyUnique(nome: string): Observable<any> {
-    return this.http.post(this.API_URL + 'questoes/verify-unique', { nome });
+  verifyUnique(descricao: string): Observable<any> {
+    return this.http.post(this.API_URL + 'questoes/verify-unique', { descricao });
   }
 
   getStudentQuestions(filters?: any): Observable<any> {
     let params = new HttpParams();
     
-    if (filters?.nome) params = params.set('nome', filters.nome);
+    if (filters?.descricao) params = params.set('descricao', filters.descricao);
     if (filters?.idProva) params = params.set('idProva', filters.idProva);
     if (filters?.questionType) params = params.set('questionType', filters.questionType);
     if (filters?.questionMode) params = params.set('questionMode', filters.questionMode);

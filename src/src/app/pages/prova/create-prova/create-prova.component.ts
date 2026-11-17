@@ -21,22 +21,35 @@ export class CreateProvaComponent {
   loading = false;
   disabled = false;
   errorMessages: ValidationErrors;
-  
+
+  // Turmas possíveis (A a X) e as marcadas para a prova
+  readonly letrasTurma = 'ABCDEFGHIJKLMNOPQRSTUVWX'.split('');
+  turmasSelecionadas = new Set<string>();
+
   provaForms = this.fb.group({
-    titulo: ['', {
-      validators: [Validators.required],
-      asyncValidators: [
-        //CustomAsyncValidatorss.uniqueNameValidator(this.provaService, 'titulo', 'verify-unique')
-      ],
-      updateOn: 'blur'
-    }],
+    anoAplicacao: [new Date().getFullYear() as number | null, [Validators.required, Validators.min(2000), Validators.max(2100)]],
+    serie: ['', { validators: [Validators.required] }],
+    periodo: ['', { validators: [Validators.required] }],
+    bimestre: ['', { validators: [Validators.required] }],
     tempoMaximo: [null],
     salvarTempoResposta: [false]
   });
 
-  get titulo() { return this.provaForms.get('titulo'); }
+  get anoAplicacao() { return this.provaForms.get('anoAplicacao'); }
   get tempoMaximo() { return this.provaForms.get('tempoMaximo'); }
   get salvarTempoResposta() { return this.provaForms.get('salvarTempoResposta'); }
+
+  get formValido(): boolean {
+    return this.provaForms.valid && this.turmasSelecionadas.size > 0;
+  }
+
+  toggleTurma(letra: string) {
+    if (this.turmasSelecionadas.has(letra)) {
+      this.turmasSelecionadas.delete(letra);
+    } else {
+      this.turmasSelecionadas.add(letra);
+    }
+  }
 
   toggleSubmit() {
     if (this.loading === true) {
@@ -48,14 +61,12 @@ export class CreateProvaComponent {
     }
   }
 
-  get isValid() { return this.provaForms.controls['titulo'].valid; }
-
-  get isTouched() { return this.provaForms.controls['titulo'].touched; }
-
   onSubmit() {
     this.toggleSubmit();
-    
-    this.provaService.create(this.provaForms.value).subscribe(resp => {
+
+    const dados = { ...this.provaForms.value, turmas: [...this.turmasSelecionadas].sort() };
+
+    this.provaService.create(dados).subscribe(resp => {
       Swal.fire({
         position: 'top-end',
         icon: 'success',
@@ -72,7 +83,7 @@ export class CreateProvaComponent {
         position: 'top-end',
         icon: 'error',
         title: 'Erro ao criar prova',
-        text: error.error?.message || 'Ocorreu um erro',
+        text: error.error?.errors?.turmas?.[0] || error.error?.message || 'Ocorreu um erro',
         showConfirmButton: true
       });
     });

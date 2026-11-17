@@ -17,7 +17,12 @@ export class AssignMultipleRolesComponent implements OnInit {
   usersInRole: User[] = [];
   selectedRole: Role | null = null;
   loading = false;
+  loadingUsers = false;
   saving = false;
+
+  usersPage: any;
+  page = 1;
+  query = '';
 
   selectedUserIds: Set<number> = new Set();
 
@@ -32,7 +37,7 @@ export class AssignMultipleRolesComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadRoles();
-    this.loadAllUsers();
+    this.getData(1, '');
   }
 
   loadRoles(): void {
@@ -41,11 +46,24 @@ export class AssignMultipleRolesComponent implements OnInit {
     });
   }
 
-  loadAllUsers(): void {
-    this.userService.getUsers().subscribe((users) => {
-        const allusers = users['data']
-        this.allUsers = allusers.map(user => ({ ...user, selected: false }));
+  getData(page: number, query: string): void {
+    this.loadingUsers = true;
+    this.userService.getUsers(page, query).subscribe((resp) => {
+        this.usersPage = resp;
+        this.page = page;
+        // a seleção fica em selectedUserIds, então sobrevive à troca de página/pesquisa
+        this.allUsers = resp['data'].map(user => ({ ...user, selected: this.selectedUserIds.has(user.id) }));
+        this.loadingUsers = false;
     });
+  }
+
+  searchDatabase(query: string): void {
+    this.query = query;
+    this.getData(1, query);
+  }
+
+  changePage(page: number): void {
+    this.getData(page, this.query);
   }
 
   onRoleChange(event: any): void {
