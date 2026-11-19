@@ -246,6 +246,147 @@
     </div>
   </div> -->  
 
+  <div class="col-md-12" *ngIf="hasPermission('read prova')">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h4 class="mb-0">
+        <i class="fas fa-chart-bar me-2"></i>
+        Similaridade entre pares (todas as provas)
+      </h4>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-12 mb-3">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <p class="text-muted small mb-3" *ngIf="!hammingGeralLoading">
+              Base: {{ hammingGeralTotalPares | number }} pares de
+              {{ hammingGeralProvas }} provas analisadas. Provas de tamanhos
+              diferentes estão somadas; o Jaccard não depende do tamanho da prova.
+            </p>
+            <div *ngIf="hammingGeralLoading" class="text-center py-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="sr-only">Carregando...</span>
+              </div>
+            </div>
+            <div class="chart-container" style="position: relative; height: 300px" [hidden]="hammingGeralLoading">
+              <canvas id="hammingGeralChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="chart-container" style="position: relative; height: 300px">
+              <canvas id="jaccardGeralChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="chart-container" style="position: relative; height: 300px">
+              <canvas id="tempoGeralChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="chart-container" style="position: relative; height: 300px">
+              <canvas id="jaccardZoomChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="chart-container" style="position: relative; height: 300px">
+              <canvas id="tempoZoomChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="chart-container" style="position: relative; height: 360px">
+              <canvas id="faixasTempoChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label class="small text-muted mb-1">Até {{ filtroMaxHamming }} questões diferentes</label>
+                <input type="range" class="custom-range" min="0" max="30" step="1"
+                       [ngModel]="filtroMaxHamming"
+                       (ngModelChange)="filtroMaxHamming = $event; atualizarTempoHamming()">
+              </div>
+              <div class="col-md-4">
+                <label class="small text-muted mb-1">Até {{ filtroMaxMinutos }} min entre as entregas</label>
+                <input type="range" class="custom-range" min="5" max="120" step="5"
+                       [ngModel]="filtroMaxMinutos"
+                       (ngModelChange)="filtroMaxMinutos = $event; atualizarTempoHamming()">
+              </div>
+              <div class="col-md-4">
+                <label class="small text-muted mb-1">Vermelho: idênticos com menos de {{ filtroDestaqueMinutos }} min</label>
+                <input type="range" class="custom-range" min="1" max="30" step="1"
+                       [ngModel]="filtroDestaqueMinutos"
+                       (ngModelChange)="filtroDestaqueMinutos = $event; atualizarTempoHamming()">
+              </div>
+            </div>
+            <div class="chart-container" style="position: relative; height: 360px">
+              <canvas id="tempoHammingChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 mb-3" [hidden]="hammingGeralLoading">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body">
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <label class="small text-muted mb-1">Jaccard a partir de {{ filtroMinJaccard | number:'1.2-2' }}</label>
+                <input type="range" class="custom-range" min="0.5" max="0.99" step="0.01"
+                       [ngModel]="filtroMinJaccard"
+                       (ngModelChange)="filtroMinJaccard = $event; atualizarTempoJaccard()">
+              </div>
+              <div class="col-md-4">
+                <label class="small text-muted mb-1">Até {{ filtroMaxMinutosJaccard }} min entre as entregas</label>
+                <input type="range" class="custom-range" min="5" max="120" step="5"
+                       [ngModel]="filtroMaxMinutosJaccard"
+                       (ngModelChange)="filtroMaxMinutosJaccard = $event; atualizarTempoJaccard()">
+              </div>
+              <div class="col-md-4">
+                <label class="small text-muted mb-1">Vermelho: idênticos com menos de {{ filtroDestaqueMinutosJaccard }} min</label>
+                <input type="range" class="custom-range" min="1" max="30" step="1"
+                       [ngModel]="filtroDestaqueMinutosJaccard"
+                       (ngModelChange)="filtroDestaqueMinutosJaccard = $event; atualizarTempoJaccard()">
+              </div>
+            </div>
+            <div class="chart-container" style="position: relative; height: 360px">
+              <canvas id="tempoJaccardChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="col-md-12">
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h4 class="mb-0">
