@@ -601,26 +601,28 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
   }
 
   private categorizeSimilarities(comparisonMatrix: any[], metricKey: string) {
+    // faixas da tabela de classificação do TCC; o limite fica na faixa de baixo
+    // (0,2 é "Muito baixa"), igual ao gráfico do colega, que usa "<= 0,2"
     const categories = {
-      '0.0 - 0.3 (Baixa)': 0,
-      '0.3 - 0.5 (Média-Baixa)': 0,
-      '0.5 - 0.7 (Média)': 0,
-      '0.7 - 0.9 (Alta)': 0,
-      '0.9 - 1.0 (Muito Alta)': 0
+      '0 - 0,2 (Muito baixa)': 0,
+      '0,2 - 0,4 (Baixa)': 0,
+      '0,4 - 0,6 (Média)': 0,
+      '0,6 - 0,8 (Alta)': 0,
+      '0,8 - 1,0 (Muito alta)': 0
     };
 
     comparisonMatrix.forEach(item => {
       const value = item[metricKey];
-      if (value < 0.3) {
-        categories['0.0 - 0.3 (Baixa)']++;
-      } else if (value < 0.5) {
-        categories['0.3 - 0.5 (Média-Baixa)']++;
-      } else if (value < 0.7) {
-        categories['0.5 - 0.7 (Média)']++;
-      } else if (value < 0.9) {
-        categories['0.7 - 0.9 (Alta)']++;
+      if (value <= 0.2) {
+        categories['0 - 0,2 (Muito baixa)']++;
+      } else if (value <= 0.4) {
+        categories['0,2 - 0,4 (Baixa)']++;
+      } else if (value <= 0.6) {
+        categories['0,4 - 0,6 (Média)']++;
+      } else if (value <= 0.8) {
+        categories['0,6 - 0,8 (Alta)']++;
       } else {
-        categories['0.9 - 1.0 (Muito Alta)']++;
+        categories['0,8 - 1,0 (Muito alta)']++;
       }
     });
 
