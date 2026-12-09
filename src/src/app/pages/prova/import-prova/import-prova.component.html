@@ -8,6 +8,14 @@
             <h3 class="mb-0">Importar Prova via CSV</h3>
           </div>
           <div class="ml-auto">
+            <!-- Arquivo estático em src/assets; o atributo download faz o navegador baixar em vez de abrir -->
+            <a
+              href="assets/template_importacao_prova.csv"
+              download="template_importacao_prova.csv"
+              class="btn btn-outline-primary"
+            >
+              <i class="fa fa-download"></i> Baixar template do arquivo
+            </a>
             <button
               (click)="onSubmit()"
               [disabled]="!formValido || disabled"
