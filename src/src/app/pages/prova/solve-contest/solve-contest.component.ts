@@ -19,6 +19,7 @@ export class SolveContestComponent implements OnInit {
   loading = false;
   isCollapsed = true;
   submittingProva = false;
+  isGuest = localStorage.getItem('isGuest') === 'true';
 
 
   provaInfo: any = null;
@@ -50,6 +51,10 @@ export class SolveContestComponent implements OnInit {
     this.provaService.checkProvaStatus(this.dataId).subscribe({
       next: (status) => {
         if (status.finalizada) {
+          if (this.isGuest) {
+            this.router.navigate(['/prova/survey', this.dataId]);
+            return;
+          }
           Swal.fire({
             icon: 'error',
             title: 'Prova Finalizada',
@@ -307,16 +312,15 @@ export class SolveContestComponent implements OnInit {
       
       await this.provaService.saveProvaEndTime(this.dataId).toPromise();
 
-      const isGuest = localStorage.getItem('isGuest') === 'true';
       Swal.fire({
         icon: 'success',
         title: 'Prova Finalizada!',
-        text: isGuest
-          ? 'Sua prova foi finalizada. Responda uma rápida pesquisa antes de ver o resultado!'
+        text: this.isGuest
+          ? 'Sua prova foi finalizada. Agora responda uma pesquisa rápida sobre a plataforma.'
           : 'Sua prova foi finalizada com sucesso.',
-        confirmButtonText: isGuest ? 'Responder Pesquisa' : 'Ver Resultado',
+        confirmButtonText: this.isGuest ? 'Responder Pesquisa' : 'Ver Resultado',
       }).then(() => {
-        if (isGuest) {
+        if (this.isGuest) {
           this.router.navigate(['/prova/survey', this.dataId]);
         } else {
           this.router.navigate(['/prova/solved/', this.dataId]);
@@ -345,7 +349,7 @@ export class SolveContestComponent implements OnInit {
     }).then((result) => {
       if (result.isConfirmed) {
         this.sendAnswerToServer().then(() => {
-          this.router.navigate(['/provas']);
+          this.router.navigate(['/prova/list-contests']);
         });
       }
     });

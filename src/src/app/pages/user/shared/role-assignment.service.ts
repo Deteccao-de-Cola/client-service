@@ -38,7 +38,7 @@ export class RoleAssignmentService {
     });
   }
 
-  getUsers(page: number = 1, query: string = ''): Observable<any> {
+  getUsers(page = 1, query = ''): Observable<any> {
     let queryParams = new HttpParams();
     queryParams = queryParams.append("page", page);
     queryParams = queryParams.append("search", query);

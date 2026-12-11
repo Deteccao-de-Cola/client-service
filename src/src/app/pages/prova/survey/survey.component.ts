@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { SurveyService } from '../../../services/api-survey/survey.service';
 import Swal from 'sweetalert2';
 
@@ -12,53 +12,39 @@ import Swal from 'sweetalert2';
 export class SurveyComponent implements OnInit {
   idAplicacao: number | null = null;
   loading = false;
-  submitted = false;
+  concluida = false;
+
+  // Escala Likert de 5 pontos, igual para todas as afirmações
+  readonly escala = [
+    '1 – Discordo totalmente',
+    '2 – Discordo',
+    '3 – Nem concordo nem discordo',
+    '4 – Concordo',
+    '5 – Concordo totalmente',
+  ];
 
   perguntas = [
-    {
-      id: 'facilidade',
-      texto: 'Como você avalia a facilidade de uso da plataforma?',
-      tipo: 'escala',
-      opcoes: ['1 – Muito difícil', '2 – Difícil', '3 – Regular', '4 – Fácil', '5 – Muito fácil'],
-    },
-    {
-      id: 'interface',
-      texto: 'A interface gráfica da plataforma é intuitiva e agradável?',
-      tipo: 'opcao',
-      opcoes: ['Sim, completamente', 'Parcialmente', 'Não'],
-    },
-    {
-      id: 'tecnico',
-      texto: 'Você conseguiu realizar a prova sem dificuldades técnicas?',
-      tipo: 'opcao',
-      opcoes: ['Sim, sem problemas', 'Sim, mas com pequenos problemas', 'Não, tive dificuldades técnicas'],
-    },
-    {
-      id: 'expectativa',
-      texto: 'A plataforma atendeu às suas expectativas para realização de provas online?',
-      tipo: 'opcao',
-      opcoes: ['Sim, superou as expectativas', 'Atendeu parcialmente', 'Não atendeu às expectativas'],
-    },
-    {
-      id: 'recomendacao',
-      texto: 'Você recomendaria esta plataforma para outros usuários?',
-      tipo: 'opcao',
-      opcoes: ['Sim, com certeza', 'Talvez', 'Não recomendaria'],
-    },
+    { id: 'facilidade', texto: 'Tive facilidade durante o uso da plataforma.', opcoes: this.escala },
+    { id: 'intuitiva', texto: 'A interface gráfica é intuitiva.', opcoes: this.escala },
+    { id: 'visual', texto: 'O visual da plataforma é agradável.', opcoes: this.escala },
+    // Item invertido: concordar indica experiência ruim
+    { id: 'problemas', texto: 'A plataforma apresentou problemas técnicos durante o uso.', opcoes: this.escala },
+    { id: 'expectativas', texto: 'A plataforma atendeu às minhas expectativas para realização de provas online.', opcoes: this.escala },
+    { id: 'recomendacao', texto: 'Eu recomendaria a plataforma para outros usuários.', opcoes: this.escala },
   ];
 
   surveyForm = this.fb.group({
-    facilidade:   ['', Validators.required],
-    interface:    ['', Validators.required],
-    tecnico:      ['', Validators.required],
-    expectativa:  ['', Validators.required],
+    facilidade: ['', Validators.required],
+    intuitiva: ['', Validators.required],
+    visual: ['', Validators.required],
+    problemas: ['', Validators.required],
+    expectativas: ['', Validators.required],
     recomendacao: ['', Validators.required],
   });
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router,
     private surveyService: SurveyService,
   ) {}
 
@@ -80,30 +66,21 @@ export class SurveyComponent implements OnInit {
     this.surveyService.submitSurvey({ idAplicacao: this.idAplicacao, respostas }).subscribe({
       next: () => {
         this.loading = false;
-        Swal.fire({
-          icon: 'success',
-          title: 'Obrigado!',
-          text: 'Suas respostas foram registradas. Veja seu resultado agora.',
-          confirmButtonText: 'Ver Resultado',
-        }).then(() => {
-          this.router.navigate(['/prova/solved', this.idAplicacao]);
-        });
+        this.concluida = true;
       },
       error: () => {
         this.loading = false;
         Swal.fire({
           icon: 'warning',
           title: 'Não foi possível salvar',
-          text: 'Ocorreu um erro ao salvar a pesquisa, mas você ainda pode ver seu resultado.',
-          confirmButtonText: 'Ver Resultado',
-        }).then(() => {
-          this.router.navigate(['/prova/solved', this.idAplicacao]);
+          text: 'Suas respostas continuam marcadas. Tente enviar de novo.',
+          confirmButtonText: 'OK',
         });
       },
     });
   }
 
   skipSurvey(): void {
-    this.router.navigate(['/prova/solved', this.idAplicacao]);
+    this.concluida = true;
   }
 }

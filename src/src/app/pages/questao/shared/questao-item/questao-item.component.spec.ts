@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { QuestaoItemComponent } from './questao-item.component';
+import { TrucanteStringPipe } from 'src/app/shared/truncateStringPipe/trucante-string.pipe';
 
 describe('QuestaoItemComponent', () => {
   let component: QuestaoItemComponent;
@@ -9,7 +10,7 @@ describe('QuestaoItemComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HttpClientTestingModule],
-      declarations: [ QuestaoItemComponent ]
+      declarations: [ QuestaoItemComponent, TrucanteStringPipe ]
     })
     .compileComponents();
 

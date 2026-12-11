@@ -13,9 +13,14 @@
           </div>
         </div>
 
-        <div class="card-body px-4 py-4">
+        <div *ngIf="concluida" class="card-body text-center py-5">
+          <h3>Obrigado por participar!</h3>
+          <p class="text-muted mb-0">Você já pode fechar esta página.</p>
+        </div>
+
+        <div *ngIf="!concluida" class="card-body px-4 py-4">
           <p class="text-muted mb-4">
-            Responda às perguntas abaixo sobre sua experiência com a plataforma.
+            Indique o quanto você concorda com cada afirmação sobre sua experiência com a plataforma.
             Leva menos de 2 minutos.
           </p>
 
@@ -65,7 +70,7 @@
                 [disabled]="surveyForm.invalid || loading"
               >
                 <span *ngIf="loading" class="spinner-border spinner-border-sm mr-2"></span>
-                Enviar respostas e ver resultado
+                Enviar respostas
               </button>
             </div>
 
