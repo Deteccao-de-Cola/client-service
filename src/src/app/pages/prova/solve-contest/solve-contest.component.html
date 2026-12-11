@@ -190,6 +190,7 @@
           </button>
           
           <button 
+            *ngIf="!isGuest"
             (click)="confirmExitProva()" 
             class="btn btn-outline-secondary btn-block mt-2"
           >

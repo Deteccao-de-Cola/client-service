@@ -15,6 +15,7 @@ export class NavbarComponent implements OnInit {
   public listTitles: any[];
   public location: Location;
   user:User;
+  isGuest = localStorage.getItem('isGuest') === 'true';
   constructor(location: Location, private router: Router, private userService: UsersService) {
     this.location = location;
   }

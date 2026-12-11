@@ -110,6 +110,7 @@ export class SidebarComponent implements OnInit {
   profilePhoto: any;
   userName: any;
   userInfo: any;
+  isGuest = false;
 
   constructor(private router: Router, private userService: UsersService) { }
   @Output() emitSideBarCollapsed = new EventEmitter<boolean>();
@@ -118,6 +119,11 @@ export class SidebarComponent implements OnInit {
     const permissions: string[] = JSON.parse(localStorage.getItem('permissions') || '[]');
     const isClient = permissions.includes('participate prova') && !permissions.includes('create prova');
     this.menuItems = ROUTES.filter(menuItem => !(menuItem.hideForClient && isClient));
+    // o convidado da pesquisa não vê o menu
+    this.isGuest = localStorage.getItem('isGuest') === 'true';
+    if (this.isGuest) {
+      this.menuItems = [];
+    }
     this.router.events.subscribe(() => {
       this.isCollapsed = true;
     });

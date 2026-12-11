@@ -84,6 +84,9 @@ export class LoginComponent implements OnInit {
                 localStorage.setItem('userInfo',
                   JSON.stringify(result.userInfo['data']));
 
+                // entrou com conta normal: deixa de ser convidado
+                localStorage.removeItem('isGuest');
+
                 this.redirectToUserSpace();
               },
               (error) => {
