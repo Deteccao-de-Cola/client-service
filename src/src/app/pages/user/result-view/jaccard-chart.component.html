@@ -142,33 +142,12 @@
       </div>
 
       <div class="col-md-6">
-        <h2>Similaridade de Damerau-Levenshtein</h2>
-        <div
-          class="chart-container mb-4"
-          style="position: relative; height: 300px"
-        >
-          <canvas id="dlDistributionChart"></canvas>
-        </div>
-      </div>
-
-      <div class="col-md-6">
         <h4>Ranking de Suspeitos</h4>
         <div
           class="chart-container mb-4"
           style="position: relative; height: 300px"
         >
           <canvas id="rankingSuspeitosChart"></canvas>
-        </div>
-      </div>
-
-      <div class="col-md-6" *ngIf="heatmapImage">
-        <h2>Heatmap de Similaridade (Top 25 Suspeitos)</h2>
-        <div class="mb-4 text-center">
-          <img
-            [src]="storage_url + heatmapImage"
-            alt="Heatmap de Similaridade Jaccard"
-            style="max-width: 100%; max-height: 300px; border-radius: 4px"
-          />
         </div>
       </div>
 
@@ -179,35 +158,6 @@
           style="position: relative; height: 300px"
         >
           <canvas id="hammingDistanceChart"></canvas>
-        </div>
-      </div>
-
-      <div class="col-md-6" *ngIf="kmeansChartImage">
-        <h2>Agrupamento por K-means (Distância de Hamming)</h2>
-        <div class="mb-2 text-center">
-          <img
-            [src]="storage_url + kmeansChartImage"
-            alt="Distribuição de clusters K-means"
-            style="max-width: 100%; max-height: 300px; border-radius: 4px"
-          />
-        </div>
-        <div class="table-responsive" *ngIf="kmeansClusterStats.length">
-          <table class="table table-sm">
-            <thead>
-              <tr>
-                <th>Cluster</th>
-                <th>Alunos</th>
-                <th>Distância média intra-cluster</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr *ngFor="let stat of kmeansClusterStats">
-                <td>{{ stat.cluster }}</td>
-                <td>{{ stat.size }}</td>
-                <td>{{ stat.avgIntraDistance | number: "1.2-2" }}</td>
-              </tr>
-            </tbody>
-          </table>
         </div>
       </div>
 
