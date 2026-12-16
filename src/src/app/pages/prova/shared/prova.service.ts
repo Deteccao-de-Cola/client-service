@@ -22,7 +22,26 @@ export class ProvaService {
       queryParams = queryParams.append("idAssunto[]", forms.idAssunto === null ? '' : forms.idAssunto);
     }
 
+    // filtros de lista (várias opções marcadas): turmas[]=A&turmas[]=B
+    ['turmas', 'areas'].forEach(campo => {
+      (forms?.[campo] ?? []).forEach((valor: string) => {
+        queryParams = queryParams.append(campo + '[]', valor);
+      });
+    });
+
+    // filtros de valor único: só vão se estiverem preenchidos
+    ['anoAplicacao', 'serie', 'periodo'].forEach(campo => {
+      if (forms?.[campo]) {
+        queryParams = queryParams.append(campo, forms[campo]);
+      }
+    });
+
     return this.http.get<List>(this.API_URL + urlFragment, { params: queryParams });
+  }
+
+  // Valores que os filtros da listagem podem assumir (anos, séries, períodos e áreas das provas)
+  getFiltros(): Observable<any> {
+    return this.http.get<any>(this.API_URL + 'provas/filtros');
   }
 
   verifyUnique(titulo: string): Observable<any> {
