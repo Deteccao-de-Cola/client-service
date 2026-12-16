@@ -282,6 +282,14 @@ export class SolveContestComponent implements OnInit {
   }
 
   confirmEndAttempt(): void {
+    const currentId = this.currentQuestion['id'] || this.currentQuestion['idQuestao'];
+    const questaoAtual = this.questionList.find(
+      x => (x['idQuestao'] || x['id']) === currentId
+    );
+    if (questaoAtual && this.idQuestao.value) {
+      questaoAtual['resposta'] = this.idQuestao.value;
+    }
+
     const unanswered = this.getUnansweredCount();
     
     let message = 'Deseja finalizar a prova?';
