@@ -1,5 +1,100 @@
 <div class="container mt--9 mb-3">
-  <div class="card mt-4">
+  <div class="text-right">
+    <button
+      type="button"
+      class="btn btn-primary ms-2 mt-4 mb-2 mr-2"
+      (click)="isCollapsed = !isCollapsed"
+      [attr.aria-expanded]="!isCollapsed"
+      aria-controls="filtros-prova"
+    >
+      Filtros <i class="fa fa-filter" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <div id="filtros-prova" #collapse="ngbCollapse" [(ngbCollapse)]="isCollapsed">
+    <div class="card mb-3">
+      <div class="card-body">
+        <form [formGroup]="provaForms">
+          <div class="row">
+            <div class="col-md-3">
+              <div class="form-group">
+                <label for="filtro_ano">Ano</label>
+                <select class="form-control" id="filtro_ano" formControlName="anoAplicacao">
+                  <option [ngValue]="null">Todos</option>
+                  <option *ngFor="let ano of opcoes.anos" [ngValue]="ano">{{ ano }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label for="filtro_serie">Série</label>
+                <select class="form-control" id="filtro_serie" formControlName="serie">
+                  <option [ngValue]="null">Todas</option>
+                  <option *ngFor="let serie of opcoes.series" [ngValue]="serie">{{ serie }}º ano</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label for="filtro_periodo">Período</label>
+                <select class="form-control" id="filtro_periodo" formControlName="periodo">
+                  <option [ngValue]="null">Todos</option>
+                  <option *ngFor="let periodo of opcoes.periodos" [ngValue]="periodo">{{ periodo | titlecase }}</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="form-group">
+                <label>Áreas</label>
+                <div>
+                  <div *ngFor="let area of opcoes.areas" class="custom-control custom-checkbox custom-control-inline">
+                    <input
+                      type="checkbox"
+                      class="custom-control-input"
+                      [id]="'filtro_area_' + area"
+                      [checked]="marcada('areas', area)"
+                      (change)="alternar('areas', area)">
+                    <label class="custom-control-label" [for]="'filtro_area_' + area">{{ area }}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <div class="form-group">
+                <label>Turmas</label>
+                <div class="turmas-grade">
+                  <div *ngFor="let letra of letrasTurma" class="custom-control custom-checkbox">
+                    <input
+                      type="checkbox"
+                      class="custom-control-input"
+                      [id]="'filtro_turma_' + letra"
+                      [checked]="marcada('turmas', letra)"
+                      (change)="alternar('turmas', letra)">
+                    <label class="custom-control-label" [for]="'filtro_turma_' + letra">{{ letra }}</label>
+                  </div>
+                </div>
+                <small class="form-text text-muted">Mostra as provas aplicadas em ao menos uma das turmas marcadas.</small>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12 text-right">
+              <button type="button" class="btn btn-primary" (click)="buscar()">
+                <i class="fa fa-search"></i> Buscar
+              </button>
+              <button type="button" class="btn btn-secondary ml-2" (click)="limpar()">
+                <i class="fa fa-times"></i> Limpar
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mt-2">
     <div class="card-body">
 
       <section class="table-custom-header">
@@ -76,8 +171,8 @@
                     [ngClass]="showLoad ? 'loading' : 'ready'" 
                     class="text-center" 
                     *ngFor="let value of objectValues(itemValue)">
-                    <p *ngIf="!isHtml">{{ value | TrucanteString:[30, '...'] }}</p>
-                    <p *ngIf="isHtml">{{ value | TrucanteString:[30, '...'] }}</p>
+                    <p *ngIf="!isHtml">{{ value }}</p>
+                    <p *ngIf="isHtml">{{ value }}</p>
                     <span></span>
                   </td>
                 </tr>
@@ -110,7 +205,7 @@
 
                   <span class="mobile-value" [ngClass]="showLoad ? 'loading' : 'ready'">
                     <span class="span-value">
-                      {{ value | TrucanteString:[30, '...'] }}
+                      {{ value }}
                     </span>
                     <span></span>
                   </span>
