@@ -2,7 +2,6 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription, switchMap, takeWhile, timer } from 'rxjs';
 import { ProvaService } from '../../prova/shared/prova.service';
 import { ActivatedRoute } from '@angular/router';
-import { environment } from 'src/environments/environment';
 import { Chart, registerables } from 'chart.js';
 Chart.register(...registerables);
 
@@ -16,7 +15,6 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
   usersAnswersArray: any;
   expandedRow: any = null;
   jaccardChart: Chart | null = null;
-  dlChart: Chart | null = null;
   scatterJaccardDLChart: Chart | null = null;
   rankingSuspeitosChart: Chart | null = null;
   suspicionSummaryChart: Chart | null = null;
@@ -37,8 +35,6 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
   rebootingCalcs = false;
   apiError: string | null = null;
   questoesCollapsed = true;
-  kmeansChartImage: string | null = null;
-  kmeansClusterStats: { cluster: string; size: number; avgIntraDistance: number }[] = [];
   hammingDistanceChart: Chart | null = null;
   statusFila: string | null = null;
   private acompanhamento?: Subscription;
@@ -50,8 +46,6 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
 
   chart: any;
   comparisons: any;
-  storage_url = environment.PROXY_HEATMAP_URL
-  heatmapImage: string | null = null;
 
   ngOnInit() {
     this.dataId = Number(this.route.snapshot.paramMap.get('id'));
@@ -90,14 +84,10 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
     this.apiError = null;
     this.expandedRow = null;
     this.ProvaData = null;
-    this.heatmapImage = null;
-    this.kmeansChartImage = null;
-    this.kmeansClusterStats = [];
     this.comparisons = null;
     this.suspicionTableData = [];
 
     if (this.jaccardChart) { this.jaccardChart.destroy(); this.jaccardChart = null; }
-    if (this.dlChart) { this.dlChart.destroy(); this.dlChart = null; }
     if (this.scatterJaccardDLChart) { this.scatterJaccardDLChart.destroy(); this.scatterJaccardDLChart = null; }
     if (this.rankingSuspeitosChart) { this.rankingSuspeitosChart.destroy(); this.rankingSuspeitosChart = null; }
     if (this.suspicionSummaryChart) { this.suspicionSummaryChart.destroy(); this.suspicionSummaryChart = null; }
@@ -163,15 +153,6 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
       return;
     }
     this.ProvaData = data['contest_info'];
-    this.heatmapImage = data.heatmap_image ?? null;
-    this.kmeansChartImage = data.kmeans_chart_image ?? null;
-    this.kmeansClusterStats = Object.entries(data.kmeans_cluster_stats ?? {}).map(
-      ([cluster, stats]: [string, any]) => ({
-        cluster,
-        size: stats.size,
-        avgIntraDistance: stats.avg_intra_distance,
-      })
-    );
     this.comparisons = {
       comparison_matrix: data.comparison_matrix ?? [],
       total_collected: data.total_collected ?? 0
@@ -193,7 +174,6 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
       try {
         this.generateSuspicionSummaryChart(data.comparison_matrix ?? []);
         this.generateJaccardChart();
-        this.generateDLChart();
         this.generateHammingDistanceChart(data.comparison_matrix ?? []);
         this.generateScatterJaccardDL(data.comparison_matrix ?? []);
         this.generateRankingSuspeitos(data.comparison_matrix ?? []);
@@ -401,66 +381,6 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
     });
   }
 
-  private generateDLChart() {
-    if (!this.comparisons?.comparison_matrix) return;
-
-    const chartData = this.categorizeSimilarities(
-      this.comparisons.comparison_matrix,
-      'dl_similarity'
-    );
-
-    const canvas = document.getElementById('dlDistributionChart') as HTMLCanvasElement;
-    if (!canvas) return;
-
-    if (this.dlChart) {
-      this.dlChart.destroy();
-    }
-
-    this.dlChart = new Chart(canvas, {
-      type: 'bar',
-      data: {
-        labels: chartData.labels,
-        datasets: [{
-          label: 'Número de Comparações',
-          data: chartData.counts,
-          backgroundColor: ['#ff9999', '#ffcc99', '#ffff99', '#99ff99', '#99ccff'],
-          borderColor: '#000',
-          borderWidth: 1
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          title: {
-            display: true,
-            text: 'Distribuição da Similaridade Damerau-Levenshtein',
-            font: { size: 16, weight: 'bold' }
-          },
-          legend: { display: false }
-        },
-        scales: {
-          y: {
-            beginAtZero: true,
-            title: {
-              display: true,
-              text: 'Número de Comparações',
-              font: { weight: 'bold' }
-            },
-            grid: { color: 'rgba(0, 0, 0, 0.1)' }
-          },
-          x: {
-            title: {
-              display: true,
-              text: 'Faixa de Similaridade',
-              font: { weight: 'bold' }
-            }
-          }
-        }
-      }
-    });
-  }
-
   private generateScatterTimeDiffJaccard(scatterData: any[]) {
     const canvas = document.getElementById('scatterTimeDiffJaccardChart') as HTMLCanvasElement;
     if (!canvas || !scatterData.length) return;
@@ -601,26 +521,28 @@ export class JaccardChartComponent implements OnInit, OnDestroy {
   }
 
   private categorizeSimilarities(comparisonMatrix: any[], metricKey: string) {
+    // faixas da tabela de classificação do TCC; o limite fica na faixa de baixo
+    // (0,2 é "Muito baixa"), igual ao gráfico do colega, que usa "<= 0,2"
     const categories = {
-      '0.0 - 0.3 (Baixa)': 0,
-      '0.3 - 0.5 (Média-Baixa)': 0,
-      '0.5 - 0.7 (Média)': 0,
-      '0.7 - 0.9 (Alta)': 0,
-      '0.9 - 1.0 (Muito Alta)': 0
+      '0 - 0,2 (Muito baixa)': 0,
+      '0,2 - 0,4 (Baixa)': 0,
+      '0,4 - 0,6 (Média)': 0,
+      '0,6 - 0,8 (Alta)': 0,
+      '0,8 - 1,0 (Muito alta)': 0
     };
 
     comparisonMatrix.forEach(item => {
       const value = item[metricKey];
-      if (value < 0.3) {
-        categories['0.0 - 0.3 (Baixa)']++;
-      } else if (value < 0.5) {
-        categories['0.3 - 0.5 (Média-Baixa)']++;
-      } else if (value < 0.7) {
-        categories['0.5 - 0.7 (Média)']++;
-      } else if (value < 0.9) {
-        categories['0.7 - 0.9 (Alta)']++;
+      if (value <= 0.2) {
+        categories['0 - 0,2 (Muito baixa)']++;
+      } else if (value <= 0.4) {
+        categories['0,2 - 0,4 (Baixa)']++;
+      } else if (value <= 0.6) {
+        categories['0,4 - 0,6 (Média)']++;
+      } else if (value <= 0.8) {
+        categories['0,6 - 0,8 (Alta)']++;
       } else {
-        categories['0.9 - 1.0 (Muito Alta)']++;
+        categories['0,8 - 1,0 (Muito alta)']++;
       }
     });
 
