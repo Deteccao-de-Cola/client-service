@@ -50,6 +50,8 @@ export class SurveyComponent implements OnInit {
 
   ngOnInit(): void {
     this.idAplicacao = Number(this.route.snapshot.paramMap.get('idAplicacao'));
+    // quem já respondeu vai direto pro "obrigado"
+    this.concluida = localStorage.getItem('pesquisaRespondida') === 'true';
   }
 
   submit(): void {
@@ -67,6 +69,7 @@ export class SurveyComponent implements OnInit {
       next: () => {
         this.loading = false;
         this.concluida = true;
+        localStorage.setItem('pesquisaRespondida', 'true');
       },
       error: () => {
         this.loading = false;

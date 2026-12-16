@@ -63,6 +63,7 @@ export class GuestLoginComponent implements OnInit {
               JSON.stringify(result.permissions['data'].map((x: any) => x.name)));
             localStorage.setItem('userInfo', JSON.stringify(result.userInfo['data']));
             localStorage.setItem('isGuest', 'true');
+            localStorage.removeItem('pesquisaRespondida');
 
             this.loading  = false;
             this.disabled = false;
